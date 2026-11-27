@@ -189,6 +189,7 @@ async function refresh() {
   share.searchParams.set('page',currentPage);history.replaceState(null,'',share);
   try {
     const res = await fetch('/api/public/replays?page=' + currentPage + '&pageSize=' + pageSize + '&search=' + encodeURIComponent(searchKeyword) + '&deckTypeId=' + encodeURIComponent(deckTypeId) + '&t=' + Date.now());
+    if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     deckTypes = data.deckTypes || deckTypes;
     fillDeckFilter();
@@ -281,7 +282,7 @@ async function refresh() {
     document.getElementById('btnPrev').disabled = currentPage <= 1;
     document.getElementById('btnNext').disabled = currentPage >= totalPages;
   } catch (e) {
-    document.getElementById('tbody').innerHTML = '<tr><td colspan="10">' + t('load_fail') + ': ' + e + '</td></tr>';
+    document.getElementById('tbody').innerHTML = '<tr><td colspan="10">' + t('load_fail') + '</td></tr>';
   }
 }
 function goPage(p) {
