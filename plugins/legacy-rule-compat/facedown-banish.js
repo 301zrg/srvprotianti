@@ -34,6 +34,19 @@ function check(condition) {
   if (!condition) throw new Error('Invalid game message structure');
 }
 
+// 0x1362 writes one word per flag, except counted lists, LINK (two)
+// and reserved bit 20, which RefreshSingle sets without writing a word.
+function validateRecord(record, flags) {
+  check((flags & 3) === 3 && !(flags & ~0xffffff));
+  let cursor = 8;
+  for (let bit = 1; bit <= 0x800000; bit *= 2) {
+    if (!(flags & bit) || bit === 0x100000) continue;
+    if (bit & 0x38000) cursor += record.readUInt32LE(cursor) * 4;
+    cursor += bit === 0x800000 ? 8 : 4;
+  }
+  check(cursor === record.length);
+}
+
 // RefreshRemoved and RefreshSingle always request CODE and POSITION.
 // Opponent snapshots may instead contain zero-filled records of the original size.
 function update(zones, data, single) {
@@ -53,7 +66,7 @@ function update(zones, data, single) {
       check(!record.subarray(4).some(Boolean));
       zones.set(player, sequence, 0);
     } else {
-      check(length >= 16 && (flags & 3) === 3 && !(flags & ~0xffffff));
+      validateRecord(record, flags);
       check(record[12] === player && record[13] === REMOVED && record[14] === sequence);
       zones.set(player, sequence, record[15]);
       if (!zones.visible(player, sequence)) {
@@ -100,6 +113,7 @@ function createFilter() {
   let received = 0;
   const filter = (data, reconnecting) => {
     check(data.length);
+    if (rebuilding) check(reconnecting);
     switch (data[0]) {
       case 4: // START (also precedes the native reconnect snapshot)
         check(data.length === 19);

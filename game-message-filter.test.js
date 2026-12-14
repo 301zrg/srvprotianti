@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const fs = require('node:fs');
+const {EventEmitter} = require('node:events');
 const coffee = require('coffeescript');
 const {PluginHost} = require('./plugin-system');
 const {YGOProMessagesHelper} = require('./YGOProMessages');
@@ -74,7 +75,7 @@ test('disabled and out of scope remain byte identical even across split frames',
   }
 });
 
-test('native and web streams filter before selection cache and reconnect resend', async () => {
+test('0x1361 and 0x1362 filter before selection cache and reconnect resend', async () => {
   for (const version of [0x1361, 0x1362]) {
     const {push, server, sent, resent} = createHost(true);
     server.client.actual_version = version;
@@ -136,4 +137,45 @@ test('spectator history receives independent reframed packets and leaves replay 
   assert.ok(!Buffer.concat(history.slice(0, 3)).includes(secret));
   assert.deepEqual(history[3], replay);
   assert.ok(query.includes(secret));
+});
+
+test('watch_public_hand cannot expose the recorder to live or late spectators', async () => {
+  const watcherCode = coffee.compile([
+    'attach = (room) ->',
+    section('  if settings.modules.cloud_replay.enable_halfway_watch and !room.watcher', '\n  await return\n\n# 登场台词'),
+    'class TestRoom',
+    section('  join_post_watch: (client) ->', '  join_player: (client) ->'),
+    'return {attach, TestRoom}'
+  ].join('\n'), {bare: true});
+  for (const enabled of [true, false]) {
+    const {pluginHost} = createHost(enabled);
+    const helper = new YGOProMessagesHelper();
+    helper.send = async (client, packet) => client.received.push(packet);
+    const globals = {pluginHost, SpectatorPacketForwarder, filterSpectatorPacket, ROOM_all: [],
+      net: {connect: () => new EventEmitter()}, _: require('underscore'),
+      ygopro: {helper, constants: {DUEL_STAGE: {BEGIN: 0}, COLORS: {}},
+        stoc_send_chat_to_room() {}, stoc_send_chat() {}},
+      settings: {modules: {cloud_replay: {enable_halfway_watch: true}, test_mode: {watch_public_hand: true}}}};
+    const {attach, TestRoom} = new Function(...Object.keys(globals), watcherCode)(...Object.values(globals));
+    const live = {received: []}, late = {received: [], setTimeout() {}};
+    const room = Object.assign(new TestRoom(), {hostinfo: {duel_rule: 2}, duel_stage: 1,
+      watchers: [live], watcher_buffers: [], recorder: new EventEmitter()});
+    globals.ROOM_all.push(room);
+    attach(room);
+    assert.equal(room.watcher === room.recorder, !enabled);
+    room.watcher.emit('data', Buffer.concat([move, query]));
+    await room.watcher_forwarder.idle();
+    assert.ok(await room.join_post_watch(late));
+    assert.deepEqual(late.received, live.received);
+    assert.equal(late.received.length, 2);
+    assert.equal(Buffer.concat(late.received).includes(secret), !enabled);
+  }
+});
+
+test('0x1361 converts confirmation only after masking and caches the converted payload', async () => {
+  const host = createHost(true);
+  host.server.client.actual_version = 0x1361;
+  await host.push(frame('1f000001aef4cc02002000'));
+  assert.deepEqual(host.sent[0], frame('1f000100000000002000'));
+  assert.deepEqual(host.server.client.last_game_msg, host.sent[0].subarray(3));
 });

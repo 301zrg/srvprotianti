@@ -160,10 +160,56 @@ test('malformed protected payloads fail closed, unknown position never authorize
     select.subarray(0, 12), hex('1a000101010200'), hex('06002000000000'),
     hex('0600201000000000000000aef4cc020020000a'),
     hex('0600201000000001000000aef4cc020020000a'),
-    hex('0600201000000003000000aef4cc0200200105'), hex('060220'), hex('3501')]) {
+    hex('0600201000000003000000aef4cc0200200105'),
+    hex('0600201000000007000000aef4cc0200200005'),
+    hex('0600201400000003800000aef4cc0200200005ffffffff'), hex('060220'), hex('3501')]) {
     assert.throws(() => stream()(bad), undefined, bad.toString('hex'));
   }
   const unknown = Buffer.from(query);
   unknown[19] = 0;
   assert.equal(stream()(unknown).readUInt32LE(12), 0);
+});
+
+test('selection formats preserve every non-code byte including counts and response indices', () => {
+  const f = stream();
+  f(enter);
+  for (const [prefix, suffix] of [
+    ['0f0000010101', '0a'], ['140000010101', '01'], ['16000100010001', '0100'],
+    ['1700000100000001010001', '01000000'], ['190001', '']
+  ]) {
+    const raw = hex(prefix + 'aef4cc02002000' + suffix);
+    assert.deepEqual(f(raw), hex(prefix + '00000000002000' + suffix));
+  }
+});
+
+test('real discovery fails closed on invalid configuration or missing module; removal restores baseline', async t => {
+  const fs = require('node:fs/promises');
+  const path = require('node:path');
+  const root = await fs.mkdtemp(path.join(require('node:os').tmpdir(), 'srvpro-visibility-'));
+  t.after(() => fs.rm(root, {recursive: true, force: true}));
+  const dir = path.join(root, 'fixture');
+  const discover = async () => {
+    const host = new PluginHost(root, {warn() {}, info() {}});
+    await host.register({});
+    await host.init({});
+    return host;
+  };
+  assert.equal((await discover()).createGameMessageFilter(context), null);
+  await fs.mkdir(dir);
+  await fs.writeFile(path.join(dir, 'plugin.json'), JSON.stringify({...manifest, main: require.resolve('./index')}));
+  await fs.writeFile(path.join(dir, 'config.default.json'), JSON.stringify(defaults));
+  const config = path.join(dir, 'config.json');
+  await fs.writeFile(config, '{"enabled":true}');
+  const active = (await discover()).createGameMessageFilter(context);
+  assert.equal(active(enter).readUInt32LE(1), 0);
+  await fs.writeFile(config, '{"enabled":');
+  const broken = await discover();
+  assert.throws(() => broken.createGameMessageFilter(context));
+  await fs.writeFile(config, '{"enabled":true}');
+  await fs.writeFile(path.join(dir, 'plugin.json'), JSON.stringify(manifest));
+  const missing = await discover();
+  assert.throws(() => missing.createGameMessageFilter(context));
+  assert.equal(missing.createGameMessageFilter({duelRule: 5}), null);
+  await fs.unlink(path.join(dir, 'plugin.json'));
+  assert.equal((await discover()).createGameMessageFilter(context), null);
 });
