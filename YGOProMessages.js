@@ -260,8 +260,8 @@ class YGOProMessagesHelper {
                     let buffer = messageBuffer.slice(3, 2 + messageLength);
                     let bufferMutated = false;
                     // Filter before even the first decode (including parse-error diagnostics).
-                    if (!cancel && direction === "STOC" && proto === "GAME_MSG" && params?.filterGameMessage) {
-                        const filtered = params.filterGameMessage(buffer);
+                    if (!cancel && direction === "STOC" && (proto === "GAME_MSG" || proto === "FIELD_FINISH") && params?.filterGameMessage) {
+                        const filtered = params.filterGameMessage(proto === "GAME_MSG" ? buffer : null);
                         if (filtered === false)
                             return { datas: [], feedback: { type: "INVALID_PACKET", message: "Game message filter failed" } };
                         if (filtered) {

@@ -96,12 +96,16 @@ function faceUp(position) {
 
 function createFilter() {
   let zones = new RemovedZones();
-  return data => {
+  let rebuilding = false;
+  let received = 0;
+  const filter = (data, reconnecting) => {
     check(data.length);
     switch (data[0]) {
       case 4: // START (also precedes the native reconnect snapshot)
         check(data.length === 19);
         zones = new RemovedZones();
+        rebuilding = reconnecting;
+        received = 0;
         break;
       case 50: // MOVE
         check(data.length === 17);
@@ -119,7 +123,9 @@ function createFilter() {
           if (!zones.visible(data[5], data[7])) data.writeUInt32LE(0, 1);
         }
         break;
-      case 6: return update(zones, data, false);
+      case 6:
+        if (rebuilding && data[2] === REMOVED) received |= 1 << data[1];
+        return update(zones, data, false);
       case 7: return update(zones, data, true);
       case 15: // SELECT_CARD
       case 20: return options(zones, data, 5, 8); // SELECT_TRIBUTE
@@ -134,6 +140,11 @@ function createFilter() {
         break;
     }
   };
+  filter.fieldFinish = () => {
+    if (rebuilding) check(received === 3);
+    rebuilding = false;
+  };
+  return filter;
 }
 
 module.exports = {createFilter, RemovedZones};

@@ -50,4 +50,12 @@ function sendReplaysOnce(client, send) {
   return client.replays_send_task;
 }
 
-module.exports = {SpectatorPacketForwarder, sendReplaysOnce};
+function filterSpectatorPacket(packet, gameMessageType, filter) {
+  if (packet[2] !== gameMessageType) return packet;
+  const payload = filter(packet.subarray(3), false);
+  const header = Buffer.from(packet.subarray(0, 3));
+  header.writeUInt16LE(payload.length + 1);
+  return Buffer.concat([header, payload]);
+}
+
+module.exports = {SpectatorPacketForwarder, sendReplaysOnce, filterSpectatorPacket};

@@ -17,8 +17,7 @@ PluginHost = require('./plugin-system.js').PluginHost
 RoomLifecycle = require './room-lifecycle.js'
 Maintenance = require './maintenance-state.js'
 maintenanceState = new Maintenance.MaintenanceState()
-SpectatorPacketForwarder = require('./spectator-packets.js').SpectatorPacketForwarder
-sendReplaysOnce = require('./spectator-packets.js').sendReplaysOnce
+{SpectatorPacketForwarder, sendReplaysOnce, filterSpectatorPacket} = require('./spectator-packets.js')
 
 # 三方库
 _ = global._ = require 'underscore'
@@ -2495,10 +2494,13 @@ netRequestHandler = (client) ->
           mode: room.hostinfo.mode
           audience: if recipient.pos > 3 then 'spectator' else 'player'
           publicHand: false
+      if payload == null
+        game_filter?.fieldFinish()
+        return
       return game_filter?(payload, !!recipient?.reconnecting)
     catch
       filter_failed = true
-      log.warn {messageType: payload[0], duel: room?.duel_count}, 'Game message filter failed'
+      log.warn {messageType: payload?[0], duel: room?.duel_count}, 'Game message filter failed'
       server.destroy()
       return false
 
@@ -3058,7 +3060,19 @@ ygopro.stoc_follow 'JOIN_GAME', false, (buffer, info, client, server, datas)->
       return
 
   if settings.modules.cloud_replay.enable_halfway_watch and !room.watcher and !room.hostinfo.no_watch
-    room.watcher = watcher = if settings.modules.test_mode.watch_public_hand then room.recorder else net.connect room.port, ->
+    try
+      watcher_filter = pluginHost.createGameMessageFilter
+        duelRule: room.hostinfo.duel_rule
+        mode: room.hostinfo.mode
+        audience: 'spectator'
+        publicHand: false
+    catch
+      room.post_watcher_ended = true
+      log.warn {duel: room.duel_count}, 'Watcher filter unavailable'
+      return
+    # A filtered live feed must never share the omniscient recorder.
+    use_recorder = settings.modules.test_mode.watch_public_hand and !watcher_filter
+    room.watcher = watcher = if use_recorder then room.recorder else net.connect room.port, ->
       ygopro.ctos_send watcher, 'PLAYER_INFO', {
         name: "the Big Brother"
       }
@@ -3082,6 +3096,8 @@ ygopro.stoc_follow 'JOIN_GAME', false, (buffer, info, client, server, datas)->
         return
       onPacket: (packet) ->
         return if room.deleted
+        if watcher_filter
+          packet = filterSpectatorPacket(packet, ygopro.helper.translateProto('GAME_MSG', 'STOC'), watcher_filter)
         room.watcher_buffers.push packet
         send_watcher_packet = (w) ->
           return unless w and !w.isClosed
@@ -3098,7 +3114,12 @@ ygopro.stoc_follow 'JOIN_GAME', false, (buffer, info, client, server, datas)->
 
     watcher.on 'data', (data)->
       room.watcher_forwarder.push(data).catch (error) ->
-        log.warn {err: error, room: room.name}, 'Watcher packet forwarding failed'
+        if watcher_filter
+          room.post_watcher_ended = true
+          CLIENT_finish_connection(w) for w in room.watchers.slice() when w
+          log.warn {duel: room.duel_count}, 'Watcher packet forwarding failed'
+        else
+          log.warn {err: error, room: room.name}, 'Watcher packet forwarding failed'
         watcher.destroy()
       return
 

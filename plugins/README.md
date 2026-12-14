@@ -85,7 +85,7 @@ DUEL_END / 明确弃权 / 其他关闭原因 -> room_deleted(..., terminalOutcom
 
 | 钩子 | 参数 | 返回值的用法 | 当前消费者 |
 | --- | --- | --- | --- |
-| `game_msg_filter` | 冻结的 `{duelRule, mode, audience, publicHand}`，每条后端流一次 | 按优先级同步返回变换函数或 undefined。函数接收原生 payload 副本和 reconnecting，返回同类 Buffer 或 undefined。解析、缓存与版本转换前执行，异常或非法返回值终止该流。manifest 的 requiredGameMessageFilter.duelRule 指定启用后加载失败时拒绝的规则范围 | legacy-rule-compat |
+| `game_msg_filter` | 冻结的 `{duelRule, mode, audience, publicHand}`，每条后端流一次 | 按优先级同步返回变换函数或 undefined。函数接收原生 payload 副本和 reconnecting，返回同类 Buffer 或 undefined。解析、缓存与版本转换前执行，可选的同步 fieldFinish() 在重连重发前校验快照。异常或非法返回值终止该流。manifest 的 requiredGameMessageFilter.duelRule 指定启用后加载失败时拒绝的规则范围 | legacy-rule-compat |
 | `before_join_room` | `client, room` | 取第一个带 `error` 的结果，拒绝进房。插件可在 `room.policy_overrides.exclusiveSeats` 放 `{duplicateError, inMatchError}`：宿主在钩子结束后、入座前同步复核，房内已有同名等待者时报前者；`client.exclusive_account` 为真且同模式另有进行中的对局时报后者 | ladder-core |
 | `after_join_room` | `client, room` | 忽略 | 无 |
 | `resolve_room_join` | `client, room, pass` | 任一结果为 `true` 时，视为由插件接管进房 | ladder-core |

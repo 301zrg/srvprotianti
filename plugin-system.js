@@ -317,7 +317,7 @@ class PluginHost {
       filters.push(filter);
     }
     if (!filters.length) return null;
-    return (payload, reconnecting) => {
+    const transform = (payload, reconnecting) => {
       let current = Buffer.from(payload);
       for (const filter of filters) {
         const next = filter(current, reconnecting);
@@ -329,6 +329,10 @@ class PluginHost {
       }
       return current;
     };
+    transform.fieldFinish = () => {
+      for (const filter of filters) filter.fieldFinish?.();
+    };
+    return transform;
   }
 
   async call(name, ...args) {
