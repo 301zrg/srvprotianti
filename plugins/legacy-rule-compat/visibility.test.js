@@ -76,3 +76,94 @@ test('independent zones compact on removal and only explicit face-up is public',
   assert.equal(a.visible(0, 1), false);
   assert.throws(() => a.zone(2));
 });
+
+// Native 0x1362 capture: Gold Sarcophagus -> D.D.R. -> Esper Girl -> Heavy Storm.
+const hex = s => Buffer.from(s, 'hex');
+const start = hex('040002401f0000401f00002800000028000000');
+const enter = hex('32aef4cc02000120080020000a40000000');
+const leave = hex('32aef4cc020020000a0002020a40000000');
+const query = hex('0700200050000000ff1ff800aef4cc020020000aaef4cc021100000007000000000000002000000002000000c409000034080000c409000034080000400000000000000000000000000000000000000000000000');
+const hidden = hex('070020001000000003000000000000000020000a');
+const stream = (audience = 'player') => setup({enabled: true}).createGameMessageFilter({...context, audience});
+const select = hex('0f0000010101aef4cc0200200005');
+
+test('native move, query, return to hand and re-entry retain only permitted identity', () => {
+  const f = stream();
+  f(start);
+  const original = Buffer.from(query);
+  assert.deepEqual(f(enter), hex('3200000000000120080020000a40000000'));
+  assert.deepEqual(f(query), hidden);
+  assert.deepEqual(query, original);
+  assert.equal(enter.readUInt32LE(1), 46986414);
+  assert.deepEqual(f(leave), leave);
+  assert.deepEqual(f(enter).readUInt32LE(1), 0);
+  const opponent = stream();
+  const observer = stream('spectator');
+  for (const other of [opponent, observer]) {
+    other(enter);
+    assert.deepEqual(other(hidden), hidden);
+    const redacted = hex('32000000000020000a0002020a40000000');
+    assert.deepEqual(other(redacted), redacted);
+  }
+});
+
+test('mixed snapshot strips aliases and stats, keeps zero records, and rebuilds coordinates', () => {
+  const f = stream();
+  const face = Buffer.from(query.subarray(4));
+  face[14] = 1;
+  face[15] = 5;
+  const blank = Buffer.alloc(80);
+  blank.writeUInt32LE(80);
+  const header = hex('060020');
+  const result = f(Buffer.concat([header, query.subarray(4), face, blank]));
+  assert.deepEqual(result, Buffer.concat([header, hidden.subarray(4), face, blank]));
+  assert.equal(f(select).readUInt32LE(6), 0);
+  f(leave);
+  assert.deepEqual(f(select), select);
+  f(hex('32aef4cc02002000050020010540000000'));
+  assert.equal(f(select).readUInt32LE(6), 0);
+  f(hex('060020'));
+  assert.equal(f(select).readUInt32LE(6), 0);
+});
+
+test('public 0x05 and POS_CHANGE, both select groups, unknown sequence, new duel and stream', () => {
+  const f = stream();
+  const up = hex('32e7b3e705000121080020000540000000');
+  assert.deepEqual(f(up), up);
+  assert.deepEqual(f(select), select);
+  assert.equal(stream()(select).readUInt32LE(6), 0);
+  const down = hex('35aef4cc02002000050a');
+  assert.equal(f(down).readUInt32LE(1), 0);
+  const groups = hex('1a000101010201aef4cc020020000a02aef4cc0200200505e7b3e70500040001');
+  const expected = Buffer.from(groups);
+  expected.fill(0, 7, 11).fill(0, 16, 20);
+  assert.deepEqual(f(groups), expected);
+  const reveal = hex('35aef4cc020020000a05');
+  assert.deepEqual(f(reveal), reveal);
+  assert.deepEqual(f(select), select);
+  f(start);
+  assert.equal(f(select).readUInt32LE(6), 0);
+});
+
+test('confirmation and hint do not expose unknown banished cards or alter public zones', () => {
+  const f = stream();
+  const confirm = hex('1f000002aef4cc02002000e7b3e705000200');
+  assert.deepEqual(f(confirm), hex('1f00000200000000002000e7b3e705000200'));
+  assert.equal(f(hex('a00020000a02aef4cc02')).readUInt32LE(6), 0);
+  const other = Buffer.from(query);
+  other[2] = 4;
+  assert.deepEqual(f(other), other);
+});
+
+test('malformed protected payloads fail closed, unknown position never authorizes disclosure', () => {
+  for (const bad of [Buffer.alloc(0), enter.subarray(0, 16), query.subarray(0, 14),
+    select.subarray(0, 12), hex('1a000101010200'), hex('06002000000000'),
+    hex('0600201000000000000000aef4cc020020000a'),
+    hex('0600201000000001000000aef4cc020020000a'),
+    hex('0600201000000003000000aef4cc0200200105'), hex('060220'), hex('3501')]) {
+    assert.throws(() => stream()(bad), undefined, bad.toString('hex'));
+  }
+  const unknown = Buffer.from(query);
+  unknown[19] = 0;
+  assert.equal(stream()(unknown).readUInt32LE(12), 0);
+});
