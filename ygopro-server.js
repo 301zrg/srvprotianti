@@ -3124,7 +3124,7 @@
 
   // 网络连接
   netRequestHandler = function(client) {
-    var client_data_queue, closeHandler, dataHandler, handleBackendTermination, queuedDataHandler, queuedServerDataHandler, server, serverDataHandler, server_data_queue;
+    var client_data_queue, closeHandler, dataHandler, filterGameMessage, filter_failed, game_filter, handleBackendTermination, queuedDataHandler, queuedServerDataHandler, server, serverDataHandler, server_data_queue;
     if (!client.isWs) {
       client.physical_ip = client.remoteAddress || "";
       if (CLIENT_set_ip(client)) {
@@ -3377,12 +3377,47 @@
       client.on('data', queuedDataHandler);
     }
     // 服务端到客户端(stoc)
+    // The backend socket survives a player reconnect. Never share per-stream
+    // state with the opposing socket, nor retry a failed stream's queued data.
+    game_filter = void 0;
+    filter_failed = false;
+    filterGameMessage = function(payload) {
+      var recipient, room;
+      recipient = server.client;
+      room = ROOM_all[recipient != null ? recipient.rid : void 0];
+      try {
+        if (game_filter === void 0) {
+          game_filter = pluginHost.createGameMessageFilter({
+            duelRule: room.hostinfo.duel_rule,
+            mode: room.hostinfo.mode,
+            audience: recipient.pos > 3 ? 'spectator' : 'player',
+            publicHand: false
+          });
+        }
+        return typeof game_filter === "function" ? game_filter(payload, !!(recipient != null ? recipient.reconnecting : void 0)) : void 0;
+      } catch (error1) {
+        filter_failed = true;
+        log.warn({
+          messageType: payload[0],
+          duel: room != null ? room.duel_count : void 0
+        }, 'Game message filter failed');
+        server.destroy();
+        return false;
+      }
+    };
     serverDataHandler = async function(stoc_buffer) {
       var buffer, handle_data, j, len, ref;
+      if (filter_failed) {
+        return;
+      }
       handle_data = (await ygopro.helper.handleStreamBuffer(stoc_buffer, "STOC", server, null, {
+        filterGameMessage: filterGameMessage,
         client: server.client,
         server: server
       }));
+      if (filter_failed) {
+        return;
+      }
       if (handle_data.feedback) {
         log.warn(handle_data.feedback.message, server.client.name, server.client.ip);
         if (handle_data.feedback.type === "OVERSIZE" || handle_data.feedback.type === "INVALID_PACKET") {

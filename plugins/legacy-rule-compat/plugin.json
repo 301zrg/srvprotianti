@@ -1,0 +1,6 @@
+{
+  "name": "legacy-rule-compat",
+  "main": "index.js",
+  "dependencies": [],
+  "requiredGameMessageFilter": {"duelRule": 2}
+}

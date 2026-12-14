@@ -172,6 +172,7 @@ class PluginHost {
         return JSON.parse(await fs.promises.readFile(path.join(plugin.dir, file), 'utf8'));
       } catch (error) {
         if (error.code === 'ENOENT') return {};
+        if (plugin.manifest.requiredGameMessageFilter) throw new Error('Invalid game message filter configuration');
         throw new Error(`${plugin.manifest.name}/${file}: ${error.message}`);
       }
     };
@@ -295,6 +296,39 @@ class PluginHost {
         this.failPlugin(plugin, error, 'initialization');
       }
     }
+  }
+
+  // Strict synchronous factories run once per native stream. A required filter
+  // must still block its declared scope if lifecycle rollback removed its hook.
+  createGameMessageFilter(context) {
+    const hooks = this.hooks.get('game_msg_filter') || [];
+    for (const plugin of this.plugins) {
+      const scope = plugin.manifest.requiredGameMessageFilter;
+      if (!scope || plugin.config.enabled === false || scope.duelRule !== context.duelRule) continue;
+      if (plugin.failed || !hooks.some(h => h.owner === plugin.manifest.name)) {
+        throw new Error('Required game message filter unavailable');
+      }
+    }
+    const filters = [];
+    for (const {handler} of hooks) {
+      const filter = handler(Object.freeze({...context}));
+      if (filter === undefined) continue;
+      if (typeof filter !== 'function') throw new Error('Invalid game message filter');
+      filters.push(filter);
+    }
+    if (!filters.length) return null;
+    return (payload, reconnecting) => {
+      let current = Buffer.from(payload);
+      for (const filter of filters) {
+        const next = filter(current, reconnecting);
+        if (next === undefined) continue;
+        if (!Buffer.isBuffer(next) || !next.length || next.length > 65534 || next[0] !== payload[0]) {
+          throw new Error('Invalid game message replacement');
+        }
+        current = next;
+      }
+      return current;
+    };
   }
 
   async call(name, ...args) {

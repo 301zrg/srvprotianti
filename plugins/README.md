@@ -81,10 +81,11 @@ DUEL_END / 明确弃权 / 其他关闭原因 -> room_deleted(..., terminalOutcom
 
 ## 钩子目录
 
-宿主通过 `plugin_call` 调用全部钩子。它按优先级依次 `await` 每个处理器，单个处理器的异常会被隔离并记录，然后返回结果数组；所以下表的每个钩子都会等待完成。"返回值"一列说明宿主如何使用结果数组。核对日期 2026-10-30，以 `ygopro-server.coffee` 的调用点为准。
+除下述同步变换接口外，宿主通过 `plugin_call` 调用普通钩子。它按优先级依次 `await` 每个处理器，单个处理器的异常会被隔离并记录，然后返回结果数组；所以下表的每个钩子都会等待完成。"返回值"一列说明宿主如何使用结果数组。核对日期 2026-10-30，以 `ygopro-server.coffee` 的调用点为准。
 
 | 钩子 | 参数 | 返回值的用法 | 当前消费者 |
 | --- | --- | --- | --- |
+| `game_msg_filter` | 冻结的 `{duelRule, mode, audience, publicHand}`，每条后端流一次 | 按优先级同步返回变换函数或 undefined。函数接收原生 payload 副本和 reconnecting，返回同类 Buffer 或 undefined。解析、缓存与版本转换前执行，异常或非法返回值终止该流。manifest 的 requiredGameMessageFilter.duelRule 指定启用后加载失败时拒绝的规则范围 | legacy-rule-compat |
 | `before_join_room` | `client, room` | 取第一个带 `error` 的结果，拒绝进房。插件可在 `room.policy_overrides.exclusiveSeats` 放 `{duplicateError, inMatchError}`：宿主在钩子结束后、入座前同步复核，房内已有同名等待者时报前者；`client.exclusive_account` 为真且同模式另有进行中的对局时报后者 | ladder-core |
 | `after_join_room` | `client, room` | 忽略 | 无 |
 | `resolve_room_join` | `client, room, pass` | 任一结果为 `true` 时，视为由插件接管进房 | ladder-core |

@@ -259,6 +259,16 @@ class YGOProMessagesHelper {
                     }
                     let buffer = messageBuffer.slice(3, 2 + messageLength);
                     let bufferMutated = false;
+                    // Filter before even the first decode (including parse-error diagnostics).
+                    if (!cancel && direction === "STOC" && proto === "GAME_MSG" && params?.filterGameMessage) {
+                        const filtered = params.filterGameMessage(buffer);
+                        if (filtered === false)
+                            return { datas: [], feedback: { type: "INVALID_PACKET", message: "Game message filter failed" } };
+                        if (filtered) {
+                            buffer = filtered;
+                            bufferMutated = true;
+                        }
+                    }
                     //console.log(l, direction, proto, cancel);
                     for (let priority = 0; priority < 4; ++priority) {
                         if (cancel) {
@@ -321,8 +331,9 @@ class YGOProMessagesHelper {
                     if (!cancel) {
                         if (bufferMutated) {
                             const newLength = buffer.length + 1;
-                            messageBuffer.writeUInt16LE(newLength, 0);
-                            datas.push(Buffer.concat([messageBuffer.slice(0, 3), buffer]));
+                            const header = Buffer.from(messageBuffer.subarray(0, 3));
+                            header.writeUInt16LE(newLength, 0);
+                            datas.push(Buffer.concat([header, buffer]));
                         }
                         else {
                             datas.push(messageBuffer.slice(0, 2 + messageLength));

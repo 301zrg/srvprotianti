@@ -2481,11 +2481,35 @@ netRequestHandler = (client) ->
     client.on 'data', queuedDataHandler
 
   # 服务端到客户端(stoc)
+  # The backend socket survives a player reconnect. Never share per-stream
+  # state with the opposing socket, nor retry a failed stream's queued data.
+  game_filter = undefined
+  filter_failed = false
+  filterGameMessage = (payload) ->
+    recipient = server.client
+    room = ROOM_all[recipient?.rid]
+    try
+      if game_filter == undefined
+        game_filter = pluginHost.createGameMessageFilter
+          duelRule: room.hostinfo.duel_rule
+          mode: room.hostinfo.mode
+          audience: if recipient.pos > 3 then 'spectator' else 'player'
+          publicHand: false
+      return game_filter?(payload, !!recipient?.reconnecting)
+    catch
+      filter_failed = true
+      log.warn {messageType: payload[0], duel: room?.duel_count}, 'Game message filter failed'
+      server.destroy()
+      return false
+
   serverDataHandler = (stoc_buffer)->
+    return if filter_failed
     handle_data = await ygopro.helper.handleStreamBuffer(stoc_buffer, "STOC", server, null, {
+      filterGameMessage: filterGameMessage
       client: server.client,
       server: server
     })
+    return if filter_failed
     if handle_data.feedback
       log.warn(handle_data.feedback.message, server.client.name, server.client.ip)
       if handle_data.feedback.type == "OVERSIZE" or handle_data.feedback.type == "INVALID_PACKET"
