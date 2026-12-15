@@ -43,6 +43,7 @@ CMD 参数顺序为 `PYTHON PG_BIN NEW_WORKDIR SUFFIX LOOPBACK_PORT`；它只操
 | `ops.py verify` | 重新校验备份批次 SHA、成员与制品，不连接数据库 |
 | `ops.py restore` | 只向不同名全新空库及新目录恢复，映射 owner、授权、核对数据/序列/文件/录像关系 |
 | `drill.py` | 在明确隔离的 PostgreSQL 上生成合成数据，执行空库和联合恢复演练，保留证据 |
+| `card_search_resources.py` | 查卡快照的导入、校验、差异报告、原子切换与回退（现代四语库和 1103 历史库各自版本化，独立于引擎与统计 catalog），见 [查卡资源](../docs/card-search-resources.md) |
 
 完整生产步骤按 [安装](../docs/linux-install.md)、[数据库](../docs/database-init.md)、
 [联合备份恢复](../docs/backup-restore.md) 执行。参数可逐项用 `--help` 查看。
