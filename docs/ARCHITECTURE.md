@@ -204,6 +204,7 @@ flowchart TD
   Enrichment --> Classifier
   Room[public-room-web：无插件依赖]
   PG[postgres-compat：无插件依赖]
+  Native[原生 GAME_MSG] --> Filter[legacy-rule-compat：可选同步变换] --> Decode[解析、版本适配及缓存]
 ```
 
 | 插件 | 公开能力 | 数据与职责 |
@@ -217,6 +218,7 @@ flowchart TD
 | [public-room-web](../plugins/public-room-web/README.md) | 公开房间 HTTP 接口 | 从宿主房间状态生成公开数据 |
 | [public-replay-web](../plugins/public-replay-web/README.md) | `publicReplayWeb` 和公开录像 HTTP 接口 | 文件扫描、DuelLog 元数据、下载与增强注册 |
 | [ladder-replay-enrichment](../plugins/ladder-replay-enrichment/README.md) | 向 `publicReplayWeb` 注册增强 | 为录像列表补分类和筛选；不新增表或独立路由 |
+| [legacy-rule-compat](../plugins/legacy-rule-compat/README.md) | `game_msg_filter` | 默认关闭，按后端流处理 1103 实时可见性，不接入录像 |
 | [postgres-compat](../plugins/postgres-compat/README.md) | `configure` 适配 | 连接前处理 PostgreSQL 配置；默认关闭自动 schema 同步 |
 
 manifest 的“无插件依赖”不等于“无运行条件”。例如 `public-replay-web` 需要可用的

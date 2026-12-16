@@ -36,6 +36,7 @@
 | 任务/目录 | 先读 |
 | --- | --- |
 | 主服务、房间/重连、单局结束、插件宿主、通用 DataManager | [宿主与插件入口](plugins/README.md) |
+| 1103 实时里侧除外可见性 | [legacy-rule-compat](plugins/legacy-rule-compat/README.md) |
 | TT 认证、计分、Match/单局记录 | [ladder-core](plugins/ladder-core/README.md) |
 | 卡组识别、模板、分类/展示元数据 | [deck_analysis](plugins/deck_analysis/README.md) |
 | 排行榜、玩家查询、卡组胜率 | [ladder-analytics](plugins/ladder-analytics/README.md) |
