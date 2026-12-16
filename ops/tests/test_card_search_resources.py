@@ -216,6 +216,56 @@ class ResourceTests(unittest.TestCase):
         self.assertEqual(before, after)
 
     # ---- baseline install
+    def test_pinned_index_required_and_idempotent(self):
+        modern, history = self.modern("m1"), self.history()
+        index = csr.ensure_search_index(self.data, modern, history)
+        index.pop("reused")
+        lock = {"format": 2, "index": index, "modern": csr.describe(self.data, "modern", modern),
+                "history": csr.describe(self.data, "history", history)}
+        versions = self.root / "versions.json"
+
+        def save():
+            versions.write_text(json.dumps({"cardSearch": lock, "cardSearchSource":
+                                {"directory": "card-search", "commit": "a" * 40}}))
+
+        save()
+        checkout = self.root / "checkout"
+        for row in csr.locked_files(csr.read_json(versions)):
+            dest = checkout / "card-search" / row["path"]
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes((self.data.root / row["path"]).read_bytes())
+        data = csr.DataDirectory(self.root / "app/plugins/card-search/data")
+        source = checkout / "card-search" / index["path"]
+        original = source.read_bytes()
+        source.unlink()
+        with self.assertRaises(csr.CardSearchError):
+            csr.install_baseline(data, versions, checkout)
+        self.assertFalse(data.active_path.exists())
+        source.write_bytes(original)
+        with sqlite3.connect(source) as db:
+            db.execute("UPDATE meta SET value='wrong' WHERE key='historyRevision'")
+        db.close()
+        index.update(bytes=source.stat().st_size, sha256=csr.sha256_file(source))
+        save()
+        with self.assertRaisesRegex(csr.CardSearchError, "metadata"):
+            csr.install_baseline(data, versions, checkout)
+        self.assertFalse(data.active_path.exists())
+        source.write_bytes(original)
+        index.update(bytes=len(original), sha256=csr.sha256_file(source))
+        save()
+        self.assertTrue(csr.install_baseline(data, versions, checkout)["pointerCreated"])
+        pointer = data.active_path.read_bytes()
+        self.assertEqual(csr.install_baseline(data, versions, checkout)["installed"], [])
+        self.assertEqual(csr.check_installed(self.root / "app", versions), index)
+        (data.root / index["path"]).write_bytes(b"X" + original[1:])
+        with self.assertRaises(csr.CardSearchError):
+            csr.install_baseline(data, versions, checkout)
+        self.assertEqual(data.active_path.read_bytes(), pointer)
+        del lock["index"]
+        save()
+        with self.assertRaisesRegex(csr.CardSearchError, "locked index"):
+            csr.install_baseline(data, versions, checkout)
+
     def test_install_baseline_verifies_locks_and_never_resets_an_existing_pointer(self):
         modern = self.modern("m1")
         revision = self.history()

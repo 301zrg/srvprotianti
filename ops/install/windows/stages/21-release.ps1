@@ -20,6 +20,7 @@ function V21-Unpack {
 
 function R21-Resources {
   $App = $script:L.App
+  Invoke-NativeLive 'python' @((Get-OpsPy), 'card-search-check', '--application', $App, '--versions', ($script:L.Input + '\ops\versions.json')) 'card-search-check'
   if ((Test-Path "$App\ygopro") -or (Test-Path "$App\plugins\card-catalog\databases")) { Stop-Install 'Existing resource target' }
   Copy-Item -LiteralPath ($script:L.Release + '\components\engine') -Destination "$App\ygopro" -Recurse
   Copy-Item -LiteralPath ($script:L.Release + '\components\catalog') -Destination "$App\plugins\card-catalog\databases" -Recurse

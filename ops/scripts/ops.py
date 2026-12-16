@@ -214,7 +214,47 @@ def private_source(relative):
             or (parts[0] in {"services", "plugins"} and "data" in parts))
 
 
-def release(source, output, release_id, components, include_public=()):
+def card_resources():
+    # Also support importing ops.py by absolute path in the offline tools.
+    import importlib
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        return importlib.import_module("card_search_resources")
+    finally:
+        sys.path.pop(0)
+
+
+def check_cards(application, versions):
+    csr = card_resources()
+    try:
+        return csr.check_installed(application, versions)
+    except (csr.CardSearchError, sqlite3.Error) as error:
+        raise OpsError(str(error)) from error
+
+
+def release(source, output, release_id, components, include_public=(), card_checkout=None):
+    versions = Path(source) / "ops/versions.json"
+    if not versions.is_file() or "cardSearch" not in read_json(versions):
+        require(not card_checkout, "Card checkout requires a resource lock")
+        return _release(source, output, release_id, components, include_public, [])
+    csr = card_resources()
+    with tempfile.TemporaryDirectory() as temp:
+        checkout = Path(card_checkout) if card_checkout else Path(temp) / "checkout"
+        data = csr.DataDirectory(Path(temp) / "data")
+        try:
+            files = csr.locked_files(read_json(versions))
+            if not card_checkout:
+                csr.fetch_checkout(versions, checkout)
+            csr.install_baseline(data, versions, checkout)
+        except (csr.CardSearchError, sqlite3.Error) as error:
+            raise OpsError(str(error)) from error
+        # Do not archive the live data tree, lock, journals or review reports.
+        names = [row["path"] for row in files] + ["active.json"]
+        cards = [(data.root / name, "application/plugins/card-search/data/" + name) for name in names]
+        return _release(source, output, release_id, components, include_public, cards)
+
+
+def _release(source, output, release_id, components, include_public, cards):
     source = resolve_source(source)
     require(source.is_dir(), "Application source must be a directory")
     require(bool(ID.fullmatch(release_id)), "release-id must be a lowercase portable identifier")
@@ -253,6 +293,9 @@ def release(source, output, release_id, components, include_public=()):
         require(path.is_file() and not path.is_symlink(), f"Non-regular public source: {relative}")
         require(not any(parent.is_symlink() for parent in path.parents), "Source contains a symlink ancestor")
         inputs.append((path, "application/" + relative))
+    if cards:
+        require("application/ops/versions.json" in {name for _, name in inputs}, "Release lacks card resource lock")
+        inputs.extend(cards)
     component_info = []
     seen = set()
     for name, value in components:
@@ -1062,6 +1105,8 @@ def preflight(application, engine, catalog, versions=None, target="linux"):
     catalog_result = catalog_check(catalog, versions)
     if versions:
         manifest = read_json(versions)
+        if "cardSearch" in manifest:
+            check_cards(application, versions)
         for row in manifest.get("resourceFingerprints", []):
             scope = row.get("scope", "engine")
             require(scope in {"engine", "catalog"}, "Unknown resource fingerprint scope")
@@ -1086,6 +1131,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     release_parser = sub.add_parser("release", help="Snapshot public working-tree code and explicit full engine/resources")
+    release_parser.add_argument("--card-search-checkout", help="Offline pinned checkout; otherwise fetch via Git LFS")
     release_parser.add_argument("--source", required=True)
     release_parser.add_argument("--output", required=True)
     release_parser.add_argument("--release-id", required=True)
@@ -1115,6 +1161,9 @@ def main():
     for argument in ("application", "engine", "catalog"):
         preflight_parser.add_argument("--" + argument, required=True)
     preflight_parser.add_argument("--versions")
+    cards_parser = sub.add_parser("card-search-check", help="Verify installed snapshots and prebuilt index without network")
+    cards_parser.add_argument("--application", required=True)
+    cards_parser.add_argument("--versions", required=True)
     catalog_parser = sub.add_parser("catalog-check", help="Read-only four-language CDB/LFS checks; no engine or database required")
     catalog_parser.add_argument("--catalog", required=True)
     catalog_parser.add_argument("--versions")
@@ -1125,7 +1174,7 @@ def main():
     try:
         if arguments.action == "release":
             result = release(arguments.source, arguments.output, arguments.release_id, arguments.component,
-                             arguments.include_public)
+                             arguments.include_public, arguments.card_search_checkout)
         elif arguments.action == "backup":
             plan_bytes = Path(arguments.plan).read_bytes()
             plan_sha256 = hashlib.sha256(plan_bytes).hexdigest()
@@ -1158,6 +1207,8 @@ def main():
         elif arguments.action == "restore":
             result = restore(arguments.batch, arguments.destination, Postgres(arguments.database, arguments.pg_bin),
                              arguments.confirm_new_database, arguments.owner_role, arguments.runtime_role, arguments.schema_tool)
+        elif arguments.action == "card-search-check":
+            result = check_cards(arguments.application, arguments.versions)
         elif arguments.action == "catalog-check":
             result = catalog_check(arguments.catalog, arguments.versions)
         elif arguments.action == "catalog-fetch":

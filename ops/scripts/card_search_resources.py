@@ -586,10 +586,7 @@ def _index_meta_matches(index_path, expected_meta):
         return False
 
 
-def ensure_search_index(data, modern_version, history_revision, *, force=False):
-    """Build or verify the prebuilt read-only search-index.sqlite for (modern, history)."""
-    check_modern_version(data, modern_version)
-    check_history_version(data, history_revision)
+def index_metadata(data, modern_version, history_revision):
     modern_dir = data.modern_dir(modern_version)
     history_dir = data.history_dir(history_revision)
     modern_manifest = read_json(modern_dir / "manifest.json")
@@ -607,6 +604,16 @@ def ensure_search_index(data, modern_version, history_revision, *, force=False):
         expected_meta[f"history.{lang}.sha256"] = history_manifest["locales"][LOCALES[lang]]["cardsSha256"]
         expected_meta[f"history.{lang}.bytes"] = str(history_manifest["locales"][LOCALES[lang]]["cardsBytes"])
 
+    return expected_meta
+
+
+def ensure_search_index(data, modern_version, history_revision, *, force=False):
+    """Build or verify the prebuilt read-only search-index.sqlite for (modern, history)."""
+    check_modern_version(data, modern_version)
+    check_history_version(data, history_revision)
+    modern_dir = data.modern_dir(modern_version)
+    history_dir = data.history_dir(history_revision)
+    expected_meta = index_metadata(data, modern_version, history_revision)
     target_dir = data.index_dir(modern_version, history_revision)
     index_path = target_dir / "search-index.sqlite"
     relative_path = f"indexes/{target_dir.name}/search-index.sqlite"
@@ -656,7 +663,7 @@ def ensure_search_index(data, modern_version, history_revision, *, force=False):
             cur = alias
         raise CardSearchError(f"Alias cycle detected at {raw}")
 
-    banlist = parse_banlist((history_dir / "lflist.conf").read_text(encoding="utf-8-sig"), history_manifest["banlist"])
+    banlist = parse_banlist((history_dir / "lflist.conf").read_text(encoding="utf-8-sig"), expected_meta["banlist"])
     limits = {}
     ignored_banlist = 0
     for code, limit in banlist.items():
@@ -1073,17 +1080,74 @@ def lock_entries(lock):
     return entries
 
 
+def locked_files(versions):
+    """Exact public paths allowed in offline releases, independent of runtime state."""
+    lock = versions["cardSearch"]
+    require(lock.get("format") == 2 and versions["cardSearchSource"]["directory"] == "card-search"
+            and re.fullmatch(r"[a-f0-9]{40}", versions["cardSearchSource"]["commit"]), "Invalid card search lock")
+    modern = checked_version_id(lock["modern"]["version"])
+    history = checked_version_id(lock["history"]["version"])
+    require(all("__" not in v and not v.endswith(".") for v in (modern, history)), "Ambiguous resource version")
+    expected = {f"modern/{modern}/cards.{lang}.cdb" for lang in LANGS}
+    expected.add(f"modern/{modern}/manifest.json")
+    expected.update(f"history/{history}/{loc}/{name}" for loc in LOCALES.values() for name in ("cards.cdb", "strings.conf"))
+    expected.update(f"history/{history}/{name}" for name in ("manifest.json", "card-search.json", "lflist.conf"))
+    index = lock.get("index")
+    require(isinstance(index, dict) and index.get("modern") == modern and index.get("history") == history
+            and index.get("path") == f"indexes/{modern}__{history}/search-index.sqlite", "Missing or mismatched locked index")
+    files = lock["modern"]["files"] + lock["history"]["files"]
+    require(len(files) == len(expected) and {row["path"] for row in files} == expected, "Invalid resource inventory")
+    return files + [index]
+
+
+def verify_index(data, lock, path):
+    index = lock["index"]
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size == index["bytes"]
+            and sha256_file(path) == index["sha256"], "Missing or damaged locked SQLite index")
+    require(_index_meta_matches(path, index_metadata(data, index["modern"], index["history"])),
+            "SQLite metadata differs from locked CDBs")
+    with open_cdb(path) as db:
+        require(db.execute("SELECT id FROM cards LIMIT 1").fetchone(), "Empty locked SQLite index")
+
+
+def verify_active(data, lock):
+    active = data.read_active()
+    require(active.get("index") == lock["index"] and
+            all(active[k]["current"] == lock[k]["version"] for k in ("modern", "history")),
+            "Active pointer differs from lock; use a coordinated release")
+
+
+def check_installed(application, versions_path):
+    versions = read_json(versions_path)
+    if "cardSearch" not in versions:
+        return {}
+    data = DataDirectory(Path(application) / "plugins/card-search/data")
+    lock = versions["cardSearch"]
+    for row in locked_files(versions):
+        path = data.root / row["path"]
+        require(path.is_file() and path.stat().st_size == row["bytes"] and sha256_file(path) == row["sha256"],
+                f"Installed resource missing or invalid: {row['path']}")
+    verify_index(data, lock, data.root / lock["index"]["path"])
+    verify_active(data, lock)
+    return lock["index"]
+
+
 def install_baseline(data, versions_path, source_checkout=None):
     """Install the versions pinned in versions.json; never replaces an existing pointer."""
     versions = read_json(versions_path)
     lock = versions.get("cardSearch")
     require(lock, "versions.json has no cardSearch lock")
+    pinned = lock.get("format") != 1 or "index" in lock
+    if pinned:
+        locked_files(versions)
     source_root = Path(source_checkout).absolute() if source_checkout else None
     if source_root is None:
         raise CardSearchError("Pass --source-checkout (a fixed-commit resource checkout) or use card-search-fetch")
     base = source_root / versions["cardSearchSource"]["directory"]
     installed = []
     with data.lock():
+        if pinned and data.active_path.exists():
+            verify_active(data, lock)
         for item in lock_entries(lock):
             version = item["version"]
             kind = "modern" if item is lock["modern"] else "history"
@@ -1115,6 +1179,8 @@ def install_baseline(data, versions_path, source_checkout=None):
                 else:
                     validate_history_directory(directory)
                     require(sha256_file(directory / "card-search.json") == item["markerSha256"], "History marker differs from lock")
+            if pinned:
+                verify_locked(base / kind / version)
             if target.exists():
                 require(target.is_dir(), f"Installed version is not a directory: {target}")
                 verify_locked(target)
@@ -1137,12 +1203,27 @@ def install_baseline(data, versions_path, source_checkout=None):
             except BaseException:
                 discard(staging)
                 raise
+        if pinned:
+            index = lock["index"]
+            origin = base / index["path"]
+            verify_index(data, lock, origin)
+            dest = data.root / index["path"]
+            if not dest.parent.exists():
+                staging = data.new_staging("indexes")
+                try:
+                    shutil.copyfile(origin, staging / dest.name)
+                    verify_index(data, lock, staging / dest.name)
+                    data.publish(staging, dest.parent)
+                    installed.append(index["path"])
+                finally:
+                    discard(staging)
+            verify_index(data, lock, dest)
         active = data.read_active()
         created = False
         if not data.active_path.is_file():
             modern_ver = lock["modern"]["version"]
             history_rev = lock["history"]["version"]
-            index_entry = ensure_search_index(data, modern_ver, history_rev)
+            index_entry = lock["index"] if pinned else ensure_search_index(data, modern_ver, history_rev)
             active["modern"] = {"current": modern_ver, "previous": None}
             active["history"] = {"current": history_rev, "previous": None}
             active["index"] = {k: index_entry[k] for k in ("modern", "history", "path", "bytes", "sha256")}
@@ -1176,6 +1257,11 @@ def fetch_checkout(versions_path, destination):
                         ["git", "config", "--local", "lfs.storage", str(destination / ".git" / "lfs")],
                         ["git", "lfs", "pull", "origin", f"--include={relative.as_posix()}/**", "--exclude="]):
             ops.run(command, cwd=destination, env=environment)
+        if versions.get("cardSearch", {}).get("format") == 2:
+            for row in locked_files(versions):
+                path = destination / relative / row["path"]
+                require(path.is_file() and path.stat().st_size == row["bytes"] and sha256_file(path) == row["sha256"],
+                        f"Downloaded resource missing or invalid: {row['path']}")
     except Exception:
         discard(destination)
         raise
