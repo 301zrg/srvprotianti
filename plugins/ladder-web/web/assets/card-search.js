@@ -58,7 +58,7 @@
     const submit=el('button',l[2]);submit.type='submit';
     const filter=el('label',null,'card-search-filter'),only=el('input');only.type='checkbox';only.checked=true;filter.append(only,el('span',l[3]));
     main.append(input,submit,filter);
-    const advanced=el('details',null,'card-search-advanced');advanced.append(el('summary',l[24]));
+    const advanced=el('details',null,'card-search-advanced'),advSummary=el('summary',l[24]);advanced.append(advSummary);
     const grid=el('div',null,'card-search-filter-grid'),controls={};
     const field=(parent,name,title,control)=>{
       const label=el('label',null,'card-search-field');label.append(el('span',title),control);parent.append(label);controls[name]=control;control.name=name;return control;
@@ -93,10 +93,26 @@
     const pager=el('div',null,'card-search-pager'),prev=button(l[48]),next=button(l[49]),pageNo=el('input'),pageLabel=el('span'),go=button(l[50]);
     pageNo.type='number';pageNo.min='1';pageNo.step='1';pageNo.setAttribute('aria-label',l[59]);pager.append(prev,pageLabel,next,pageNo,go);pager.hidden=true;
     left.append(results,pager);panes.append(left,detail);d.append(header,form,message,panes);document.body.append(d);
-    let controller=null,detailController=null,timer=null,epoch=0,detailEpoch=0,dispose=null,page=1,totalPages=0,version=null,composing=false;
-    function clearDetail(){++detailEpoch;detailController?.abort();dispose?.();dispose=null;detail.textContent=l[17];d.classList.remove('has-card');}
+    let controller=null,detailController=null,timer=null,epoch=0,detailEpoch=0,dispose=null,page=1,totalPages=0,version=null,composing=false,selectedId=null;
+    function syncSelected(){
+      for(const btn of results.querySelectorAll('.card-search-result')){
+        const active=selectedId!=null&&btn.dataset.targetId===String(selectedId);
+        btn.classList.toggle('is-selected',active);
+        btn.setAttribute('aria-pressed',active?'true':'false');
+      }
+    }
+    function clearDetail(){++detailEpoch;selectedId=null;syncSelected();detailController?.abort();dispose?.();dispose=null;detail.textContent=l[17];d.classList.remove('has-card');}
     function clearSearch(){++epoch;controller?.abort();clearTimeout(timer);results.replaceChildren();pager.hidden=true;clearDetail();}
     async function request(url,signal){const r=await fetch(url,{signal,credentials:'omit',cache:'no-store'});if(!r.ok)throw Object.assign(new Error(String(r.status)),{status:r.status});return r.json();}
+    function countActiveFilters(){
+      let count=0;
+      for(const [k,n] of Object.entries(controls)){
+        if(k==='sort'||k==='order')continue;
+        if(k==='scope'){if(n.value!=='name')count++;continue;}
+        if(!n.disabled&&(n.type==='checkbox'?n.checked:n.value!==''))count++;
+      }
+      return count;
+    }
     function syncFilters(){
       const cat=category.value,old=subtype.value;
       const allowed=cat==='monster'?typeKeys.filter((_,i)=>i<=9||(i>=15&&i<=20)):cat==='spell'?['normalSpellTrap','ritual','quickplay','continuous','equip','field']:cat==='trap'?['normalSpellTrap','continuous','counter']:typeKeys;
@@ -111,10 +127,12 @@
         wrap.classList.toggle('disabled',disable);
       }
       order.disabled=sort.value==='relevance';if(order.disabled)order.value='asc';
+      const activeCount=countActiveFilters();
+      advSummary.textContent=activeCount?`${l[24]} (${activeCount})`:l[24];
     }
     async function showCard(id){
       if(!validId(id))return;
-      clearDetail();const token=detailEpoch,language=lang();detailController=new AbortController();detail.textContent=l[5];d.classList.add('has-card');
+      clearDetail();selectedId=id;syncSelected();const token=detailEpoch,language=lang();detailController=new AbortController();detail.textContent=l[5];d.classList.add('has-card');
       try{
         const card=await request('/api/cards/'+id+'?lang='+language,detailController.signal);if(!d.open||token!==detailEpoch)return;
         detail.replaceChildren();const back=button(l[22],'card-search-back');back.addEventListener('click',()=>{clearDetail();results.querySelector('button')?.focus();});
@@ -128,19 +146,26 @@
         const facts=el('div',null,'card-search-facts');
         facts.append(el('p',describeType(card.type)));
         if(card.type&1){
-          facts.append(el('p',[card.attribute?bitName(card.attribute,attrNames):null,card.race?bitName(card.race,raceNames):null].filter(Boolean).join(' / ')));
-          facts.append(el('p','ATK '+stat(card.atk)+(card.def!=null?' / DEF '+stat(card.def):'')));
-          if(card.level!=null)facts.append(el('p',l[21]+': '+card.level));
-          if(card.lscale!=null)facts.append(el('p',l[64]+': '+card.lscale+' / '+card.rscale));
-          if(card.linkMarker!=null)facts.append(el('p',l[63]+': '+[[1,'↙'],[2,'↓'],[4,'↘'],[8,'←'],[32,'→'],[64,'↖'],[128,'↑'],[256,'↗']].filter(([bit])=>card.linkMarker&bit).map(([,arrow])=>arrow).join(' ')));
+          const tags=el('div',null,'card-search-tags');
+          if(card.attribute)tags.append(el('span',bitName(card.attribute,attrNames),'card-search-tag'));
+          if(card.race)tags.append(el('span',bitName(card.race,raceNames),'card-search-tag'));
+          if(card.level!=null)tags.append(el('span',l[21]+': '+card.level,'card-search-tag'));
+          tags.append(el('span','ATK '+stat(card.atk)+(card.def!=null?' / DEF '+stat(card.def):''),'card-search-tag'));
+          if(card.lscale!=null)tags.append(el('span',l[64]+': '+card.lscale+'/'+card.rscale,'card-search-tag'));
+          if(card.linkMarker!=null)tags.append(el('span',l[63]+': '+[[1,'↙'],[2,'↓'],[4,'↘'],[8,'←'],[32,'→'],[64,'↖'],[128,'↑'],[256,'↗']].filter(([bit])=>card.linkMarker&bit).map(([,arrow])=>arrow).join(' '),'card-search-tag'));
+          facts.append(tags);
         }
-        facts.append(el('p',(card.textSource==='history'?l[14]:l[15])+' · '+card.textVersion));
-        if(card.textFallback)facts.append(el('p',l[19]+': '+(languageNames[card.textLanguage]||card.textLanguage)));
-        const link=el('a',l[16]);link.href=image.href;link.target='_blank';link.rel='noopener noreferrer';facts.append(link);
-        if(validId(card.relatedPoolCardId)){const related=button(l[20]+' #'+card.relatedPoolCardId);related.addEventListener('click',()=>showCard(card.relatedPoolCardId));facts.append(related);}
+        const actions=el('div',null,'card-search-actions');
+        const link=el('a',l[16]);link.href=image.href;link.target='_blank';link.rel='noopener noreferrer';actions.append(link);
+        if(validId(card.relatedPoolCardId)){const related=button(l[20]+' #'+card.relatedPoolCardId);related.addEventListener('click',()=>showCard(card.relatedPoolCardId));actions.append(related);}
+        facts.append(actions);
         const names=el('details',null,'card-search-names');names.append(el('summary',l[61]));const dl=el('dl');for(const [code,name] of Object.entries(card.names||{})){if(name){dl.append(el('dt',languageNames[code]||code),el('dd',name));}}names.append(dl);
         body.append(image,facts);detail.append(back,title,meta,body,names,el('h4',card.activeHeader|| (card.textSource==='history'?l[14]:l[15])),el('div',card.activeText??card.desc??'','card-search-desc'));
         if(card.comparisonText!=null){const comparison=el('details',null,'card-search-comparison');comparison.append(el('summary',l[54]),el('p',card.comparisonHeader||''),el('div',card.comparisonText,'card-search-desc'));detail.append(comparison);}
+        const sourceMeta=el('div',null,'card-search-source-meta');
+        sourceMeta.append(el('span',(card.textSource==='history'?l[14]:l[15])+' · '+card.textVersion));
+        if(card.textFallback)sourceMeta.append(el('span',' · '+l[19]+': '+(languageNames[card.textLanguage]||card.textLanguage)));
+        detail.append(sourceMeta);
         if(global.SrvproCardImages)dispose=global.SrvproCardImages.mount(image,{cardId:card.queriedId||card.cardId,language});
       }catch(error){if(error.name!=='AbortError'&&token===detailEpoch&&d.open){detail.replaceChildren(el('p',l[7]));const back=button(l[22]);back.addEventListener('click',clearDetail);detail.append(back);}}
     }
@@ -159,10 +184,11 @@
         if(page>totalPages&&totalPages>0)return search(totalPages);
         message.textContent=data.total?l[18]+': '+data.total+' · '+((page-1)*data.pageSize+1)+'–'+Math.min(page*data.pageSize,data.total):l[6];
         for(const card of data.results){
-          const item=button('','card-search-result status-'+cardStatus(card));item.dataset.cardId=String(card.cardId);item.dataset.cardStatus=cardStatus(card);
+          const targetId=card.queriedId||card.cardId;
+          const item=button('','card-search-result status-'+cardStatus(card));item.dataset.cardId=String(card.cardId);item.dataset.targetId=String(targetId);item.dataset.cardStatus=cardStatus(card);item.setAttribute('aria-pressed','false');
           const line=el('div',null,'card-search-result-title');line.append(el('strong',card.name),statusTag(card));
           const summary=el('small',card.cardId+' · '+describeType(card.type)+(card.atk!=null?' · '+stat(card.atk)+(card.def!=null?'/'+stat(card.def):''):''));
-          item.append(line,summary);item.addEventListener('click',()=>showCard(card.queriedId||card.cardId));results.append(item);
+          item.append(line,summary);item.addEventListener('click',()=>showCard(targetId));results.append(item);
         }
         pager.hidden=totalPages<=1;pageLabel.textContent=page+' / '+totalPages;pageNo.max=String(Math.max(totalPages,1));pageNo.value=String(page);prev.disabled=page<=1;next.disabled=page>=totalPages;
         if(data.total===1&&(explicit||!global.matchMedia('(max-width: 640px)').matches))showCard(data.results[0].queriedId||data.results[0].cardId);
@@ -179,6 +205,7 @@
     form.addEventListener('submit',e=>{e.preventDefault();if(!composing)search(1,true,true);});
     reset.addEventListener('click',()=>{only.checked=true;for(const n of Object.values(controls)){if(n.type==='checkbox')n.checked=false;else n.value='';}controls.scope.value='name';sort.value='relevance';order.value='asc';syncFilters();search(1,Boolean(input.value.trim())||hasFilters());});
     close.addEventListener('click',()=>d.close());
+    d.addEventListener('click',e=>{if(e.target===d)d.close();});
     d.addEventListener('close',()=>{clearSearch();d.remove();dialog=null;if(previous?.isConnected)previous.focus();});
     syncFilters();d.showModal();input.focus();
   }

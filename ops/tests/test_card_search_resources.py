@@ -277,6 +277,30 @@ class ResourceTests(unittest.TestCase):
         with self.assertRaises(csr.CardSearchError):
             csr.parse_banlist(text, "2012.1.1")
 
+    def test_switch_builds_index_and_prune_removes_stale_indexes(self):
+        m1 = self.modern("m1")
+        h1 = self.history("h1")
+        csr.switch(self.data, "modern", m1)
+        csr.switch(self.data, "history", h1)
+        active1 = json.loads(self.data.active_path.read_text())
+        self.assertIn("index", active1)
+        idx1 = self.data.root / active1["index"]["path"]
+        self.assertTrue(idx1.is_file())
+        m2 = self.modern("m2", extra={1004: {"name": "Extra", "desc": "extra"}}, label="20260102")
+        csr.switch(self.data, "modern", m2)
+        m3 = self.modern("m3", extra={1005: {"name": "Extra3", "desc": "extra3"}}, label="20260103")
+        csr.switch(self.data, "modern", m3)
+        active2 = json.loads(self.data.active_path.read_text())
+        self.assertEqual(active2["index"]["modern"], m3)
+        self.assertEqual(active2["index"]["history"], h1)
+        idx2 = self.data.root / active2["index"]["path"]
+        self.assertTrue(idx2.is_file())
+        csr.prune(self.data, keep=0)
+        self.assertFalse(idx1.parent.exists())
+        self.assertTrue(idx2.is_file())
+        self.assertEqual(csr.main(["--data", str(self.data.root), "build-index", "--force"]), 0)
+        self.assertTrue(idx2.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,9 +7,10 @@
 
 ```text
 <data>/                      默认 plugins/card-search/data（Git 忽略，随联合备份保存）
-  active.json                插件读取的指针，原子写入
+  active.json                插件读取的指针，原子写入（含 index 预建索引信息）
   modern/<版本>/             cards.{zh,ja,en,ko}.cdb + manifest.json（来源、字节、SHA-256、再分发说明）
   history/<revision>/        1103 环境目录原样副本 + card-search.json
+  indexes/<modern>__<hist>/  离线预建的只读 search-index.sqlite（派生产物，不入 Git/versions.json）
   reports/                   差异报告与 pending-review.json（待人工审查清单）
   journal.jsonl              操作日志
 ```

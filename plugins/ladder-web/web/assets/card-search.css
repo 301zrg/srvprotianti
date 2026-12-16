@@ -54,12 +54,17 @@
 .card-search-dialog .card-search-result {border-left:4px solid var(--status-line,#416a8b)}
 .card-search-dialog .card-search-result.status-outside {background:#20272e}
 .card-search-dialog .card-search-result:hover {background:#2b4054}
+.card-search-dialog .card-search-result.is-selected {background:#2f4c69;border-color:#7ec4ff;border-left-color:var(--status-line,#416a8b);box-shadow:inset 0 0 0 1px #7ec4ff}
 .card-search-pager {display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12px}
 .card-search-pager[hidden] {display:none}
 .card-search-pager input {width:64px}
 .card-search-dialog button:disabled {opacity:.42;cursor:not-allowed}
 .card-search-meta {display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
 .card-search-dialog .card-search-copy {font-size:12px;padding:4px 7px}
+.card-search-tags {display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.card-search-tag {display:inline-block;padding:2px 8px;border-radius:4px;background:#243447;border:1px solid #3a5068;font-size:12px;color:#d4e5f5}
+.card-search-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.card-search-source-meta {margin-top:14px;padding-top:8px;border-top:1px solid #304459;font-size:12px;color:#8ba6be}
 .card-search-names,.card-search-comparison {margin:12px 0;padding:9px;border:1px solid #3a5068;border-radius:5px}
 .card-search-names dl {display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px;margin:10px 0 0;font-size:13px}
 .card-search-names dt {color:#9db8d0}

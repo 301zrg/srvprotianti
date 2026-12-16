@@ -5,7 +5,8 @@
 - GET /api/cards/search：详见下方高级查询契约。四语名称匹配、精确 ID、固定池内过滤；空结果 200，错误查询 400，资源不可用 503。
 - GET /api/cards/:id?lang=...。池内使用历史效果文本，池外使用现代文本，语言回退明确标识。外链只用于卡图及百鸽页面，不请求外部查卡 API。
 - alias 不等于异画：同名同类型且存在 alias 的卡才归并为显示身份；规则同名异卡独立显示、按规则 alias 共享禁限。现代新增异画 ID 不自动变成历史卡池合法 ID，精确 ID 查询返回池外卡及历史对应卡链接。按名称查询不重复显示现代新增异画。
-- 仅启动时及版本指针更新时由独立 Worker 构建名称、各语言生效效果文本及结构化数值的内存索引；索引加载直接在 Worker 中读取 SQLite，不把全量 JSON 传给宿主。详情使用有界子进程、singleflight 和 LRU，普通加载失败保留当前有效快照。缺库不影响游戏宿主，未授权不变更引擎、统计或现网资源。
+- 离线预建只读检索库 `<data>/indexes/<modern>__<history>/search-index.sqlite`（由 `card_search_resources.py` 在 `activate`/`rollback`/`build-index` 时生成，`active.json` 记录校验和）。主线程启动与轮询仅校验指针、8 个 CDB 文件大小与预建索引 SHA-256，不加载 CDB 进内存，也不立即拉起 Worker。
+- 按需懒启动单个只读 Worker（`worker_threads`，`maxOldGenerationSizeMb: 96`、`maxYoungGenerationSizeMb: 16`）：首次 `search` 或 `detail` 请求到来时才启动并只读打开 `search-index.sqlite` 执行查询，详情复用同 Worker 内的 SQLite 连接与主线程 LRU，不再 `spawn` 子进程。默认空闲 5 分钟（`idleTimeoutMs: 300000`）自动终止 Worker 释放内存，同时保持 `status().available === true`，下次请求到来时无感拉起。缺库或损坏不影响游戏宿主，未授权不变更引擎、统计或现网资源。
 - 资源安装需 Node.js 支持 node:sqlite。当前本地候选锁定 modern-20261215-87122cba 与 1103-201103-v7；生产安装与生效版本需在联合发布时核对，不可提前展示尚未生效的历史效果。资源仓库未推送的版本锁不能直接远程部署。
 - 官网八页复用 card-search.js/css，桌面助手不启用查卡。QQ/Discord Bot 的命令与自动补全尚未接入。
 

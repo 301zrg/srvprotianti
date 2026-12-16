@@ -36,7 +36,10 @@ function fixtureRoot() {
   assert.strictEqual(tool(root, 'activate', '--kind', 'history', '--version', '1103-fixture-v1').status, 0);
   return {root, modernVersion};
 }
-function cleanup(root) { fs.rmSync(root, {recursive: true, force: true}); }
+async function cleanup(root) {
+  while (startedServices.length) await startedServices.pop().close?.();
+  fs.rmSync(root, {recursive: true, force: true});
+}
 
 async function start(dataDirectory, config = {}) {
   const hooks = {};
@@ -400,5 +403,80 @@ test('worker search queue is bounded and concurrent search/detail remain usable'
   assert.ok(results.some(r=>r.status==='rejected'&&r.reason.code==='busy'));
   assert.ok(results.every(r=>r.status==='fulfilled'||r.reason.code==='busy'));
   assert.equal((await service.detail(1001,'en')).cardId,1001);
+  assert.equal((await service.search({query:'alpha'})).total,1);
+});
+
+test('worker starts lazily, terminates when idle and respawns transparently', {skip}, async t=>{
+  const {root}=fixtureRoot();t.after(()=>cleanup(root));
+  const {service}=await start(path.join(root,'data'),{idleTimeoutMs:120});
+  assert.equal(service.status().available,true);
+  assert.equal(service.status().workerActive,false);
+  assert.equal((await service.search({query:'alpha'})).total,1);
+  assert.equal(service.status().workerActive,true);
+  await new Promise(resolve=>setTimeout(resolve,350));
+  assert.equal(service.status().workerActive,false);
+  assert.equal(service.status().available,true);
+  assert.equal((await service.detail(1001,'en')).cardId,1001);
+  assert.equal(service.status().workerActive,true);
+});
+
+test('integrity verification rejects same-size CDB tampering and banlist edits', {skip}, async t=>{
+  const {root,modernVersion}=fixtureRoot();t.after(()=>cleanup(root));
+  const cdbPath=path.join(root,'data','modern',modernVersion,'cards.en.cdb');
+  const origCdb=fs.readFileSync(cdbPath);
+  const tampered=Buffer.from(origCdb);
+  tampered[tampered.length-1]^=0xff;
+  fs.writeFileSync(cdbPath,tampered);
+  const s1=await start(path.join(root,'data'));
+  assert.equal(s1.service.status().available,false);
+  assert.equal(s1.service.status().error.code,'resource_verification_failed');
+  fs.writeFileSync(cdbPath,origCdb);
+  await s1.service.refresh();
+  assert.equal(s1.service.status().available,true);
+
+  const lfPath=path.join(root,'data','history','1103-fixture-v1','lflist.conf');
+  const origLf=fs.readFileSync(lfPath);
+  fs.writeFileSync(lfPath,origLf.toString('utf8')+'\n# edited\n');
+  await s1.service.refresh();
+  assert.equal(s1.service.status().error.code,'resource_verification_failed');
+  assert.equal(s1.service.status().catalogVersion,modernVersion,'keeps previous working version when verification fails');
+  fs.writeFileSync(lfPath,origLf);
+});
+
+test('worker reload failure keeps previous version and cache intact', {skip}, async t=>{
+  const {root,modernVersion}=fixtureRoot();t.after(()=>cleanup(root));
+  const {createWorkerService}=require('./lib/worker-service');
+  const stubWorker=path.join(root,'fail-reload-worker.js');
+  fs.writeFileSync(stubWorker,`
+    const {parentPort, workerData} = require('node:worker_threads');
+    const {openSqliteReadOnly, searchIndex} = require(${JSON.stringify(path.join(__dirname,'lib','sqlite-index.js'))});
+    let indexInfo = workerData.indexInfo;
+    let db = openSqliteReadOnly(indexInfo.indexPath);
+    parentPort.on('message', msg => {
+      try {
+        if (msg.op === 'reload') throw Object.assign(new Error('simulated_reload_failure'), {code: 'reload_failed'});
+        if (msg.op === 'search') parentPort.postMessage({type: 'result', id: msg.id, value: searchIndex(db, indexInfo, msg.args)});
+      } catch (err) {
+        parentPort.postMessage({type: 'result', id: msg.id, error: {code: err.code || 'err', message: err.message, range: false, reason: null}});
+      }
+    });
+  `);
+  const service=createWorkerService({
+    dataDir:path.join(root,'data'),
+    config:{reloadIntervalSeconds:30,maxConcurrentReads:3,maxQueuedReads:30,readTimeoutMs:4000,detailCacheEntries:50,idleTimeoutMs:300000},
+    log:silent,
+    workerPath:stubWorker
+  });
+  startedServices.push(service);
+  await service.refresh();
+  assert.equal(service.status().catalogVersion,modernVersion);
+  assert.equal((await service.search({query:'alpha'})).total,1);
+  assert.equal(service.status().workerActive,true);
+
+  const next=run([FIXTURE,root,'modern','20260102','2']).stdout.trim();
+  assert.equal(tool(root,'activate','--kind','modern','--version',next).status,0);
+  await service.refresh();
+  assert.equal(service.status().catalogVersion,modernVersion,'main thread must stay on old version when worker reload fails');
+  assert.equal(service.status().error.code,'reload_failed');
   assert.equal((await service.search({query:'alpha'})).total,1);
 });

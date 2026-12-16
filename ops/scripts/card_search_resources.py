@@ -32,12 +32,22 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 FORMAT = 1
+INDEX_FORMAT = 1
 LANGS = ("zh", "ja", "en", "ko")
+FALLBACK_ORDER = ("zh", "en", "ja", "ko")
 LOCALES = {"zh": "zh-CN", "ja": "ja-JP", "en": "en-US", "ko": "ko-KR"}
 DATAS_COLUMNS = ("id", "ot", "alias", "setcode", "type", "atk", "def", "level", "race", "attribute", "category")
 TEXT_COLUMNS = ("id", "name", "desc") + tuple(f"str{index}" for index in range(1, 17))
 UINT32_MAX = 4294967295
+TYPE_MONSTER = 0x1
+TYPE_SPELL = 0x2
+TYPE_TRAP = 0x4
 TYPE_TOKEN = 0x4000
+TYPE_PENDULUM = 0x1000000
+TYPE_LINK = 0x4000000
+EXTRA_MASK = 0x40 | 0x2000 | 0x800000 | 0x4000000
+MAX_ALIAS_DEPTH = 8
+STATUSES = ("forbidden", "limited", "semi", "unlimited", "outside", "token")
 SEPARATOR = "-" * 30
 SHA256_HEX = re.compile(r"[0-9a-f]{64}")
 VERSION_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
@@ -88,6 +98,57 @@ def checked_version_id(value, kind="version"):
 
 def normalize_text(value):
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", value or ""))
+
+
+def normalize_name(value):
+    text = unicodedata.normalize("NFKC", value or "").lower()
+    return "".join(ch for ch in text if unicodedata.category(ch)[0] not in ("P", "S", "Z", "C"))
+
+
+def normalize_effect(value):
+    text = unicodedata.normalize("NFKC", value or "").lower()
+    chars = [ch if unicodedata.category(ch)[0] in ("L", "N", "M") else " " for ch in text]
+    return re.sub(r" +", " ", "".join(chars)).strip()
+
+
+SPLIT_TEXT_RE = re.compile(r"^(\u30101103[^\n]*\u3011|\[1103[^\n]*\])\n([\s\S]*?)\n-{30}\n(\u3010[^\n]*\u3011|\[[^\n]*\])\n([\s\S]*)$")
+
+
+def split_active_text(value):
+    desc = (value or "").replace("\r\n", "\n").replace("\r", "\n")
+    match = SPLIT_TEXT_RE.match(desc)
+    return match.group(2) if match else desc
+
+
+def classify_zone(card_type):
+    value = int(card_type or 0)
+    if (value & TYPE_MONSTER) and (value & EXTRA_MASK):
+        return "extra"
+    if value & TYPE_MONSTER:
+        return "monster"
+    if value & TYPE_SPELL:
+        return "spell"
+    if value & TYPE_TRAP:
+        return "trap"
+    return None
+
+
+def decode_stats(card_type, atk, def_val, level, race, attribute):
+    t = int(card_type or 0)
+    monster = (t & TYPE_MONSTER) != 0
+    link = (t & TYPE_LINK) != 0
+    pendulum = (t & TYPE_PENDULUM) != 0
+    lv = int(level or 0) & 0xFFFFFFFF
+    return {
+        "atk": atk if monster else None,
+        "def": def_val if (monster and not link) else None,
+        "link_marker": def_val if (monster and link) else None,
+        "level": (lv & 0xFF) if monster else None,
+        "lscale": ((lv >> 24) & 0xFF) if (monster and pendulum) else None,
+        "rscale": ((lv >> 16) & 0xFF) if (monster and pendulum) else None,
+        "race": race if monster else None,
+        "attribute": attribute if monster else None,
+    }
 
 
 # --------------------------------------------------------------------------- CDB access
@@ -208,6 +269,11 @@ class DataDirectory:
 
     def history_dir(self, revision):
         return self.root / "history" / checked_version_id(revision, "history revision")
+
+    def index_dir(self, modern_version, history_revision):
+        m = checked_version_id(modern_version, "modern version")
+        h = checked_version_id(history_revision, "history revision")
+        return self.root / "indexes" / f"{m}__{h}"
 
     @property
     def reports(self):
@@ -469,6 +535,292 @@ def modern_pool_coverage(data, version, revision):
     return sorted(pool - modern)
 
 
+# --------------------------------------------------------------------------- prebuilt search index
+
+def _read_index_source_rows(cdb_path):
+    rows = {}
+    with open_cdb(cdb_path) as db:
+        for row in db.execute(
+            "SELECT d.id, d.alias, d.type, t.name, d.atk, d.def, d.level, d.race, d.attribute, t.desc "
+            "FROM datas d LEFT JOIN texts t ON t.id = d.id"
+        ):
+            code, alias, ctype, name, atk, def_val, level, race, attribute, desc = row
+            clean_name = name if isinstance(name, str) and name.strip() else None
+            errata = desc_is_dual(desc)
+            active_desc = split_active_text(desc) if errata else (desc or "")
+            rows[code] = {
+                "alias": alias,
+                "type": ctype,
+                "name": clean_name,
+                "errata": errata,
+                "stats": decode_stats(ctype, atk, def_val, level, race, attribute),
+                "effect": normalize_effect(active_desc),
+            }
+    return rows
+
+
+def _pick_name(names, language, fallback_id):
+    for candidate in (language, "zh", "en", "ja", "ko"):
+        if names.get(candidate):
+            return names[candidate], candidate
+    return str(fallback_id), None
+
+
+def _same_artwork(rows_by_lang, frm, to):
+    for lang in LANGS:
+        a = rows_by_lang[lang].get(frm)
+        b = rows_by_lang[lang].get(to)
+        if a and b and a["name"] and b["name"]:
+            return a["name"] == b["name"] and a["type"] == b["type"]
+    return False
+
+
+def _index_meta_matches(index_path, expected_meta):
+    if not index_path.is_file():
+        return False
+    try:
+        with open_cdb(index_path) as db:
+            found = dict(db.execute("SELECT key, value FROM meta").fetchall())
+        return all(found.get(k) == v for k, v in expected_meta.items())
+    except (sqlite3.Error, OSError):
+        return False
+
+
+def ensure_search_index(data, modern_version, history_revision, *, force=False):
+    """Build or verify the prebuilt read-only search-index.sqlite for (modern, history)."""
+    check_modern_version(data, modern_version)
+    check_history_version(data, history_revision)
+    modern_dir = data.modern_dir(modern_version)
+    history_dir = data.history_dir(history_revision)
+    modern_manifest = read_json(modern_dir / "manifest.json")
+    history_manifest = read_json(history_dir / "manifest.json")
+    expected_meta = {
+        "indexFormat": str(INDEX_FORMAT),
+        "modernVersion": modern_version,
+        "historyRevision": history_revision,
+        "banlist": history_manifest["banlist"],
+        "banlistSha256": history_manifest["banlistSha256"],
+    }
+    for lang in LANGS:
+        expected_meta[f"modern.{lang}.sha256"] = modern_manifest["files"][lang]["sha256"]
+        expected_meta[f"modern.{lang}.bytes"] = str(modern_manifest["files"][lang]["bytes"])
+        expected_meta[f"history.{lang}.sha256"] = history_manifest["locales"][LOCALES[lang]]["cardsSha256"]
+        expected_meta[f"history.{lang}.bytes"] = str(history_manifest["locales"][LOCALES[lang]]["cardsBytes"])
+
+    target_dir = data.index_dir(modern_version, history_revision)
+    index_path = target_dir / "search-index.sqlite"
+    relative_path = f"indexes/{target_dir.name}/search-index.sqlite"
+    if not force and _index_meta_matches(index_path, expected_meta):
+        return {
+            "modern": modern_version,
+            "history": history_revision,
+            "path": relative_path,
+            "bytes": index_path.stat().st_size,
+            "sha256": sha256_file(index_path),
+            "reused": True,
+        }
+
+    modern = {lang: _read_index_source_rows(modern_dir / f"cards.{lang}.cdb") for lang in LANGS}
+    history = {lang: _read_index_source_rows(history_dir / LOCALES[lang] / "cards.cdb") for lang in LANGS}
+    pool_ids = set(history["zh"].keys())
+    require(pool_ids, "History database is empty")
+    for lang in LANGS:
+        require(set(history[lang].keys()) == pool_ids, f"History language mismatch: {lang}")
+    require(modern["zh"], "Modern zh database is empty")
+
+    pool_canonical = {}
+    pool_groups = {}
+    for raw in pool_ids:
+        cur = raw
+        for depth in range(MAX_ALIAS_DEPTH + 1):
+            alias = history["zh"][cur]["alias"]
+            if not alias or alias == cur or alias not in pool_ids or not _same_artwork(history, cur, alias):
+                break
+            require(depth < MAX_ALIAS_DEPTH, f"Alias cycle detected at {raw}")
+            cur = alias
+        pool_canonical[raw] = cur
+        pool_groups.setdefault(cur, []).append(raw)
+
+    modern_meta = {}
+    for lang in LANGS:
+        for code, row in modern[lang].items():
+            if code not in modern_meta:
+                modern_meta[code] = (row["alias"], row["type"])
+
+    def rule_id(raw):
+        cur = raw
+        for _ in range(MAX_ALIAS_DEPTH + 1):
+            alias = history["zh"][cur]["alias"]
+            if not alias or alias == cur or alias not in pool_ids:
+                return cur
+            cur = alias
+        raise CardSearchError(f"Alias cycle detected at {raw}")
+
+    banlist = parse_banlist((history_dir / "lflist.conf").read_text(encoding="utf-8-sig"), history_manifest["banlist"])
+    limits = {}
+    ignored_banlist = 0
+    for code, limit in banlist.items():
+        if code not in pool_ids:
+            ignored_banlist += 1
+            continue
+        canon = rule_id(code)
+        limits[canon] = min(limits[canon], limit) if canon in limits else limit
+
+    by_raw = {}
+    card_records = []
+    name_records = []
+    raw_records = []
+
+    def append_card(cid, *, in_pool, ctype, display_rows, raw_ids, has_errata, limit, name_sources, related_pool_id=None, numeric_only=False):
+        names = {}
+        eff_raw = {}
+        for lang in LANGS:
+            row = display_rows[lang].get(cid)
+            names[lang] = row["name"] if row else None
+            eff_raw[lang] = row["effect"] if row else None
+            variants = set()
+            for source in name_sources:
+                for raw in raw_ids:
+                    r = source[lang].get(raw)
+                    if r and r["name"]:
+                        norm = normalize_name(r["name"])
+                        if norm:
+                            variants.add(norm)
+            for norm in sorted(variants):
+                name_records.append((cid, lang, norm))
+
+        disp = {}
+        disp_lang = {}
+        eff_norm = {}
+        eff_lang = {}
+        for lang in LANGS:
+            d_name, d_lang = _pick_name(names, lang, cid)
+            disp[lang] = d_name
+            disp_lang[lang] = d_lang
+            chosen_lang = next((cand for cand in (lang, *FALLBACK_ORDER) if names.get(cand) and eff_raw.get(cand) is not None), None)
+            eff_lang[lang] = chosen_lang
+            eff_norm[lang] = eff_raw.get(chosen_lang) if chosen_lang else None
+
+        stats = next((display_rows[lang][cid]["stats"] for lang in LANGS if cid in display_rows[lang]), None)
+        deck_eligible = (int(ctype) & TYPE_TOKEN) == 0
+        card_status = "outside" if not in_pool else ("token" if not deck_eligible else STATUSES[limit])
+        status_order = STATUSES.index(card_status)
+        card_records.append((
+            cid, 1 if in_pool else 0, 1 if numeric_only else 0, 1 if deck_eligible else 0,
+            limit, card_status, status_order, ctype, classify_zone(ctype),
+            stats["atk"], stats["def"], stats["level"], stats["lscale"], stats["rscale"], stats["link_marker"],
+            stats["race"], stats["attribute"], 1 if has_errata else 0, related_pool_id,
+            names["zh"], names["ja"], names["en"], names["ko"],
+            disp["zh"], disp["ja"], disp["en"], disp["ko"],
+            disp_lang["zh"], disp_lang["ja"], disp_lang["en"], disp_lang["ko"],
+            eff_norm["zh"], eff_norm["ja"], eff_norm["en"], eff_norm["ko"],
+            eff_lang["zh"], eff_lang["ja"], eff_lang["en"], eff_lang["ko"],
+        ))
+
+    for canonical, raw_ids in pool_groups.items():
+        for raw in raw_ids:
+            by_raw[raw] = canonical
+            raw_records.append((raw, canonical))
+        ctype = history["zh"][canonical]["type"]
+        token = (ctype & TYPE_TOKEN) != 0
+        has_errata = any(history[lang][raw]["errata"] for raw in raw_ids for lang in LANGS)
+        limit = None if token else limits.get(rule_id(canonical), 3)
+        append_card(canonical, in_pool=True, ctype=ctype, display_rows=history, raw_ids=raw_ids,
+                    has_errata=has_errata, limit=limit, name_sources=(history, modern))
+
+    modern_groups = {}
+    for start in modern_meta.keys():
+        if start in by_raw:
+            continue
+        cur = start
+        target = None
+        for depth in range(MAX_ALIAS_DEPTH + 1):
+            if cur in pool_canonical:
+                target = pool_canonical[cur]
+                break
+            alias = modern_meta[cur][0]
+            if not alias or alias == cur or alias not in modern_meta or not _same_artwork(modern, cur, alias):
+                break
+            require(depth < MAX_ALIAS_DEPTH, f"Alias cycle detected at {start}")
+            cur = alias
+        if target is not None:
+            by_raw[start] = start
+            raw_records.append((start, start))
+            append_card(start, in_pool=False, ctype=modern_meta[start][1], display_rows=modern, raw_ids=[start],
+                        has_errata=False, limit=None, name_sources=(modern,), related_pool_id=target, numeric_only=True)
+            continue
+        by_raw[start] = cur
+        raw_records.append((start, cur))
+        modern_groups.setdefault(cur, []).append(start)
+
+    nameless = 0
+    for canonical, raw_ids in modern_groups.items():
+        ctype = modern_meta[canonical][1]
+        append_card(canonical, in_pool=False, ctype=ctype, display_rows=modern, raw_ids=raw_ids,
+                    has_errata=False, limit=None, name_sources=(modern,))
+        if not any(modern[lang].get(canonical, {}).get("name") for lang in LANGS):
+            nameless += 1
+
+    expected_meta["statsJson"] = json.dumps({
+        "cards": len(card_records),
+        "poolCards": len(pool_groups),
+        "poolRawIds": len(pool_ids),
+        "modernRawIds": len(modern_meta),
+        "banlistEntries": len(banlist),
+        "ignoredBanlistEntries": ignored_banlist,
+        "namelessCards": nameless,
+    }, separators=(",", ":"))
+
+    target_dir.mkdir(parents=True, exist_ok=True)
+    tmp_path = target_dir / f".search-index.{uuid.uuid4().hex}.tmp"
+    try:
+        db = sqlite3.connect(tmp_path)
+        try:
+            db.execute("PRAGMA journal_mode = OFF")
+            db.execute("PRAGMA synchronous = OFF")
+            db.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+            db.execute(
+                "CREATE TABLE cards ("
+                "id INTEGER PRIMARY KEY, in_pool INTEGER NOT NULL, numeric_only INTEGER NOT NULL, "
+                "deck_eligible INTEGER NOT NULL, limit_count INTEGER, status TEXT NOT NULL, status_order INTEGER NOT NULL, "
+                "type INTEGER NOT NULL, zone TEXT, atk INTEGER, def INTEGER, level INTEGER, lscale INTEGER, rscale INTEGER, "
+                "link_marker INTEGER, race INTEGER, attribute INTEGER, has_errata_notice INTEGER NOT NULL, "
+                "related_pool_card_id INTEGER, "
+                "name_zh TEXT, name_ja TEXT, name_en TEXT, name_ko TEXT, "
+                "disp_zh TEXT NOT NULL, disp_ja TEXT NOT NULL, disp_en TEXT NOT NULL, disp_ko TEXT NOT NULL, "
+                "disp_lang_zh TEXT, disp_lang_ja TEXT, disp_lang_en TEXT, disp_lang_ko TEXT, "
+                "effect_zh TEXT, effect_ja TEXT, effect_en TEXT, effect_ko TEXT, "
+                "effect_lang_zh TEXT, effect_lang_ja TEXT, effect_lang_en TEXT, effect_lang_ko TEXT)"
+            )
+            db.execute("CREATE TABLE raw_ids (raw_id INTEGER PRIMARY KEY, card_id INTEGER NOT NULL)")
+            db.execute("CREATE TABLE card_names (card_id INTEGER NOT NULL, lang TEXT NOT NULL, norm TEXT NOT NULL)")
+            db.executemany("INSERT INTO meta (key, value) VALUES (?, ?)", expected_meta.items())
+            db.executemany("INSERT INTO cards VALUES (" + ",".join(["?"] * 39) + ")", card_records)
+            db.executemany("INSERT INTO raw_ids (raw_id, card_id) VALUES (?, ?)", raw_records)
+            db.executemany("INSERT INTO card_names (card_id, lang, norm) VALUES (?, ?, ?)", name_records)
+            db.execute("CREATE INDEX idx_card_names_norm ON card_names(norm, card_id)")
+            db.execute("CREATE INDEX idx_card_names_card ON card_names(card_id)")
+            db.execute("CREATE INDEX idx_cards_pool_status ON cards(in_pool, status, id)")
+            db.commit()
+            require(db.execute("PRAGMA quick_check").fetchall() == [("ok",)], "Generated search index failed quick_check")
+        finally:
+            db.close()
+        os.replace(tmp_path, index_path)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            tmp_path.unlink()
+        raise
+
+    return {
+        "modern": modern_version,
+        "history": history_revision,
+        "path": relative_path,
+        "bytes": index_path.stat().st_size,
+        "sha256": sha256_file(index_path),
+        "reused": False,
+    }
+
+
 # --------------------------------------------------------------------------- activation / rollback
 
 def switch(data, kind, version, *, rollback=False):
@@ -484,16 +836,21 @@ def switch(data, kind, version, *, rollback=False):
         require(entry.get("current") != version, f"{kind} version is already active: {version}")
         extra = {}
         counterpart = active["history" if kind == "modern" else "modern"].get("current")
+        index_entry = None
         if counterpart:
+            modern_version = version if kind == "modern" else counterpart
+            history_revision = counterpart if kind == "modern" else version
             try:
-                modern_version = version if kind == "modern" else counterpart
-                history_revision = counterpart if kind == "modern" else version
                 missing = modern_pool_coverage(data, modern_version, history_revision)
                 extra["poolIdsMissingFromModern"] = len(missing)
             except (OSError, sqlite3.Error, CardSearchError):
                 extra["poolIdsMissingFromModern"] = None
+            index_entry = ensure_search_index(data, modern_version, history_revision)
         before = entry.get("current")
         active[kind] = {"current": version, "previous": before}
+        if index_entry is not None:
+            active["index"] = {k: index_entry[k] for k in ("modern", "history", "path", "bytes", "sha256")}
+            extra["index"] = active["index"]
         active["updatedAt"] = now()
         write_json_atomic(data.active_path, active)
         data.journal("rollback" if rollback else "activate", kind=kind, version=version, previous=before)
@@ -672,6 +1029,21 @@ def prune(data, keep):
             for name in versions[keep:]:
                 discard(data.root / kind / name)
                 removed.append(f"{kind}/{name}")
+        indexes_dir = data.root / "indexes"
+        if indexes_dir.is_dir():
+            kept_modern = set(list_versions(data)["modern"])
+            kept_history = set(list_versions(data)["history"])
+            active_index = active.get("index") or {}
+            active_pair = (active_index.get("modern"), active_index.get("history"))
+            for item in sorted(indexes_dir.iterdir()):
+                if not item.is_dir():
+                    continue
+                if "__" in item.name:
+                    m, h = item.name.split("__", 1)
+                    if (m, h) == active_pair or (m in kept_modern and h in kept_history):
+                        continue
+                discard(item)
+                removed.append(f"indexes/{item.name}")
         data.journal("prune", removed=removed)
     return {"removed": removed}
 
@@ -768,8 +1140,12 @@ def install_baseline(data, versions_path, source_checkout=None):
         active = data.read_active()
         created = False
         if not data.active_path.is_file():
-            active["modern"] = {"current": lock["modern"]["version"], "previous": None}
-            active["history"] = {"current": lock["history"]["version"], "previous": None}
+            modern_ver = lock["modern"]["version"]
+            history_rev = lock["history"]["version"]
+            index_entry = ensure_search_index(data, modern_ver, history_rev)
+            active["modern"] = {"current": modern_ver, "previous": None}
+            active["history"] = {"current": history_rev, "previous": None}
+            active["index"] = {k: index_entry[k] for k in ("modern", "history", "path", "bytes", "sha256")}
             active["updatedAt"] = now()
             write_json_atomic(data.active_path, active)
             created = True
@@ -846,6 +1222,10 @@ def main(argv=None):
     fetch = sub.add_parser("fetch", help="Fetch the pinned resource commit (LFS) into a NEW checkout directory")
     fetch.add_argument("--versions", required=True)
     fetch.add_argument("--destination", required=True)
+    build_idx = sub.add_parser("build-index", help="Build or verify the prebuilt SQLite search index for active or specified versions")
+    build_idx.add_argument("--modern")
+    build_idx.add_argument("--history")
+    build_idx.add_argument("--force", action="store_true")
     arguments = parser.parse_args(argv)
     data = DataDirectory(arguments.data)
     try:
@@ -873,6 +1253,19 @@ def main(argv=None):
             result = {"entry": describe(data, arguments.kind, arguments.version)}
         elif arguments.action == "install-baseline":
             result = install_baseline(data, arguments.versions, arguments.source_checkout)
+        elif arguments.action == "build-index":
+            with data.lock():
+                active = data.read_active()
+                modern_ver = arguments.modern or active["modern"].get("current")
+                history_rev = arguments.history or active["history"].get("current")
+                require(modern_ver and history_rev, "Both modern and history versions must be specified or active")
+                index_entry = ensure_search_index(data, modern_ver, history_rev, force=arguments.force)
+                if active["modern"].get("current") == modern_ver and active["history"].get("current") == history_rev:
+                    active["index"] = {k: index_entry[k] for k in ("modern", "history", "path", "bytes", "sha256")}
+                    active["updatedAt"] = now()
+                    write_json_atomic(data.active_path, active)
+                data.journal("build-index", modern=modern_ver, history=history_rev, reused=index_entry["reused"])
+            result = {"index": index_entry}
         else:
             result = fetch_checkout(arguments.versions, arguments.destination)
         print(json.dumps({"success": True, "action": arguments.action, **result}, ensure_ascii=False))

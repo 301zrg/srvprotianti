@@ -17,12 +17,13 @@ function normalizeConfig(config = {}) {
     maxQueuedReads: integer(config.maxQueuedReads, 30, 0, 200),
     readTimeoutMs: integer(config.readTimeoutMs, 4000, 500, 30000),
     indexTimeoutMs: integer(config.indexTimeoutMs, 60000, 5000, 300000),
-    detailCacheEntries: integer(config.detailCacheEntries, 100, 1, 1000)
+    detailCacheEntries: integer(config.detailCacheEntries, 100, 1, 1000),
+    idleTimeoutMs: integer(config.idleTimeoutMs, 300000, 0, 3600000)
   };
 }
 
 // Local-only card lookup. Never touches the engine, card-catalog or the network; the
-// active modern + 1103 history snapshot comes from <dataDirectory>/active.json.
+// active modern + 1103 history snapshot and prebuilt SQLite index come from <dataDirectory>/active.json.
 module.exports.init = async api => {
   const config = normalizeConfig(api.config);
   if (!config.enabled) {
@@ -30,16 +31,20 @@ module.exports.init = async api => {
     return;
   }
   const dataDir = path.resolve(api.rootDir, config.dataDirectory);
-  const service=createWorkerService({dataDir,config,log:api.log});
-  api.hook('http_request',createHandler({service,log:api.log}));
-  api.provide('cardSearch',service);
-  // Startup can proceed even if lookup resources are missing or slow.
+  const service = createWorkerService({dataDir, config, log: api.log});
+  api.hook('http_request', createHandler({service, log: api.log}));
+  api.provide('cardSearch', service);
+  // Startup only verifies the lightweight pointer and prebuilt SQLite index; no Worker is
+  // spawned until the first search or detail request arrives.
   let timer;
-  try{
-    await Promise.race([service.refresh({force:false}),new Promise(resolve=>{timer=setTimeout(resolve,15000);timer.unref();})]);
-  }catch(error){api.log.warn({err:error},'Card search startup unavailable');}
-  finally{clearTimeout(timer);}
-
+  try {
+    await Promise.race([service.refresh({force: false}), new Promise(resolve => { timer = setTimeout(resolve, 15000); timer.unref(); })]);
+  } catch (error) {
+    api.log.warn({err: error}, 'Card search startup unavailable');
+  } finally {
+    clearTimeout(timer);
+  }
+  service.start();
 };
 
 module.exports._test = {normalizeConfig, createManager, createReader};
