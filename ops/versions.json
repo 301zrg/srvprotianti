@@ -174,16 +174,6 @@
           "sha256": "a18bbcf349e17a72d8a5d1e993849dab4989058cb6ae9c3178bf57c6b410dd27"
         },
         {
-          "path": "modern/modern-20261215-87122cba/cards.en.cdb-shm",
-          "bytes": 32768,
-          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
-        },
-        {
-          "path": "modern/modern-20261215-87122cba/cards.en.cdb-wal",
-          "bytes": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
           "path": "modern/modern-20261215-87122cba/cards.ja.cdb",
           "bytes": 11847680,
           "sha256": "d27e12522b0e6b6e1c4efd3c41e852f53037936eb10aab8a0dd0a48f1f6528d8"
@@ -192,16 +182,6 @@
           "path": "modern/modern-20261215-87122cba/cards.ko.cdb",
           "bytes": 10540032,
           "sha256": "18cc840176a3a4730195e81eb0c2d40f7991aa24238fb20c7252ba576ed5b823"
-        },
-        {
-          "path": "modern/modern-20261215-87122cba/cards.ko.cdb-shm",
-          "bytes": 32768,
-          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
-        },
-        {
-          "path": "modern/modern-20261215-87122cba/cards.ko.cdb-wal",
-          "bytes": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "path": "modern/modern-20261215-87122cba/cards.zh.cdb",
