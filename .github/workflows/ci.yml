@@ -59,7 +59,7 @@ jobs:
     timeout-minutes: 15
     services:
       postgres:
-        image: postgres:17
+        image: public.ecr.aws/docker/library/postgres:17
         env:
           POSTGRES_USER: drill_admin
           POSTGRES_PASSWORD: isolated-ci-only
