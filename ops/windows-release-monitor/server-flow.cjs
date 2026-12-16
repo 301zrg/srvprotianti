@@ -24,7 +24,7 @@ const code = error => /^[a-z][a-z0-9_]{0,79}$/.test(error?.message) ? error.mess
 function healthFailure(error) {
   const d = error?.healthFailure;
   if (!d || !['preflight', 'new', 'old'].includes(d.version) ||
-      !['hook_probe', 'process', 'maintenance', 'public_api', 'ladder_config', 'private_guard', 'template_download', 'game_port', 'http_port', 'startup_log'].includes(d.check) ||
+      !['hook_probe', 'process', 'maintenance', 'public_api', 'ladder_config', 'private_guard', 'card_search', 'template_download', 'game_port', 'http_port', 'startup_log'].includes(d.check) ||
       typeof d.reason !== 'string' || !/^[a-z][a-z0-9_]{0,79}$/.test(d.reason) || !Number.isSafeInteger(d.attempts) || d.attempts < 0 ||
       !Number.isSafeInteger(d.elapsedMilliseconds) || d.elapsedMilliseconds < 0) return undefined;
   return {version: d.version, check: d.check, reason: d.reason, attempts: d.attempts, elapsedMilliseconds: d.elapsedMilliseconds};

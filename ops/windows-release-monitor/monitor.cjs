@@ -17,6 +17,11 @@ function parseArgs(argv) {
       const value = argv[++index];
       if (!value || value.startsWith('--')) throw failure('CLI_INVALID', '--workspace 需要本机交接目录。');
       result.workspace = path.resolve(value);
+    } else if (option === '--draft') {
+      const value = argv[++index];
+      if (!value || value.startsWith('--')) throw failure('CLI_INVALID', '缺少草稿目录。');
+      result.draft = path.resolve(value);
+      result.preflight = true;
     } else if (option === '--once') result.once = true;
     else if (option === '--preflight') result.preflight = true;
     else if (option === '--remote-preflight') { result.preflight = true; result.remotePreflight = true; }
@@ -59,7 +64,7 @@ function createTransport(config, { execFile = promisify(cp.execFile), fetchImpl 
     if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(job?.manifest?.id || '')) throw failure('MANIFEST_INVALID', '批次编号无效。');
     return `${config.remoteBase}/${job.manifest.id}`;
   };
-  const powershell = script => execute(ssh, [...strict, config.sshHost, 'powershell.exe', '-NoProfile', '-NonInteractive', '-EncodedCommand', encodedScript(script)]);
+  const powershell = script => execute(ssh, [...strict, config.sshHost, 'powershell.exe', '-NoProfile', '-NonInteractive', '-EncodedCommand', encodedScript(script)], 120000);
   const scriptData = value => `$v = '${JSON.stringify(value).replace(/'/g, "''")}' | ConvertFrom-Json;`;
 
   async function readState(job) {
@@ -79,8 +84,10 @@ else { $locked = Test-Path -LiteralPath (Join-Path $v.remoteBase 'coordinator.lo
     const manifestPath = path.join(job.jobDir, 'manifest.json');
     if (sha256(fs.readFileSync(manifestPath)) !== job.manifestHash) throw failure('MANIFEST_CHANGED', '上传前批次清单发生变化。');
     const transfers = [{ source: manifestPath, relative: 'manifest.json', sha256: job.manifestHash }];
-    for (const file of job.manifest.files) transfers.push({ source: path.join(job.jobDir, file.source), relative: file.source, sha256: file.sha256 });
+    const payload = require('./card-search-release.cjs').releaseFiles(job.manifest);
+    for (const file of payload) transfers.push({ source: path.join(job.jobDir, file.source), relative: file.source, sha256: file.sha256 });
     const support = job.manifest.schemaVersion === 2 ? [...SUPPORT, 'release-options.cjs', 'deck-maintenance.cjs', 'discord-notifications.cjs'] : SUPPORT;
+    if (job.manifest.cardSearchResources) support.push('card-search-release.cjs');
     if (job.manifest.releaseNotes) support.push('announce-release.cjs');
     for (const name of support) {
       const source = path.join(supportDir, name);
@@ -105,9 +112,13 @@ foreach ($file in $manifest.files) {
   $parent = Split-Path -Parent (Join-Path $v.staging $file.source);
   New-Item -ItemType Directory -Path $parent -Force | Out-Null
 }
+foreach ($file in $manifest.cardSearchResources.files) {
+  $parent = Split-Path -Parent (Join-Path $v.staging ('card-search-resources/' + $file.path));
+  New-Item -ItemType Directory -Path $parent -Force | Out-Null
+}
 @{ directoriesReady = $true } | ConvertTo-Json -Compress`);
-    for (const file of remainingTransfers) await execute(scp, [...strict, file.source, `${config.sshHost}:${staging}/${file.relative}`], 120000);
-    const supportHashes = remainingTransfers.filter(file => !job.manifest.files.some(candidate => candidate.source === file.relative))
+    for (const file of remainingTransfers) await execute(scp, [...strict, file.source, `${config.sshHost}:${staging}/${file.relative}`], file.relative.startsWith('card-search-resources/') ? 600000 : 120000);
+    const supportHashes = remainingTransfers.filter(file => !payload.some(candidate => candidate.source === file.relative))
       .map(file => [file.relative, file.sha256]);
     const verification = { ...data, support: supportHashes };
     const prepared = await powershell(`$ErrorActionPreference = 'Stop'; ${scriptData(verification)}
@@ -116,17 +127,18 @@ if ((Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInva
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json;
 $expected = @(,@('manifest.json', $v.manifestHash));
 foreach ($file in $manifest.files) { $expected += ,@($file.source, $file.sha256) }
+foreach ($file in $manifest.cardSearchResources.files) { $expected += ,@(('card-search-resources/' + $file.path), $file.sha256) }
 foreach ($file in $v.support) { $expected += ,$file }
-foreach ($file in $expected) {
-  $candidate = Join-Path $v.staging $file[0];
-  if ((Get-FileHash -LiteralPath $candidate -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file[1]) { throw 'Uploaded candidate hash mismatch.' }
-}
-if (Test-Path -LiteralPath (Join-Path $v.remoteBase 'coordinator.lock')) { throw 'Global coordinator lock exists; prepared upload remains isolated.' }
-if (Test-Path -LiteralPath $v.batch) {
+function Confirm-Files($root,$message) {
   foreach ($file in $expected) {
-    $existing = Join-Path $v.batch $file[0];
-    if (!(Test-Path -LiteralPath $existing -PathType Leaf) -or (Get-FileHash -LiteralPath $existing -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file[1]) { throw 'Existing batch differs; do not overwrite. Use a new batch id after review.' }
+    $item = Join-Path $root $file[0]
+    if (!(Test-Path -LiteralPath $item -PathType Leaf) -or (Get-FileHash -LiteralPath $item).Hash -ne $file[1]) { throw $message }
   }
+}
+Confirm-Files $v.staging 'Uploaded candidate hash mismatch.'
+if (Test-Path -LiteralPath (Join-Path $v.remoteBase 'coordinator.lock')) { throw 'Global coordinator lock exists.' }
+if (Test-Path -LiteralPath $v.batch) {
+  Confirm-Files $v.batch 'Existing batch differs; use a new batch id.'
 } else { Move-Item -LiteralPath $v.staging -Destination $v.batch -ErrorAction Stop }
 @{ prepared = $true } | ConvertTo-Json -Compress`);
     if (jsonResponse(prepared.stdout).prepared !== true) throw failure('REMOTE_RESPONSE_INVALID', '服务器未确认候选上传校验。');
@@ -204,6 +216,18 @@ async function main(argv = process.argv.slice(2), overrides = {}) {
   const options = parseArgs(argv);
   const config = validateConfig(readJson(path.join(options.workspace, 'config.json')));
   const logger = overrides.logger || (line => console.log(`${new Date().toLocaleString('zh-CN', { hour12: false })} ${line}`));
+  if (options.draft) {
+    if (options.once || options.remotePreflight) throw failure('CLI_INVALID', '草稿仅支持本地预检。');
+    const jobDir = options.draft;
+    const manifest = validateManifest(readJson(path.join(jobDir, 'manifest.json')), path.basename(jobDir));
+    if (manifest.enabled) throw failure('CLI_INVALID', '草稿必须保持禁用。');
+    verifyPayload({jobDir, manifest});
+    const desktop = await require('./desktop-publish.cjs').preflightDesktop(manifest.desktop, {jobDir, log: logger});
+    const result = {status: 'DRAFT_PREFLIGHT_OK', id: manifest.id, files: manifest.files.length,
+      resources: manifest.cardSearchResources?.files.length || 0, desktop};
+    logger(JSON.stringify(result));
+    return result;
+  }
   const abort = new AbortController();
   const stop = () => { logger('已停止本机等待；服务器一次性协调进程仍按自身回执独立收尾。'); abort.abort(); };
   const signal = overrides.signal || abort.signal;

@@ -158,13 +158,13 @@
   },
   "cardSearchSource": {
     "repository": "https://github.com/301zrg/srvprotianti-resources.git",
-    "commit": "a94ec9c2ec13f5fdde91e71b721b3ce5cef8695b",
+    "commit": "f552d26810c22bb7b5d0565623d36b136de24dee",
     "directory": "card-search",
-    "status": "local-unpublished-candidate: publish and verify the pinned resource commit before deploying"
+    "status": "Pinned resource commit; LFS objects required"
   },
   "cardSearch": {
-    "format": 1,
-    "note": "Release baseline for 1103-201103-v7. Never resets an existing active pointer; activate only with matching server script/CDB release. Independent of engine/catalog resource fingerprints.",
+    "format": 2,
+    "note": "Pinned sources and prebuilt index. Baseline install never changes an existing active pointer. Release activation requires an explicit expected previous pointer. Independent of engine/catalog.",
     "modern": {
       "version": "modern-20261215-87122cba",
       "files": [
@@ -259,6 +259,13 @@
     },
     "candidates": {
       "history": []
+    },
+    "index": {
+      "modern": "modern-20261215-87122cba",
+      "history": "1103-201103-v7",
+      "path": "indexes/modern-20261215-87122cba__1103-201103-v7/search-index.sqlite",
+      "bytes": 37191680,
+      "sha256": "fbefbfde386fef357d369cfb97d09d9db24975b3cf43f1582c09c1cdb6760115"
     }
   },
   "resourceFingerprints": [

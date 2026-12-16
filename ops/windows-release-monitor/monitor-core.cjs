@@ -33,7 +33,7 @@ function validateManifest(manifest, folderId) {
   const invalid = () => { throw failure('MANIFEST_INVALID', `批次 ${folderId} 清单无效；请核对显式候选、文件路径和 SHA256。`); };
   if (!manifest || ![1, 2].includes(manifest.schemaVersion) || !ID.test(manifest.id || '') || manifest.id !== folderId || typeof manifest.title !== 'string' || !manifest.title.trim() || typeof manifest.enabled !== 'boolean' || !manifest.server || !manifest.health || !Array.isArray(manifest.files) || !Object.hasOwn(manifest, 'desktop')) invalid();
   const allowed = ['schemaVersion', 'id', 'title', 'enabled', 'server', 'files', 'health', 'desktop'];
-  if (manifest.schemaVersion === 2) allowed.push('deckReclassification', 'notifications', 'releaseNotes', 'runtimeCleanup');
+  if (manifest.schemaVersion === 2) allowed.push('deckReclassification', 'notifications', 'releaseNotes', 'runtimeCleanup', 'cardSearchResources');
   if (Object.keys(manifest).some(key => !allowed.includes(key))) invalid();
   const server = manifest.server, health = manifest.health;
   const absoluteWindows = value => typeof value === 'string' && /^[a-zA-Z]:[\\/]/.test(value) && !/[\x00-\x1f"<>|?*]/.test(value) && !value.split(/[\\/]/).includes('..');
@@ -47,8 +47,9 @@ function validateManifest(manifest, folderId) {
   if (manifest.files.length === 0 && !manifest.desktop) invalid();
   const destinations = new Set(), sources = new Set();
   for (const file of manifest.files) {
-    if (!file || !relative(file.path) || !relative(file.source) || privatePath(file.path) || privatePath(file.source) ||
-        /^(?:manifest\.json|state\.json|preflight-state\.json|server-coordinator\.cjs|server-flow\.cjs|release-options\.cjs|deck-maintenance\.cjs|discord-notifications\.cjs|announce-release\.cjs|release-announcement\.(?:json|lock)|launch-once\.ps1|read-state\.ps1)$/i.test(file.source) ||
+    if (!file || Object.hasOwn(file, 'resourceBytes') || Object.hasOwn(file, 'resourceImmutable') ||
+        /^card-search-resources(?:\/|$)/i.test(file.source) || !relative(file.path) || !relative(file.source) || privatePath(file.path) || privatePath(file.source) ||
+        /^(?:manifest\.json|state\.json|preflight-state\.json|server-coordinator\.cjs|server-flow\.cjs|card-search-release\.cjs|release-options\.cjs|deck-maintenance\.cjs|discord-notifications\.cjs|announce-release\.cjs|release-announcement\.(?:json|lock)|launch-once\.ps1|read-state\.ps1)$/i.test(file.source) ||
         !HASH.test(file.sha256 || '') || !(file.beforeSha256 === null || HASH.test(file.beforeSha256 || '')) || !['backend', 'website'].includes(file.phase) ||
         (file.phase === 'website' && !file.path.startsWith('plugins/ladder-web/web/')) ||
         destinations.has(file.path.toLowerCase()) || sources.has(file.source.toLowerCase())) invalid();
@@ -69,16 +70,20 @@ function below(root, relativePath) {
 
 function verifyPayload(job) {
   const realRoot = fs.realpathSync(job.jobDir);
-  for (const file of job.manifest.files) {
+  const cards = require('./card-search-release.cjs');
+  if (job.manifest.cardSearchResources) cards.verifyLock(job.manifest, readJson(path.join(__dirname, '../versions.json')));
+  for (const file of cards.releaseFiles(job.manifest)) {
     const filename = below(job.jobDir, file.source);
     let actual;
     try {
       const real = fs.realpathSync(filename);
       if (!real.startsWith(realRoot + path.sep) || !fs.statSync(real).isFile()) throw Error('path');
-      actual = sha256(fs.readFileSync(real));
+      if (file.resourceBytes && fs.statSync(real).size !== file.resourceBytes) throw Error('size');
+      actual = cards.digest(real);
     } catch { throw failure('PAYLOAD_HASH_MISMATCH', `候选文件缺失或越界：${file.source}`); }
     if (actual !== file.sha256) throw failure('PAYLOAD_HASH_MISMATCH', `候选文件 SHA256 不符：${file.source}`);
   }
+  cards.verifyPointer(job.manifest, job.jobDir, below);
   return job;
 }
 
