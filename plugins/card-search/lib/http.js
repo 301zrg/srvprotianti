@@ -1,7 +1,8 @@
 'use strict';
 
-const {LANGUAGES, parseCardId, validQueryText} = require('./normalize');
+const {LANGUAGES, parseCardId} = require('./normalize');
 const {searchCards, getCardDetail} = require('./search');
+const {parseOptions} = require('./query');
 
 const JSON_HEADERS = {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'};
 
@@ -44,14 +45,14 @@ function createHandler({manager, reader, cache, log}) {
       }
       const language = LANGUAGES.includes(params.lang) ? params.lang : 'zh';
       if (isSearch) {
-        const query = validQueryText(params.q);
-        if (query === null) { send(response, 400, {error: 'invalid_query'}); return true; }
+        let options;
+        try {options = parseOptions(params);} catch(error) {if(error instanceof RangeError) {send(response,400,{error:'invalid_query'});return true;} throw error;}
         const poolOnly = params.poolOnly === '1';
         const limit = /^\d{1,3}$/.test(params.limit ?? '') && Number(params.limit) >= 1 && Number(params.limit) <= 20 ? Number(params.limit) : 10;
         const snapshot = manager.snapshot();
         if (!snapshot) { unavailable(response); return true; }
         try {
-          send(response, 200, searchCards(snapshot, {query, language, poolOnly, limit}));
+          send(response, 200, searchCards(snapshot, {...options, language, poolOnly, limit}));
         } catch (error) {
           if (error instanceof RangeError) send(response, 400, {error: 'invalid_query'});
           else throw error;

@@ -2,6 +2,8 @@
 
 const fs = require('fs');
 const {LANGUAGES, normalizeName, parseCardId, pickName} = require('./normalize');
+const {matchesFilters,compareMatches,status} = require('./query');
+const {splitText} = require('./text');
 
 const TYPE_PENDULUM = 0x1000000;
 const TYPE_LINK = 0x4000000;
@@ -12,7 +14,7 @@ function toResult(card, language, queriedId) {
   const result = {
     cardId: card.id, name, nameLanguage, names: {...card.names}, zone: card.zone, type: card.type,
     inPool: card.inPool, limit: card.limit, hasErrataNotice: card.hasErrataNotice, deckEligible: card.deckEligible,
-    relatedPoolCardId: card.relatedPoolCardId,
+    relatedPoolCardId: card.relatedPoolCardId, status: status(card), ...card.stats,
     ygocdbUrl: `https://ygocdb.com/card/${card.id}`
   };
   if (queriedId !== undefined && queriedId !== card.id) result.queriedId = queriedId;
@@ -37,33 +39,41 @@ function rankCard(card, text, language, exactOnly) {
 
 // `query` is already validated and trimmed. Throws RangeError('empty_query') when the
 // normalized text is empty (punctuation only) so the caller can answer 400.
-function searchCards(snapshot, {query, language, poolOnly, limit}) {
-  const idQuery = parseCardId(query);
+function searchCards(snapshot, options) {
+  const {query, language, poolOnly, limit, page=1, scope='name', terms=[]}=options;
+  const idQuery = scope !== 'effect' ? parseCardId(query) : null;
   const matches = [];
-  const seen = new Set();
+  const eligible = card => card && (!poolOnly || card.inPool) && matchesFilters(card,options);
   if (idQuery !== null) {
-    const canonical = snapshot.byRaw.get(idQuery);
-    const card = canonical === undefined ? null : snapshot.cards.get(canonical);
-    if (card && (!poolOnly || card.inPool)) {
-      matches.push({card, rank: 0, queriedId: idQuery});
-      seen.add(card.id);
+    const card = snapshot.cards.get(snapshot.byRaw.get(idQuery));
+    if (eligible(card)) matches.push({card, rank: 0, queriedId: idQuery});
+  } else {
+    const text=normalizeName(query);
+    for (const card of snapshot.cards.values()) {
+      if (card.numericOnly || !eligible(card)) continue;
+      if (!query) {matches.push({card,rank:0});continue;}
+      const whole=scope==='effect'?-1:rankCard(card,text,language,false);
+      if (whole>=0) {matches.push({card,rank:whole});continue;}
+      const textLanguage=[language,...FALLBACK_ORDER].find(l=>card.names[l] && card.effects[l]!=null);
+      const effect=card.effects[textLanguage]||'';
+      let rank=0;
+      let ok=true;
+      for(const term of terms) {
+        const nameRank=scope==='effect'?-1:rankCard(card,term,language,false);
+        if(nameRank>=0) rank=Math.max(rank,nameRank);
+        else if(scope!=='name' && effect.includes(term)) rank=Math.max(rank,4);
+        else {ok=false;break;}
+      }
+      if(ok) matches.push({card,rank:Math.max(3,rank)});
     }
   }
-  const text = normalizeName(query);
-  if (!text) throw new RangeError('empty_query');
-  for (const card of snapshot.cards.values()) {
-    if (idQuery !== null || card.numericOnly || seen.has(card.id) || (poolOnly && !card.inPool)) continue;
-    const rank = rankCard(card, text, language, idQuery !== null);
-    if (rank >= 0) matches.push({card, rank});
-  }
-  matches.sort((a, b) => a.rank - b.rank || Number(b.card.inPool) - Number(a.card.inPool) || a.card.id - b.card.id);
-  const results = matches.slice(0, limit).map(match => toResult(match.card, language, match.queriedId));
-  let emptyReason = null;
-  if (!matches.length) emptyReason = poolOnly ? 'no_pool_match' : 'not_in_local_catalog';
-  return {
-    query, lang: language, poolOnly: Boolean(poolOnly), source: 'local', total: matches.length, results, emptyReason,
-    catalogVersion: snapshot.catalogVersion, poolVersion: snapshot.poolVersion
-  };
+  matches.sort(compareMatches(options,language,card=>pickName(card.names,language,card.id).name));
+  const total=matches.length, offset=(page-1)*limit;
+  const results=matches.slice(offset,offset+limit).map(match=>toResult(match.card,language,match.queriedId));
+  const emptyReason=total?null:poolOnly?'no_pool_match':'not_in_local_catalog';
+  return {query,lang:language,poolOnly:Boolean(poolOnly),scope,sort:options.sort,order:options.order,source:'local',
+    total,page,pageSize:limit,totalPages:Math.ceil(total/limit),results,emptyReason,
+    catalogVersion:snapshot.catalogVersion,poolVersion:snapshot.poolVersion};
 }
 
 function decodeRow(row) {
@@ -122,6 +132,8 @@ async function getCardDetail(snapshot, {reader, cache}, rawId, language) {
     if (!row) return null;
     detail = {...decodeRow(row), textLanguage, desc: String(row.desc ?? '').replace(/\r\n?/g, '\n'),
       textSource: card.inPool ? 'history' : 'modern', textVersion: card.inPool ? snapshot.poolVersion : snapshot.catalogVersion};
+    Object.assign(detail, splitText(card.inPool ? detail.desc : '' ));
+    if (!card.inPool) detail.activeText = detail.desc;
     cache.set(key, detail);
   }
   return {

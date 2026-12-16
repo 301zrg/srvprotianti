@@ -38,10 +38,10 @@ function indexMode(specText) {
     const db = open(file.path);
     try {
       const rows = db.prepare(
-        'SELECT d.id AS id, d.alias AS alias, d.type AS type, t.name AS name, ' +
+        'SELECT d.id AS id, d.alias AS alias, d.type AS type, t.name AS name, d.atk,d.def,d.level,d.race,d.attribute,t.desc, ' +
         "CASE WHEN (t.desc LIKE '【1103%' OR t.desc LIKE '[1103%') AND INSTR(t.desc, ?) > 0 THEN 1 ELSE 0 END AS errata " +
         'FROM datas d LEFT JOIN texts t ON t.id = d.id').all(SEPARATOR);
-      files[file.key] = rows.map(row => [row.id, row.alias, row.type, row.name, row.errata]);
+      files[file.key] = rows.map(row => [row.id, row.alias, row.type, row.name, row.errata, row.atk, row.def, row.level, row.race, row.attribute, row.desc]);
     } finally {
       db.close();
     }

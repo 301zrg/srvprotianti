@@ -308,3 +308,38 @@ test('init does not touch the network or the card-catalog service', {skip}, asyn
   await call('/api/cards/search?q=alpha');
   assert.strictEqual(outbound, 0);
 });
+
+test('advanced search: AND keywords, effective text, filters, sorting and pagination', {skip}, async t=>{
+  const {root}=fixtureRoot();t.after(()=>cleanup(root));
+  const {call}=await start(path.join(root,'data'));
+  const search=async params=>{
+    const r=await call('/api/cards/search?'+new URLSearchParams(params));assert.equal(r.status,200,JSON.stringify(params));return r.body;
+  };
+  const ids=r=>r.results.map(c=>c.cardId);
+  assert.deepEqual(ids(await search({q:'beast alpha',lang:'en'})),[1001]);
+  assert.deepEqual(ids(await search({q:'old en',scope:'effect',lang:'en',poolOnly:'1'})),[1001]);
+  assert.equal((await search({q:'new-en',scope:'effect',lang:'en',poolOnly:'1'})).total,0);
+  assert.deepEqual(ids(await search({q:'alpha old-en',scope:'all',lang:'en'})),[1001]);
+  const detail=(await call('/api/cards/1001?lang=en')).body;
+  assert.equal(detail.activeText,'old-en');assert.equal(detail.comparisonText,'new-en');
+  assert.deepEqual(ids(await search({category:'monster',race:'1',attribute:'1',levelMin:'3',levelMax:'3',atkMax:'1000',poolOnly:'1'})),[1001]);
+  assert.deepEqual(ids(await search({category:'monster',atkUnknown:'1',poolOnly:'1'})),[1007]);
+  assert.deepEqual(ids(await search({category:'spell',subtype:'normalSpellTrap',poolOnly:'1'})),[1002,1008]);
+  assert.equal((await search({q:'1001',atkMin:'2000'})).total,0);
+  for(const [key,id] of [['forbidden',1002],['limited',1001],['semi',1004],['unlimited',1005],['token',1006],['outside',2001]]){
+    const r=await search({status:key,browse:'1'});assert.ok(ids(r).includes(id));assert.ok(r.results.every(c=>c.status===key));
+  }
+  const a=await search({browse:'1',sort:'id',order:'asc',limit:'20'});
+  const first=await search({browse:'1',sort:'id',order:'asc',limit:'2',page:'1'});
+  const second=await search({browse:'1',sort:'id',order:'asc',limit:'2',page:'2'});
+  assert.equal(first.totalPages,Math.ceil(a.total/2));assert.deepEqual([...ids(first),...ids(second)],ids(a).slice(0,4));
+  const beyond=await search({browse:'1',limit:'2',page:'100'});assert.equal(beyond.total,a.total);assert.deepEqual(beyond.results,[]);
+  for(const order of ['asc','desc']){
+    const r=await search({browse:'1',sort:'atk',order,limit:'20'});const numbers=r.results.filter(c=>c.atk!=null&&c.atk>=0).map(c=>c.atk);
+    assert.deepEqual(numbers,[...numbers].sort((a,b)=>order==='asc'?a-b:b-a));
+    assert.ok(r.results.slice(numbers.length).every(c=>c.atk==null||c.atk<0));
+  }
+  for(const query of ['q=a&page=0','q=a&sort=garbage','q=a&attribute=3','q=a&race=3','q=a&atkMin=200&atkMax=100','q=a&defUnknown=1&defMin=0','q=a&scope=x','q=a&status=invalid','q=a&subtype=invalid']){
+    assert.equal((await call('/api/cards/search?'+query)).status,400,query);
+  }
+});
