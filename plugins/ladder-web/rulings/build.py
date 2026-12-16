@@ -34,7 +34,7 @@ def generate(source, cdb_root):
         require(isinstance(e["sources"],list) and bool(e["sources"]), "missing sources")
         for s in e["sources"]:
             url=urlparse(s["url"])
-            require(url.scheme=="https" and url.hostname and not url.username and not url.password and re.fullmatch(r"\d{4}-\d{2}-\d{2}",s["date"]), "invalid source")
+            require(url.scheme=="https" and url.hostname and not url.username and not url.password and (re.fullmatch(r"\d{4}-\d{2}-\d{2}",s["date"]) or (s.get("kind")=="reference" and s["date"]=="")), "invalid source")
     maps={}
     for lang,locale in LANGS.items():
         f=(cdb_root/locale/"cards.cdb").resolve()

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentRevision": "1103-rulings-20261216-01",
+  "contentRevision": "1103-rulings-20261217-02",
   "reference": "https://github.com/301zrg/specials/blob/HEAD/706-meta/CHANGELOG.md",
   "referenceVersion": "706-20261207",
   "entries": [
@@ -272,6 +272,3242 @@
         "ko": [
           "사이버 블레이더: 상대 몬스터 수",
           "상대 필드의 몬스터가 정확히 1장, 2장, 3장일 때 각각 대응하는 지속 효과가 적용된다. 효과가 누적되는 것은 아니다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-other-effect",
+      "category": "resolution",
+      "cardIds": [
+        43711255,
+        83764718
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=1",
+          "date": "2011-11-16",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=6",
+          "date": "2012-03-08",
+          "kind": "archive",
+          "age": 6
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：宣言的怪兽，能不能被其他卡的效果特殊召唤？（例：死者苏生(83764718)复活被宣言的怪兽）",
+          "宣言的怪兽，能不能被其他卡的效果特殊召唤？（例：死者苏生(83764718)复活被宣言的怪兽）\n能出场，但出场后不能攻击、不能主动改表示形式、效果无效、不能当融合/同调/超量素材\n\n融合召唤及仪式召唤是例外；另见本专题的融合/仪式召唤条目。"
+        ],
+        "ja": [
+          "禁止令：宣言されたモンスターを 他のカードの効果 で特殊召喚できるか？（例：《死者蘇生》(83764718)で宣言されたモンスターを蘇生）",
+          "宣言されたモンスターを 他のカードの効果 で特殊召喚できるか？（例：《死者蘇生》(83764718)で宣言されたモンスターを蘇生）\nできる。ただし出た後は攻撃できず、自分で表示形式を変更できず、効果は無効、融合・シンクロ・エクシーズ素材にもできない\n\n融合召喚・儀式召喚は例外。関連する融合・儀式召喚の項目を参照。"
+        ],
+        "en": [
+          "Prohibition：Can the declared monster be Special Summoned by another card's effect? (e.g. Monster Reborn(83764718) on a declared monster)",
+          "Can the declared monster be Special Summoned by another card's effect? (e.g. Monster Reborn(83764718) on a declared monster)\nYes, but after it comes out it cannot attack, cannot change its battle position on its own, its effects are negated, and it cannot be used as Fusion/Synchro/Xyz Material\n\nFusion and Ritual Summons are exceptions; see the separate Fusion/Ritual Summon entry."
+        ],
+        "ko": [
+          "금지령：선언된 몬스터를 다른 카드의 효과로 특수 소환할 수 있는가? (예: 죽은 자의 소생(83764718)(Monster Reborn)으로 선언된 몬스터를 소생)",
+          "선언된 몬스터를 다른 카드의 효과로 특수 소환할 수 있는가? (예: 죽은 자의 소생(83764718)(Monster Reborn)으로 선언된 몬스터를 소생)\n가능. 단, 나온 뒤에는 공격할 수 없고, 스스로 표시 형식을 변경할 수 없으며, 효과는 무효가 되고, 융합·싱크로·엑시즈 소재로도 쓸 수 없음\n\n융합 소환과 의식 소환은 예외이다. 별도의 융합·의식 소환 항목을 참조한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-graveyard",
+      "category": "resolution",
+      "cardIds": [
+        12538374,
+        37412656,
+        43711255,
+        69884162,
+        83011277
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=1",
+          "date": "2011-11-16",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：禁止令(43711255)生效前就在场的卡，之后送去墓地，\"送去墓地时\"的效果和墓地里的效果能不能用？（例：杀人番茄(83011277)被战斗破坏，拉怪；元素英雄 次新宇侠(69884162)被战斗破坏后，英雄爆破(37412656)能不能选它）",
+          "禁止令(43711255)生效前就在场的卡，之后送去墓地，\"送去墓地时\"的效果和墓地里的效果能不能用？（例：杀人番茄(83011277)被战斗破坏，拉怪；元素英雄 次新宇侠(69884162)被战斗破坏后，英雄爆破(37412656)能不能选它）\n能（直到它离开墓地为止）。二重怪兽\"在墓地视为通常怪兽\"、\"在墓地视为另一张卡名\"这类效果也照常适用，所以这张次新宇侠在墓地算通常怪兽，英雄爆破(37412656)能选它\n\n上一条的卡从墓地再次回到场上（例：黄泉青蛙(12538374)复活）\n第一次可以复活；回到场上后就算「被禁止」，以后再送墓也不能再用\n\n本服采用：二重怪兽的例外含寒波亭暂定裁定；不是全部组合都有同期单卡官方问答。"
+        ],
+        "ja": [
+          "禁止令：禁止令の適用前からフィールドにいたカードが、その後 墓地へ送られた 場合、「墓地へ送られた時」の効果や墓地で使う効果は使えるか？（例：《キラー・トマト》(83011277)が戦闘破壊されてリクルート；《E・HERO アナザー・ネオス》(69884162)が戦闘破壊された後、《ヒーローブラスト》(37412656)で選べるか）",
+          "禁止令の適用前からフィールドにいたカードが、その後 墓地へ送られた 場合、「墓地へ送られた時」の効果や墓地で使う効果は使えるか？（例：《キラー・トマト》(83011277)が戦闘破壊されてリクルート；《E・HERO アナザー・ネオス》(69884162)が戦闘破壊された後、《ヒーローブラスト》(37412656)で選べるか）\n使える（墓地から離れるまで）。デュアルモンスターの「墓地では通常モンスターとして扱う」や「墓地では別のカード名として扱う」といった効果もそのまま適用されるので、その《アナザー・ネオス》は墓地で通常モンスター扱いとなり、《ヒーローブラスト》(37412656)で選べる\n\n2のカードが墓地から 再びフィールドに戻った 場合（例：《黄泉ガエル》(12538374)の自己再生）\n1回目は自己再生できる。フィールドに戻った時点で「禁止化」となり、再び墓地へ送られても効果は使えない\n\n本サーバーの採用裁定。デュアルの例外は寒波亭の暫定裁定も含み、すべてに当時の個別公式回答があるわけではない。"
+        ],
+        "en": [
+          "Prohibition：A card that was on the field before Prohibition(43711255) applied is later sent to the Graveyard. Can its \"when sent to the GY\" effects and its GY effects be used? (e.g. Mystic Tomato(83011277) destroyed by battle, searching a monster; Elemental HERO Neos Alius(69884162) destroyed by battle — can Hero Blast(37412656) target it?)",
+          "A card that was on the field before Prohibition(43711255) applied is later sent to the Graveyard. Can its \"when sent to the GY\" effects and its GY effects be used? (e.g. Mystic Tomato(83011277) destroyed by battle, searching a monster; Elemental HERO Neos Alius(69884162) destroyed by battle — can Hero Blast(37412656) target it?)\nYes (until it leaves the Graveyard). Effects like a Gemini monster's \"treated as a Normal Monster in the GY\" and \"treated as another card name in the GY\" also keep applying, so that Neos Alius is a Normal Monster in the GY and Hero Blast(37412656) can target it\n\nThe card from #2 comes back to the field from the GY (e.g. Treeborn Frog(12538374) reviving)\nIt can revive the first time; once back on the field it becomes \"Prohibited\", so after it goes to the GY again it can no longer use its effects\n\nServer-adopted interpretation; the Gemini exception includes Kanpatei’s provisional ruling, not a contemporaneous official answer for every combination."
+        ],
+        "ko": [
+          "금지령：금지령(43711255) 적용 전부터 필드에 있던 카드가 이후 묘지로 보내졌을 때, \"묘지로 보내졌을 때\" 효과와 묘지에서 쓰는 효과를 쓸 수 있는가? (예: 킬러 토마토(83011277)(Mystic Tomato)가 전투로 파괴되어 덱에서 몬스터를 특수 소환; 엘리멘틀 히어로 어나더 네오스(69884162)(Elemental HERO Neos Alius)가 전투로 파괴된 뒤, 히어로 블래스트(37412656)로 고를 수 있는가?)",
+          "금지령(43711255) 적용 전부터 필드에 있던 카드가 이후 묘지로 보내졌을 때, \"묘지로 보내졌을 때\" 효과와 묘지에서 쓰는 효과를 쓸 수 있는가? (예: 킬러 토마토(83011277)(Mystic Tomato)가 전투로 파괴되어 덱에서 몬스터를 특수 소환; 엘리멘틀 히어로 어나더 네오스(69884162)(Elemental HERO Neos Alius)가 전투로 파괴된 뒤, 히어로 블래스트(37412656)로 고를 수 있는가?)\n가능 (묘지를 떠나기 전까지). 듀얼 몬스터의 \"묘지에서는 일반 몬스터로 취급\", \"묘지에서는 다른 카드명으로 취급\" 같은 효과도 그대로 적용되므로, 그 어나더 네오스는 묘지에서 일반 몬스터로 취급되고 히어로 블래스트(37412656)로 고를 수 있음\n\n2의 카드가 묘지에서 다시 필드로 돌아온 경우 (예: 황천 개구리(12538374)(Treeborn Frog)의 자기 소생)\n첫 번째 소생은 가능. 필드로 돌아온 시점에 「금지화」되므로, 다시 묘지로 가면 더 이상 효과를 쓸 수 없음\n\n서버 채택 재정이며 듀얼 예외는 칸파테이의 잠정 재정을 포함한다. 모든 조합에 당시 개별 공식 답변이 있는 것은 아니다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-return-hidden",
+      "category": "resolution",
+      "cardIds": [
+        31786629,
+        34471458,
+        43711255
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=28",
+          "date": "2013-04-13",
+          "kind": "archive",
+          "age": 28
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：禁止令(43711255)生效前就在场的卡，之后被弹回手卡、卡组或额外卡组，\"离场时\"\"回手卡时\"的效果能不能用？（例：命运女郎·莱蒂(34471458)被弹回手卡，从卡组拉命运女郎）",
+          "禁止令(43711255)生效前就在场的卡，之后被弹回手卡、卡组或额外卡组，\"离场时\"\"回手卡时\"的效果能不能用？（例：命运女郎·莱蒂(34471458)被弹回手卡，从卡组拉命运女郎）\n能\n\n上一条的卡回到手卡后，之后在手卡里的效果（例：雷龙(31786629)丢弃检索）\n不能（回到手卡后就算「被禁止」）\n\n采用2013-04-12后续确认；额外卡组按回卡组类推。"
+        ],
+        "ja": [
+          "禁止令：禁止令の適用前からフィールドにいたカードが、その後 手札・デッキ・エクストラデッキに戻った 場合、「フィールドから離れた時」「手札に戻った時」の効果は使えるか？（例：《フォーチュンレディ・ライティー》(34471458)がバウンスされ、デッキからフォーチュンレディを特殊召喚）",
+          "禁止令の適用前からフィールドにいたカードが、その後 手札・デッキ・エクストラデッキに戻った 場合、「フィールドから離れた時」「手札に戻った時」の効果は使えるか？（例：《フォーチュンレディ・ライティー》(34471458)がバウンスされ、デッキからフォーチュンレディを特殊召喚）\n使える\n\n4のカードが手札に戻った後、手札で効果を使えるか？（例：《サンダー・ドラゴン》(31786629)を捨ててサーチ）\n使えない（手札に戻った時点で「禁止化」）\n\n2013-04-12の後年の回答を採用。エクストラデッキはデッキに戻る場合から類推。"
+        ],
+        "en": [
+          "Prohibition：A card that was on the field before Prohibition(43711255) applied is returned to the hand, Deck or Extra Deck. Can its \"when it leaves the field / returns to the hand\" effects be used? (e.g. Fortune Lady Light(34471458) bounced to the hand, Special Summoning a Fortune Lady from the Deck)",
+          "A card that was on the field before Prohibition(43711255) applied is returned to the hand, Deck or Extra Deck. Can its \"when it leaves the field / returns to the hand\" effects be used? (e.g. Fortune Lady Light(34471458) bounced to the hand, Special Summoning a Fortune Lady from the Deck)\nYes\n\nAfter the card from #4 is in the hand, can its effects be used from the hand later? (e.g. discarding Thunder Dragon(31786629) to search)\nNo (once in the hand it is \"Prohibited\")\n\nUses the later 2013-04-12 answer; returning to the Extra Deck is by analogy with returning to the Deck."
+        ],
+        "ko": [
+          "금지령：금지령(43711255) 적용 전부터 필드에 있던 카드가 이후 패·덱·엑스트라 덱으로 돌아간 경우, \"필드를 벗어났을 때\", \"패로 돌아갔을 때\" 효과를 쓸 수 있는가? (예: 포츈 레이디 라이티(34471458)(Fortune Lady Light)가 패로 되돌아가서 덱에서 포츈 레이디를 특수 소환)",
+          "금지령(43711255) 적용 전부터 필드에 있던 카드가 이후 패·덱·엑스트라 덱으로 돌아간 경우, \"필드를 벗어났을 때\", \"패로 돌아갔을 때\" 효과를 쓸 수 있는가? (예: 포츈 레이디 라이티(34471458)(Fortune Lady Light)가 패로 되돌아가서 덱에서 포츈 레이디를 특수 소환)\n가능\n\n4의 카드가 패로 돌아간 뒤, 패에서 효과를 쓸 수 있는가? (예: 썬더 드래곤(31786629)(Thunder Dragon)을 버리고 서치)\n불가 (패로 돌아간 시점에 「금지화」)\n\n2013-04-12의 후속 답변을 채택하며 엑스트라 덱은 덱으로 돌아가는 경우를 유추한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-future-fusion",
+      "category": "resolution",
+      "cardIds": [
+        43711255,
+        77565204
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=6",
+          "date": "2012-03-08",
+          "kind": "archive",
+          "age": 6
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=12",
+          "date": "2012-04-11",
+          "kind": "archive",
+          "age": 12
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：先发动未来融合(77565204)选好融合怪兽，之后才发动禁止令(43711255)宣言那只融合怪兽，到时能不能特招？",
+          "先发动未来融合(77565204)选好融合怪兽，之后才发动禁止令(43711255)宣言那只融合怪兽，到时能不能特招？\n能特招，但出场后「被禁止」（不能攻击等）\n\n禁止令(43711255)宣言了某张怪兽，未来融合(77565204)能不能把它当作素材从卡组送去墓地？\n能，融合怪兽到时照常特招（未来融合(77565204)送墓时不算\"当作融合素材\"）\n\n禁止令(43711255)生效后，未来融合(77565204)能不能选被宣言的融合怪兽？\n不能\n\n采用2012年后续确认，须区分先选好融合怪兽和禁止令先适用。"
+        ],
+        "ja": [
+          "禁止令：先に《未来融合－フューチャー・フュージョン》(77565204)を発動して融合モンスターを選び、その後に《禁止令》(43711255)でその融合モンスターを宣言した場合、特殊召喚されるか？",
+          "先に《未来融合－フューチャー・フュージョン》(77565204)を発動して融合モンスターを選び、その後に《禁止令》(43711255)でその融合モンスターを宣言した場合、特殊召喚されるか？\n特殊召喚される。ただし出た後は「禁止化」（攻撃できない等）\n\n《禁止令》(43711255)で宣言されたモンスターを、《未来融合》(77565204)で素材としてデッキから墓地へ送れるか？\n送れる。融合モンスターも通常通り特殊召喚される（未来融合で墓地へ送る時点では「融合素材にした」扱いではないため）\n\n禁止令の適用後、《未来融合》(77565204)で宣言された融合モンスターを選べるか？\n選べない\n\n2012年の後年の回答を採用。融合モンスターを先に選んだ場合と禁止令が先に適用された場合を区別する。"
+        ],
+        "en": [
+          "Prohibition：You activated Future Fusion(77565204) and chose a Fusion Monster first, and only then Prohibition(43711255) was activated declaring that Fusion Monster. Is it still Special Summoned later?",
+          "You activated Future Fusion(77565204) and chose a Fusion Monster first, and only then Prohibition(43711255) was activated declaring that Fusion Monster. Is it still Special Summoned later?\nYes, it is Special Summoned, but it is \"Prohibited\" after it comes out (cannot attack, etc.)\n\nProhibition(43711255) declared a monster. Can Future Fusion(77565204) send that monster from the Deck to the GY as material?\nYes, and the Fusion Monster is Special Summoned as usual (sending cards with Future Fusion(77565204) does not count as \"using them as Fusion Material\")\n\nAfter Prohibition(43711255) applies, can Future Fusion(77565204) choose the declared Fusion Monster?\nNo\n\nUses later 2012 answers; distinguish choosing the Fusion Monster before Prohibition applies from doing so afterward."
+        ],
+        "ko": [
+          "금지령：먼저 미래융합-퓨처 퓨전(77565204)(Future Fusion)을 발동해서 융합 몬스터를 골랐고, 그 뒤에 금지령(43711255)으로 그 융합 몬스터를 선언한 경우, 나중에 특수 소환되는가?",
+          "먼저 미래융합-퓨처 퓨전(77565204)(Future Fusion)을 발동해서 융합 몬스터를 골랐고, 그 뒤에 금지령(43711255)으로 그 융합 몬스터를 선언한 경우, 나중에 특수 소환되는가?\n특수 소환됨. 단, 나온 뒤에는 「금지화」 (공격 불가 등)\n\n금지령(43711255)으로 선언된 몬스터를 미래융합(77565204)이 소재로 덱에서 묘지로 보낼 수 있는가?\n가능. 융합 몬스터도 평소처럼 특수 소환됨 (미래융합(77565204)으로 묘지에 보낼 때는 \"융합 소재로 사용한 것\"으로 취급하지 않기 때문)\n\n금지령(43711255) 적용 후, 미래융합(77565204)으로 선언된 융합 몬스터를 고를 수 있는가?\n불가\n\n2012년 후속 답변을 채택하며 융합 몬스터를 먼저 고른 경우와 금지령이 먼저 적용된 경우를 구분한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-temporary-banish",
+      "category": "resolution",
+      "cardIds": [
+        14087893,
+        36261276,
+        43711255
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=1",
+          "date": "2011-11-16",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：被宣言的卡被一时除外（例：亚空间物质传送装置(36261276)）或被月之书(14087893)盖伏后",
+          "被宣言的卡被一时除外（例：亚空间物质传送装置(36261276)）或被月之书(14087893)盖伏后\n照常回到场上，但限制不会因此解除"
+        ],
+        "ja": [
+          "禁止令：宣言されたカードが 一時的に除外 された（例：《亜空間物質転送装置》(36261276)）、または 《月の書》(14087893)で裏側表示 にされた場合",
+          "宣言されたカードが 一時的に除外 された（例：《亜空間物質転送装置》(36261276)）、または 《月の書》(14087893)で裏側表示 にされた場合\n普通にフィールドに戻るが、制限は解除されない"
+        ],
+        "en": [
+          "Prohibition：A declared card is temporarily banished (e.g. Interdimensional Matter Transporter(36261276)) or set face-down by Book of Moon(14087893)",
+          "A declared card is temporarily banished (e.g. Interdimensional Matter Transporter(36261276)) or set face-down by Book of Moon(14087893)\nIt returns to the field normally, but the restrictions are not lifted"
+        ],
+        "ko": [
+          "금지령：선언된 카드가 일시적으로 제외되거나 (예: 아공간 물질 전송장치(36261276)(Interdimensional Matter Transporter)), 달의 서(14087893)(Book of Moon)로 뒷면 표시가 된 경우",
+          "선언된 카드가 일시적으로 제외되거나 (예: 아공간 물질 전송장치(36261276)(Interdimensional Matter Transporter)), 달의 서(14087893)(Book of Moon)로 뒷면 표시가 된 경우\n평소처럼 필드로 돌아오지만, 제한은 풀리지 않음"
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-name-change",
+      "category": "resolution",
+      "cardIds": [
+        26439287,
+        43711255,
+        70095154,
+        89312388
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=1",
+          "date": "2011-11-16",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=54",
+          "date": "2015-01-14",
+          "kind": "archive",
+          "age": 54
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：禁止令(43711255)生效后才出场的卡，能不能变成被宣言的卡名？（例：宣言电子龙(70095154)后再召唤原始电子龙(26439287)；元素英雄 棱镜侠(89312388)复制电子龙(70095154)的卡名）",
+          "禁止令(43711255)生效后才出场的卡，能不能变成被宣言的卡名？（例：宣言电子龙(70095154)后再召唤原始电子龙(26439287)；元素英雄 棱镜侠(89312388)复制电子龙(70095154)的卡名）\n不能（禁止令(43711255)生效前就在场的那张可以）"
+        ],
+        "ja": [
+          "禁止令：禁止令の適用後にフィールドに出たカードが、宣言されたカード名になれるか？（例：《サイバー・ドラゴン》(70095154)宣言後に《プロト・サイバー・ドラゴン》(26439287)を召喚；《E・HERO プリズマー》(89312388)が《サイバー・ドラゴン》(70095154)のカード名をコピー）",
+          "禁止令の適用後にフィールドに出たカードが、宣言されたカード名になれるか？（例：《サイバー・ドラゴン》(70095154)宣言後に《プロト・サイバー・ドラゴン》(26439287)を召喚；《E・HERO プリズマー》(89312388)が《サイバー・ドラゴン》(70095154)のカード名をコピー）\nなれない（禁止令の適用前からフィールドにいた個体はなれる）"
+        ],
+        "en": [
+          "Prohibition：Can a card that came to the field after Prohibition(43711255) applied become the declared card name? (e.g. declaring Cyber Dragon(70095154), then summoning Proto-Cyber Dragon(26439287); Elemental HERO Prisma(89312388) copying the name Cyber Dragon(70095154))",
+          "Can a card that came to the field after Prohibition(43711255) applied become the declared card name? (e.g. declaring Cyber Dragon(70095154), then summoning Proto-Cyber Dragon(26439287); Elemental HERO Prisma(89312388) copying the name Cyber Dragon(70095154))\nNo (a copy that was on the field before Prohibition(43711255) applied can)"
+        ],
+        "ko": [
+          "금지령：금지령(43711255) 적용 후에 필드에 나온 카드가 선언된 카드명이 될 수 있는가? (예: 사이버 드래곤(70095154)(Cyber Dragon)을 선언한 뒤 프로토 사이버 드래곤(26439287)(Proto-Cyber Dragon)을 소환; 엘리멘틀 히어로 프리즈머(89312388)(Elemental HERO Prisma)가 사이버 드래곤(70095154)의 카드명을 복사)",
+          "금지령(43711255) 적용 후에 필드에 나온 카드가 선언된 카드명이 될 수 있는가? (예: 사이버 드래곤(70095154)(Cyber Dragon)을 선언한 뒤 프로토 사이버 드래곤(26439287)(Proto-Cyber Dragon)을 소환; 엘리멘틀 히어로 프리즈머(89312388)(Elemental HERO Prisma)가 사이버 드래곤(70095154)의 카드명을 복사)\n불가 (금지령(43711255) 적용 전부터 필드에 있던 개체는 가능)"
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-gemini",
+      "category": "resolution",
+      "cardIds": [
+        43711255,
+        82732705
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A5%C7%A5%E5%A5%A2%A5%EB&age=1",
+          "date": "2010-05-15",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：被宣言的二重怪兽用其他效果出场后，能不能再度召唤？",
+          "被宣言的二重怪兽用其他效果出场后，能不能再度召唤？\n能出场，但视为效果怪兽，不能再度召唤；也不能攻击\n\n以二重怪兽同期裁定类推，非禁止令本卡直接问答。"
+        ],
+        "ja": [
+          "禁止令：宣言されたデュアルモンスターが他の効果でフィールドに出た場合、再度召喚 できるか？",
+          "宣言されたデュアルモンスターが他の効果でフィールドに出た場合、再度召喚 できるか？\n出すことはできるが、効果モンスター扱いのため再度召喚はできない。攻撃もできない\n\n当時のデュアル裁定からの類推であり、禁止令そのものの個別回答ではない。"
+        ],
+        "en": [
+          "Prohibition：A declared Gemini monster is put onto the field by another effect. Can it be Gemini Summoned?",
+          "A declared Gemini monster is put onto the field by another effect. Can it be Gemini Summoned?\nIt can come out, but it is treated as an Effect Monster and cannot be Gemini Summoned; it also cannot attack\n\nAnalogy from contemporary Gemini rulings, not a direct Prohibition Q&A."
+        ],
+        "ko": [
+          "금지령：선언된 듀얼 몬스터가 다른 효과로 필드에 나온 경우, 재소환(듀얼 소환) 할 수 있는가?",
+          "선언된 듀얼 몬스터가 다른 효과로 필드에 나온 경우, 재소환(듀얼 소환) 할 수 있는가?\n필드에 나올 수는 있지만, 효과 몬스터로 취급되므로 재소환은 불가. 공격도 불가\n\n당시 듀얼 재정을 유추한 것으로 금지령 자체의 개별 답변은 아니다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-spell-trap-zone",
+      "category": "resolution",
+      "cardIds": [
+        7093411,
+        43711255
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=1",
+          "date": "2011-11-16",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://github.com/301zrg/specials/blob/HEAD/706-meta/CHANGELOG.md",
+          "date": "2026-11-10",
+          "kind": "record"
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：被宣言的卡被效果放到魔陷区（例：宝玉兽 青玉飞马(7093411)把卡组的宝玉兽放到魔陷区）",
+          "被宣言的卡被效果放到魔陷区（例：宝玉兽 青玉飞马(7093411)把卡组的宝玉兽放到魔陷区）\n不能（禁止令(43711255)生效前就在场的那张可以）"
+        ],
+        "ja": [
+          "禁止令：宣言されたカードを効果で魔法＆罠ゾーンに置けるか？（例：《宝玉獣 サファイア・ペガサス》(7093411)がデッキの宝玉獣を置く）",
+          "宣言されたカードを効果で魔法＆罠ゾーンに置けるか？（例：《宝玉獣 サファイア・ペガサス》(7093411)がデッキの宝玉獣を置く）\n置けない（禁止令の適用前からフィールドにいた個体は可能）"
+        ],
+        "en": [
+          "Prohibition：A declared card is placed in the Spell & Trap Zone by an effect (e.g. Crystal Beast Sapphire Pegasus(7093411) placing a Crystal Beast from the Deck)",
+          "A declared card is placed in the Spell & Trap Zone by an effect (e.g. Crystal Beast Sapphire Pegasus(7093411) placing a Crystal Beast from the Deck)\nNot allowed (a copy that was on the field before Prohibition(43711255) applied can)"
+        ],
+        "ko": [
+          "금지령：선언된 카드를 효과로 마법·함정 존에 놓을 수 있는가? (예: 보옥수 사파이어 페가수스(7093411)(Crystal Beast Sapphire Pegasus)가 덱의 보옥수를 놓기)",
+          "선언된 카드를 효과로 마법·함정 존에 놓을 수 있는가? (예: 보옥수 사파이어 페가수스(7093411)(Crystal Beast Sapphire Pegasus)가 덱의 보옥수를 놓기)\n불가 (금지령(43711255) 적용 전부터 필드에 있던 개체는 가능)"
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-fusion-ritual",
+      "category": "resolution",
+      "cardIds": [
+        1845204,
+        8198712,
+        24094653,
+        43711255,
+        45906428,
+        46427957
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=6",
+          "date": "2012-03-08",
+          "kind": "archive",
+          "age": 6
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：宣言了融合怪兽，能不能用融合(24094653)、奇迹融合(45906428)、简易融合(1845204)等融合召唤它？",
+          "宣言了融合怪兽，能不能用融合(24094653)、奇迹融合(45906428)、简易融合(1845204)等融合召唤它？\n不能。虽然第 1 条说\"其他卡的效果可以特招\"，但融合召唤和仪式召唤是例外\n\n宣言了仪式怪兽，能不能仪式召唤它？\n不能（例：宣言破灭之女神 露茵(46427957)，世界末日(8198712)不能发动）\n\n采用2012年后续确认的融合及仪式召唤例外。"
+        ],
+        "ja": [
+          "禁止令：融合モンスターが宣言された場合、《融合》(24094653)《ミラクル・フュージョン》(45906428)《簡易融合》(1845204) などで融合召喚できるか？",
+          "融合モンスターが宣言された場合、《融合》(24094653)《ミラクル・フュージョン》(45906428)《簡易融合》(1845204) などで融合召喚できるか？\nできない。1の「他のカードの効果なら特殊召喚できる」の例外として、融合召喚と儀式召喚はできない\n\n儀式モンスターが宣言された場合、儀式召喚できるか？\nできない（例：《破滅の女神ルイン》(46427957)を宣言すると《エンド・オブ・ザ・ワールド》(8198712)は発動できない）\n\n2012年の後年の回答にある融合・儀式召喚の例外を採用。"
+        ],
+        "en": [
+          "Prohibition：A Fusion Monster is declared. Can it be Fusion Summoned with Polymerization(24094653), Miracle Fusion(45906428), Instant Fusion(1845204), etc.?",
+          "A Fusion Monster is declared. Can it be Fusion Summoned with Polymerization(24094653), Miracle Fusion(45906428), Instant Fusion(1845204), etc.?\nNo. Although #1 says \"other cards' effects can Special Summon it\", Fusion Summons and Ritual Summons are the exception\n\nA Ritual Monster is declared. Can it be Ritual Summoned?\nNo (e.g. with Ruin, Queen of Oblivion(46427957) declared, End of the World(8198712) cannot be activated)\n\nUses the later 2012 clarification of the Fusion and Ritual Summon exceptions."
+        ],
+        "ko": [
+          "금지령：융합 몬스터가 선언된 경우, 융합(Polymerization), 미라클 퓨전(45906428)(Miracle Fusion), 인스턴트 퓨전(1845204)(Instant Fusion) 등으로 융합 소환할 수 있는가?",
+          "융합 몬스터가 선언된 경우, 융합(Polymerization), 미라클 퓨전(45906428)(Miracle Fusion), 인스턴트 퓨전(1845204)(Instant Fusion) 등으로 융합 소환할 수 있는가?\n불가. 1번의 \"다른 카드의 효과라면 특수 소환 가능\"의 예외로, 융합 소환과 의식 소환은 할 수 없음\n\n의식 몬스터가 선언된 경우, 의식 소환할 수 있는가?\n불가 (예: 파멸의 여신 루인(46427957)(Ruin, Queen of Oblivion)을 선언하면 엔드 오브 더 월드(8198712)(End of the World)를 발동할 수 없음)\n\n2012년 후속 답변의 융합 및 의식 소환 예외를 채택한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-multiple",
+      "category": "resolution",
+      "cardIds": [
+        43711255
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=1",
+          "date": "2011-11-16",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://github.com/301zrg/specials/blob/HEAD/706-meta/CHANGELOG.md",
+          "date": "2026-11-10",
+          "kind": "record"
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：两张以上禁止令(43711255)宣言同一张卡，其中一张离场",
+          "两张以上禁止令(43711255)宣言同一张卡，其中一张离场\n只要还有一张在场，就仍然被禁止；全部离场后才解除"
+        ],
+        "ja": [
+          "禁止令：2枚以上の《禁止令》(43711255)が同じカードを宣言していて、そのうち1枚がフィールドを離れた場合",
+          "2枚以上の《禁止令》(43711255)が同じカードを宣言していて、そのうち1枚がフィールドを離れた場合\n1枚でも残っていれば禁止化は続き、すべて離れた時点で解除"
+        ],
+        "en": [
+          "Prohibition：Two or more Prohibitions declare the same card, and one of them leaves the field",
+          "Two or more Prohibitions declare the same card, and one of them leaves the field\nAs long as one remains on the field, the card stays Prohibited; the restriction ends only when all of them are gone"
+        ],
+        "ko": [
+          "금지령：금지령(43711255) 2장 이상이 같은 카드를 선언했고, 그중 1장이 필드를 벗어난 경우",
+          "금지령(43711255) 2장 이상이 같은 카드를 선언했고, 그중 1장이 필드를 벗어난 경우\n1장이라도 남아 있으면 계속 금지화되고, 모두 벗어나야 해제됨"
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-basic",
+      "category": "resolution",
+      "cardIds": [
+        4906301,
+        15341821,
+        32274490,
+        33396948,
+        36021814,
+        37412656,
+        40991587,
+        43711255,
+        53982768,
+        61441708,
+        70095154,
+        83764718
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=1",
+          "date": "2011-11-16",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CC%BD%B3%A6%A4%CE%CB%E2%B2%A6%20%A5%CF%A1%A6%A5%C7%A5%B9%A1%D5&age=41",
+          "date": "2011-08-12",
+          "kind": "archive",
+          "age": 41
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A5%C7%A5%E5%A5%A2%A5%EB&age=1",
+          "date": "2010-05-15",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：基础限制、解放和墓地例外",
+          "宣言的卡不能通常召唤、盖放、反转召唤，不能用自身的召唤规则（如电子龙(70095154)从手卡特招、同调召唤、超量召唤），也不能用自身效果特招自己。\n\n宣言的魔法、陷阱卡不能发动、不能盖放。\n\n禁止令(43711255)生效前就在手卡、墓地里的卡，效果都不能用（例：墓地的死灵守卫者(4906301)、奈芙提斯之凤凰神(61441708)都用不了）。\n\n被禁止的卡可以作为解放（上级召唤、仪式召唤）、可以当作代价丢弃或送墓、可以被选为效果对象。\n\n宣言被封印的艾克佐迪亚(33396948)，凑齐 5 张照样胜利。\n\n禁止令(43711255)先离场，之后的效果就照常（例：用蒲公英狮(15341821)当代价破坏禁止令(43711255)，蒲公英狮(15341821)的效果能发动）。\n\n被宣言的二重怪兽在墓地算效果怪兽（\"视为通常怪兽\"也属于效果，一并不适用），英雄爆破(37412656)不能选它。依据：被冥界的魔王 哈·迪斯(53982768)战斗破坏的二重怪兽在墓地算效果怪兽（08/01/14）。\n\n被宣言的卡在墓地\"视为另一张卡名\"的效果不适用（例：墓地的白骨夫人(40991587)不算白骨(32274490)，白骨王(36021814)不会算上它）。依据：哈·迪斯页 2011/08/12 版「常时型ではない《ハーピィ・クィーン》等の場合は無効になる」。\n\n上面两条的例外：禁止令(43711255)生效时就在场上、之后直接送去墓地的那张，在离开墓地之前不受这两条影响，照常算通常怪兽、照常视为另一张卡名（见第一节第 2 条）。上面两条说的是禁止令(43711255)生效前就在墓地的卡，以及生效后才送去墓地的卡（包括被死者苏生(83764718)等拉出来、再送去墓地的卡）。"
+        ],
+        "ja": [
+          "禁止令：基本制限・リリース・墓地の例外",
+          "宣言されたカードは通常召喚・セット・反転召喚ができず、自身の召喚ルール（例：《サイバー・ドラゴン》(70095154)の手札からの特殊召喚、シンクロ召喚、エクシーズ召喚）も使えず、自身の効果で自身を特殊召喚することもできない。\n\n宣言された魔法・罠カードは発動もセットもできない。\n\n禁止令の適用前から手札・墓地にあったカードは効果を使えない（例：墓地の《ネクロ・ガードナー》(4906301)《ネフティスの鳳凰神》(61441708)）。\n\n禁止化されたカードもリリース（アドバンス召喚・儀式召喚）、コストとして捨てる・墓地へ送る、効果の対象にすることは可能。\n\n《封印されしエクゾディア》(33396948)を宣言しても、5枚揃えば勝利できる。\n\n《禁止令》(43711255)がフィールドを離れた後は通常通り（例：《ダンディライオン》(15341821)をコストに《禁止令》(43711255)を破壊した場合、《ダンディライオン》(15341821)の効果は発動できる）。\n\n宣言されたデュアルモンスターは墓地で効果モンスター扱い（「通常モンスターとして扱う」も効果であり、適用されない）。《ヒーローブラスト》(37412656)で選べない。根拠：《冥界の魔王 ハ・デス》(53982768)に戦闘破壊されたデュアルモンスターは墓地で効果モンスター扱い（08/01/14）。\n\n宣言されたカードの「墓地では別のカード名として扱う」効果は適用されない（例：墓地の《ワイト夫人》(40991587)は「ワイト」(32274490)扱いにならず、《ワイトキング》(36021814)も数えない）。根拠：《冥界の魔王 ハ・デス》2011/08/12 版「常時型ではない《ハーピィ・クィーン》等の場合は無効になる」。\n\n上の2項目の例外：《禁止令》(43711255)の適用時にフィールドに存在し、その後直接墓地へ送られたその1枚は、墓地から離れるまでこの2項目の影響を受けず、通常モンスター扱い・別のカード名扱いのままです（第一節の第 2 項を参照）。上の2項目は、《禁止令》(43711255)の適用前から墓地にあったカードと、適用後に墓地へ送られたカード（《死者蘇生》(83764718)などで出てから再び墓地へ送られたものを含む）についての説明です。"
+        ],
+        "en": [
+          "Prohibition: basic restrictions, Tributes and Graveyard exceptions",
+          "The declared card cannot be Normal Summoned, Set, or Flip Summoned, cannot use its own summoning procedure (e.g. Cyber Dragon(70095154)'s Special Summon from the hand, Synchro Summon, Xyz Summon), and cannot Special Summon itself with its own effect.\n\nA declared Spell or Trap card cannot be activated or Set.\n\nCards that were already in the hand or GY before Prohibition(43711255) applied cannot use their effects (e.g. Necro Gardna(4906301) or Sacred Phoenix of Nephthys(61441708) in the GY).\n\nProhibited cards can still be Tributed (for a Tribute Summon or Ritual Summon), discarded or sent to the GY as a cost, and targeted by effects.\n\nIf Exodia the Forbidden One(33396948) is declared, assembling all 5 pieces still wins the duel.\n\nOnce Prohibition(43711255) leaves the field, effects work normally again (e.g. if Dandelion(15341821) is discarded as a cost to destroy Prohibition(43711255), Dandelion(15341821)'s effect can be activated).\n\nA declared Gemini monster in the GY is an Effect Monster (\"treated as a Normal Monster\" is also an effect, so it does not apply), so Hero Blast(37412656) cannot target it. Source: a Gemini monster destroyed by battle by Dark Ruler Ha Des(53982768) is an Effect Monster in the GY (08/01/14) .\n\nA declared card's \"treated as another card name while in the GY\" effect does not apply (e.g. Lady in Wight(40991587) in the GY is not treated as Skull Servant(32274490), so King of the Skull Servants(36021814) does not count it). Source: Dark Ruler Ha Des page, 2011/08/12 version: non-constant name treatments such as Harpie Queen's are negated .\n\nException to the two points above: the copy that was on the field when Prohibition(43711255) applied and was then sent directly to the GY is not affected by them until it leaves the GY — it is still a Normal Monster and still treated as the other card name (see #2 in Section 1). The two points above are about copies that were already in the GY before Prohibition(43711255) applied, and copies sent to the GY after it applied (including ones brought out by Monster Reborn(83764718) etc. and then sent to the GY again)."
+        ],
+        "ko": [
+          "금지령: 기본 제한, 릴리스와 묘지 예외",
+          "선언된 카드는 일반 소환·세트·반전 소환을 할 수 없고, 자신의 소환 규칙 (예: 사이버 드래곤(70095154)의 패에서의 특수 소환, 싱크로 소환, 엑시즈 소환)도 쓸 수 없으며, 자신의 효과로 자신을 특수 소환할 수도 없음.\n\n선언된 마법·함정 카드는 발동도 세트도 할 수 없음.\n\n금지령(43711255) 적용 전부터 패나 묘지에 있던 카드는 효과를 쓸 수 없음 (예: 묘지의 네크로 가드너(4906301)(Necro Gardna), 네프티스의 봉황신(61441708)(Sacred Phoenix of Nephthys)).\n\n금지화된 카드도 릴리스(어드밴스 소환·의식 소환), 코스트로 버리기·묘지로 보내기, 효과의 대상으로 지정하기는 가능.\n\n봉인된 엑조디아(33396948)(Exodia the Forbidden One)를 선언해도, 5장을 모으면 승리할 수 있음.\n\n금지령(43711255)이 필드를 벗어난 뒤에는 평소대로 처리됨 (예: 단델라이온(15341821)(Dandelion)을 코스트로 버리고 금지령(43711255)을 파괴했다면, 단델라이온(15341821)의 효과를 발동할 수 있음).\n\n선언된 듀얼 몬스터는 묘지에서 효과 몬스터로 취급됨 (\"일반 몬스터로 취급한다\"도 효과이므로 적용되지 않음). 히어로 블래스트(37412656)로 고를 수 없음. 근거: 명계의 마왕 하데스(53982768)에게 전투로 파괴된 듀얼 몬스터는 묘지에서 효과 몬스터로 취급됨 (08/01/14) .\n\n선언된 카드의 \"묘지에서는 다른 카드명으로 취급\" 효과는 적용되지 않음 (예: 묘지의 와이트 부인(40991587)은 「와이트(32274490)」로 취급되지 않고, 와이트 킹(36021814)도 세지 않음). 근거: 명계의 마왕 하데스 페이지 2011/08/12 버전 \"상시형이 아닌 하피 퀸 등의 경우는 무효가 된다\" .\n\n위 두 항목의 예외: 금지령(43711255)이 적용될 때 필드에 있었고, 그 뒤 바로 묘지로 보내진 그 1장은 묘지를 떠나기 전까지 위 두 항목의 영향을 받지 않으며, 그대로 일반 몬스터로 취급되고 다른 카드명으로도 취급됨 (1절 제2항 참조). 위 두 항목은 금지령(43711255) 적용 전부터 묘지에 있던 카드와, 적용 후에 묘지로 보내진 카드 (죽은 자의 소생(83764718)(Monster Reborn) 등으로 나온 뒤 다시 묘지로 보내진 카드 포함)에 대한 설명임."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-banished-trigger",
+      "category": "resolution",
+      "cardIds": [
+        43711255,
+        48092532
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=1",
+          "date": "2011-11-16",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：禁止令(43711255)生效前就在场的卡，之后被直接除外，除外区的效果（如异次元的生还者(48092532)自我回场）能不能用？",
+          "本服采用的裁定: wiki：不能\n\nwiki 有官方问答，优先；寒波亭作者自己注明这是个人判断"
+        ],
+        "ja": [
+          "禁止令：禁止令の適用前からフィールドにいたカードが、その後 直接除外 された場合、除外ゾーンでの効果（例：《異次元の生還者》(48092532)の自己帰還）は使えるか？",
+          "サーバーの採用裁定: wiki：使えない\n\nwiki には公式の Q&A があり優先。寒波亭の筆者も筆者自身の判断であると明記している"
+        ],
+        "en": [
+          "Prohibition：A card that was on the field before Prohibition(43711255) applied is later banished directly. Can its effects in the banished zone be used? (e.g. D.D. Survivor(48092532) returning itself)",
+          "Server-adopted ruling: Wiki: No\n\nThe wiki has an official Q&A, which takes priority; the Kanpatei author notes this is their own judgment"
+        ],
+        "ko": [
+          "금지령：금지령(43711255) 적용 전부터 필드에 있던 카드가 이후 바로 제외된 경우, 제외 존에서의 효과 (예: 이차원의 생환자(48092532)(D.D. Survivor)의 자기 귀환)를 쓸 수 있는가?",
+          "서버 채택 재정: wiki: 불가\n\nwiki에는 공식 Q&A가 있어 우선. 칸파테이 필자도 본인의 판단이라고 명시함"
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-gemini-graveyard",
+      "category": "resolution",
+      "cardIds": [
+        37412656,
+        43711255,
+        53982768,
+        82732705
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A5%C7%A5%E5%A5%A2%A5%EB&age=1",
+          "date": "2010-05-15",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CC%BD%B3%A6%A4%CE%CB%E2%B2%A6%20%A5%CF%A1%A6%A5%C7%A5%B9%A1%D5&age=41",
+          "date": "2011-08-12",
+          "kind": "archive",
+          "age": 41
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：被宣言的二重怪兽在墓地算通常怪兽还是效果怪兽？",
+          "本服采用的裁定: 算效果怪兽（例外：禁止令(43711255)生效时在场、之后直接送去墓地的那张，按寒波亭后续问答算通常怪兽，见第 2 条）\n\n和寒波亭作者的推定一致，并且有 2011 年以前的官方裁定支持；同期游戏 TF6 中能被英雄爆破回收，但游戏表现不作为依据"
+        ],
+        "ja": [
+          "禁止令：宣言されたデュアルモンスターは墓地で通常モンスターか効果モンスターか？",
+          "サーバーの採用裁定: 効果モンスター扱い（例外：《禁止令》(43711255)の適用時にフィールドに存在し、その後直接墓地へ送られたものは、寒波亭の関連質問に従い通常モンスター扱い。第 2 項を参照）\n\n寒波亭筆者の推定と一致し、2011年以前の公式裁定の裏付けがある。同時期のゲーム TF6 では回収できるが、ゲームの挙動は根拠にしない"
+        ],
+        "en": [
+          "Prohibition：Is a declared Gemini monster in the GY a Normal Monster or an Effect Monster?",
+          "Server-adopted ruling: Effect Monster (exception: the copy that was on the field when Prohibition(43711255) applied and was then sent directly to the GY is a Normal Monster, per the Kanpatei follow-up Q&A; see #2)\n\nMatches the Kanpatei author's guess and is backed by official rulings from before 2011; in the contemporary game TF6 Hero Blast can return it, but game behavior is not used as a source"
+        ],
+        "ko": [
+          "금지령：선언된 듀얼 몬스터는 묘지에서 일반 몬스터인가 효과 몬스터인가?",
+          "서버 채택 재정: 효과 몬스터 취급 (예외: 금지령(43711255) 적용 시 필드에 있었고 그 뒤 바로 묘지로 보내진 카드는 칸파테이 후속 질문에 따라 일반 몬스터 취급. 제2항 참조)\n\n칸파테이 필자의 추정과 일치하며, 2011년 이전 공식 재정의 근거가 있음. 같은 시기의 게임 TF6에서는 회수할 수 있지만 게임 동작은 근거로 삼지 않음"
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-graveyard-name",
+      "category": "resolution",
+      "cardIds": [
+        43711255
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=27",
+          "date": "2013-04-12",
+          "kind": "archive",
+          "age": 27
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CC%BD%B3%A6%A4%CE%CB%E2%B2%A6%20%A5%CF%A1%A6%A5%C7%A5%B9%A1%D5&age=41",
+          "date": "2011-08-12",
+          "kind": "archive",
+          "age": 41
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：被宣言的卡在墓地\"视为另一张卡名\"是否适用？",
+          "本服采用的裁定: 不适用（例外同上一行，见第 2 条）\n\n和二重怪兽的处理逻辑一致（效果不适用就失效）；哈·迪斯页的说明时间更接近 2011 年；哈比舞者本身不在 1103 卡池里"
+        ],
+        "ja": [
+          "禁止令：宣言されたカードの「墓地では別のカード名として扱う」は適用されるか？",
+          "サーバーの採用裁定: 適用されない（例外は上の行と同じ。第 2 項を参照）\n\nデュアルモンスターと同じ考え方（効果が適用されなければ働かない）。ハ・デスの記述のほうが2011年に近い。《ハーピィ・ダンサー》自体は1103環境のカードプールにない"
+        ],
+        "en": [
+          "Prohibition：Does a declared card's \"treated as another card name while in the GY\" apply?",
+          "Server-adopted ruling: Does not apply (same exception as the row above; see #2)\n\nSame logic as for Gemini monsters (if effects do not apply, it stops working); the Ha Des note is closer to 2011; Harpie Dancer itself is not in the 1103 card pool"
+        ],
+        "ko": [
+          "금지령：선언된 카드의 \"묘지에서는 다른 카드명으로 취급\"이 적용되는가?",
+          "서버 채택 재정: 적용되지 않음 (예외는 위 행과 같음. 제2항 참조)\n\n듀얼 몬스터와 같은 논리 (효과가 적용되지 않으면 작동하지 않음); 하데스 페이지의 기술이 2011년에 더 가까움; 하피 댄서 자체는 1103 카드풀에 없음"
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-declared-card-pool",
+      "category": "resolution",
+      "cardIds": [
+        43711255
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=1",
+          "date": "2011-11-16",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/?%C0%EB%B8%C0",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：能不能宣言非公式卡、卡池外的卡？",
+          "本服采用的裁定: 不做限制\n\n卡池有 5000 多张，想宣言没用的卡总能找到一张，限制没有实际意义"
+        ],
+        "ja": [
+          "禁止令：非公式カード・カードプール外のカードを宣言できるか？",
+          "サーバーの採用裁定: 制限なし\n\nカードプールは5000枚以上あり、役に立たないカードを宣言したい人はいくらでも見つけられるため、制限しても実質的な意味がない"
+        ],
+        "en": [
+          "Prohibition：Can unofficial cards or cards outside the card pool be declared?",
+          "Server-adopted ruling: No restriction\n\nThe pool has over 5000 cards, so a player who wants to declare a useless card can always find one; the restriction would have no real effect"
+        ],
+        "ko": [
+          "금지령：비공식 카드나 카드풀 밖의 카드를 선언할 수 있는가?",
+          "서버 채택 재정: 제한 없음\n\n카드풀이 5000장이 넘어서, 쓸모없는 카드를 선언하고 싶은 사람은 얼마든지 찾을 수 있으므로 제한해도 실질적인 의미가 없음"
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "prohibition-leaving-field",
+      "category": "resolution",
+      "cardIds": [
+        3773196,
+        4178474,
+        36261276,
+        40854197,
+        43711255,
+        94192409
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=1",
+          "date": "2011-11-16",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=28",
+          "date": "2013-04-13",
+          "kind": "archive",
+          "age": 28
+        },
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "禁止令：绝对零度侠离场时的诱发",
+          "送去墓地（破坏、战斗破坏、效果或代价送墓）\n能发动\n墓地里的效果也能用，直到它离开墓地\n雷破(4178474)破坏绝对零度侠 → 照常破坏对方所有怪兽\n\n回到手卡、卡组、额外卡组\n能发动\n之后在手卡、卡组里的效果不能用\n强制脱出装置(94192409)把绝对零度侠送回额外 → 照常破坏\n\n除外（包括被亚空间物质传送装置(36261276)一时除外）\n不能发动（被这次除外触发的离场效果也不行）\n不能用；一时除外的卡回场后仍然被禁止\n亚空间物质传送装置(36261276)除外绝对零度侠 → 不会破坏\n\n没有禁止令(43711255)时，绝对零度侠被一时除外、送回额外都会照常破坏对方怪兽 ，所以第三行的差别完全来自禁止令。\n\n前提是绝对零度侠在禁止令(43711255)处理时已经在场上；如果它是之后才出场的，上面三种离场方式的效果都不能发动。\n\n证据等级：送墓一行有明文；回手卡、卡组一行用的是 13/04/12（2011-09 之后）的裁定，10/10/23 原文只把「回手卡、卡组」列为禁止化；除外一行没有绝对零度侠本卡的问答，是按异次元的侦察机(3773196)的问答（08/06/22）类推。"
+        ],
+        "ja": [
+          "禁止令：アブソルートZeroの離場誘発",
+          "墓地へ送られる（破壊、戦闘破壊、効果・コストで墓地へ）\n発動できる\n墓地での効果も、墓地を離れるまで使える\n《サンダー・ブレイク》(4178474)で破壊 → 相手モンスターを全て破壊する\n\n手札・デッキ・エクストラデッキに戻る\n発動できる\nその後に手札・デッキから使う効果は使えない\n《強制脱出装置》(94192409)でエクストラデッキに戻す → 破壊は発動する\n\n除外される（《亜空間物質転送装置》(36261276)による一時除外を含む）\n発動できない（この除外で誘発する「離れた時」の効果も不可）\n使えない。一時除外された後に戻ってきても禁止化されたまま\n《亜空間物質転送装置》(36261276)で除外 → 破壊は発動しない\n\n《禁止令》(43711255)がない場合は、一時除外でもエクストラデッキに戻しても《アブソルートZero》は通常どおり破壊します 。3行目の違いは完全に《禁止令》によるものです。\n\n前提は《アブソルートZero》が《禁止令》(43711255)の処理時にすでにフィールドにいたこと。後から出したものは、上の3通りのどれでも効果を発動できません。\n\n根拠の強さ：墓地の行は明文あり。手札・デッキの行は 13/04/12（2011年9月以降）の裁定で、10/10/23 の記述は「手札・デッキに戻った場合」を禁止化として挙げているだけです。除外の行は《アブソルートZero》自身の Q&A がなく、《異次元の偵察機》(3773196)の Q&A（08/06/22）からの類推です。"
+        ],
+        "en": [
+          "Prohibition: Absolute Zero leaving the field",
+          "Sent to the GY (destroyed, destroyed by battle, sent by an effect or as a cost)\nCan activate\nGY effects also work, until it leaves the GY\nRaigeki Break(4178474) destroys Absolute Zero → it still destroys all your opponent's monsters\n\nReturned to the hand, Deck or Extra Deck\nCan activate\nEffects used later from the hand or Deck cannot be used\nCompulsory Evacuation Device(94192409) returns Absolute Zero to the Extra Deck → it still destroys\n\nBanished (including temporarily, by Interdimensional Matter Transporter(36261276))\nCannot activate (not even the leave-the-field trigger caused by this very banishing)\nCannot be used; a temporarily banished card is still Prohibited when it returns\nInterdimensional Matter Transporter(36261276) banishes Absolute Zero → it does not destroy\n\nWithout Prohibition(43711255), Absolute Zero still destroys when it is temporarily banished or returned to the Extra Deck , so the difference in the third row comes entirely from Prohibition.\n\nThis assumes Absolute Zero was already on the field when Prohibition(43711255) resolved. If it came out later, none of the three cases above can activate its effect.\n\nEvidence: the GY row has explicit rulings; the hand/Deck row uses the 13/04/12 rulings (after 2011-09), while the 10/10/23 text only lists \"returned to the hand/Deck\" as becoming Prohibited; the banish row has no ruling for Absolute Zero itself and goes by analogy with the D.D. Scout Plane(3773196) Q&A (08/06/22)."
+        ],
+        "ko": [
+          "금지령: 앱솔루트 Zero가 필드를 벗어날 때",
+          "묘지로 보내짐 (파괴, 전투 파괴, 효과·코스트로 묘지로)\n발동 가능\n묘지에서의 효과도 묘지를 벗어날 때까지 사용 가능\n썬더 브레이크(4178474)(Raigeki Break)로 파괴 → 상대 몬스터를 전부 파괴\n\n패·덱·엑스트라 덱으로 돌아감\n발동 가능\n이후 패·덱에서 쓰는 효과는 불가\n강제 탈출 장치(94192409)(Compulsory Evacuation Device)로 엑스트라 덱에 되돌림 → 파괴 발동\n\n제외됨 (아공간 물질 전송장치(36261276)(Interdimensional Matter Transporter)에 의한 일시 제외 포함)\n발동 불가 (이 제외로 유발되는 「벗어났을 때」 효과도 불가)\n사용 불가. 일시 제외 후 돌아와도 금지화 상태 유지\n아공간 물질 전송장치(36261276)로 제외 → 파괴는 발동하지 않음\n\n금지령(43711255)이 없을 때는 일시 제외나 엑스트라 덱으로 되돌려도 앱솔루트 Zero가 평소대로 파괴합니다 . 세 번째 줄의 차이는 전적으로 금지령 때문입니다.\n\n전제는 앱솔루트 Zero가 금지령(43711255) 처리 시 이미 필드에 있었다는 것입니다. 나중에 나왔다면 위 세 경우 모두 효과를 발동할 수 없습니다.\n\n근거의 강도: 묘지 줄은 명문이 있습니다. 패·덱 줄은 13/04/12 (2011년 9월 이후) 재정이며, 10/10/23의 기술은 「패·덱으로 돌아간 경우」를 금지화로 나열할 뿐입니다. 제외 줄은 앱솔루트 Zero 자체의 Q&A가 없어 이차원의 정찰기(3773196)(D.D. Scout Plane) Q&A (08/06/22)에서 유추한 것입니다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "summon-count-normal",
+      "category": "activation",
+      "cardIds": [
+        102380,
+        41420027,
+        44028461,
+        60764581,
+        63014935,
+        67300516,
+        73915051,
+        84749824,
+        99789342
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%BF%BF%B9%C8%B4%E3%A4%CE%C8%F4%CE%B5%A1%D5&age=36",
+          "date": "2009-02-12",
+          "kind": "archive",
+          "age": 36
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%C4%CC%BE%EF%BE%A4%B4%AD&age=21",
+          "date": "2011-01-31",
+          "kind": "archive",
+          "age": 21
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：通常召唤被神之宣告(41420027)等无效后，能不能特招熔岩魔神(102380)、火山女王(63014935)，或发动黑翼回归(44028461)、真红眼飞龙(67300516)等？",
+          "通常召唤被神之宣告(41420027)等无效后，能不能特招熔岩魔神(102380)、火山女王(63014935)，或发动黑翼回归(44028461)、真红眼飞龙(67300516)等？\n不能（算通常召唤过）\n\n通常召唤被无效后，能不能发动替罪羊(73915051)、迷途的羔羊(60764581)、黑魔术的幕帘(99789342)等？\n不能（算召唤过）"
+        ],
+        "ja": [
+          "召喚無効と回数：通常召喚を《神の宣告》(41420027)などで無効にされた後、《溶岩魔神ラヴァ・ゴーレム》(102380)《ヴォルカニック・クイーン》(63014935)を特殊召喚したり、《ブラック・バック》(44028461)《真紅眼の飛竜》(67300516)などを発動できるか？",
+          "通常召喚を《神の宣告》(41420027)などで無効にされた後、《溶岩魔神ラヴァ・ゴーレム》(102380)《ヴォルカニック・クイーン》(63014935)を特殊召喚したり、《ブラック・バック》(44028461)《真紅眼の飛竜》(67300516)などを発動できるか？\nできない（通常召喚を行った扱い）\n\n通常召喚を無効にされた後、《スケープ・ゴート》(73915051)《迷える仔羊》(60764581)《黒魔術のカーテン》(99789342)などを発動できるか？\nできない（召喚を行った扱い）"
+        ],
+        "en": [
+          "Negated summons：After your Normal Summon is negated by Solemn Judgment(41420027) etc., can you Special Summon Lava Golem(102380) / Volcanic Queen(63014935), or activate ブラック・バック(44028461) / Red-Eyes Wyvern(67300516), etc.?",
+          "After your Normal Summon is negated by Solemn Judgment(41420027) etc., can you Special Summon Lava Golem(102380) / Volcanic Queen(63014935), or activate ブラック・バック(44028461) / Red-Eyes Wyvern(67300516), etc.?\nNo (it counts as a Normal Summon)\n\nAfter your Normal Summon is negated, can you activate Scapegoat(73915051), Stray Lambs(60764581), Dark Magic Curtain(99789342), etc.?\nNo (it counts as a Summon)"
+        ],
+        "ko": [
+          "소환 무효와 횟수：일반 소환이 신의 선고(41420027) 등으로 무효가 된 뒤, 용암 마신 라바 골렘(102380)·볼캐닉 퀸(63014935)을 특수 소환하거나, 블랙 백(44028461)·진홍안의 비룡(67300516) 등을 발동할 수 있는가?",
+          "일반 소환이 신의 선고(41420027) 등으로 무효가 된 뒤, 용암 마신 라바 골렘(102380)·볼캐닉 퀸(63014935)을 특수 소환하거나, 블랙 백(44028461)·진홍안의 비룡(67300516) 등을 발동할 수 있는가?\n불가 (일반 소환을 한 것으로 취급)\n\n일반 소환이 무효가 된 뒤, 희생양(73915051)·길 잃은 새끼양(60764581)·흑마술의 커튼(99789342) 등을 발동할 수 있는가?\n불가 (소환을 한 것으로 취급)"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "強謙",
+        "强谦",
+        "召喚無効",
+        "Solemn Warning",
+        "Solemn Judgment"
+      ]
+    },
+    {
+      "id": "summon-count-special-procedure",
+      "category": "activation",
+      "cardIds": [
+        4168871,
+        41420027,
+        54977057,
+        70095154,
+        84749824,
+        98645731
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%AF%CD%DF%A4%C7%B8%AC%B5%F5%A4%CA%D4%E4%A1%D5&age=1",
+          "date": "2011-08-25",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：电子龙(70095154)等用召唤规则特招被无效后，能不能发动强欲而谦虚之壶(98645731)等？",
+          "电子龙(70095154)等用召唤规则特招被无效后，能不能发动强欲而谦虚之壶(98645731)等？\n不能（算特殊召唤过）"
+        ],
+        "ja": [
+          "召喚無効と回数：《サイバー・ドラゴン》(70095154)などの召喚ルールによる特殊召喚を無効にされた後、《強欲で謙虚な壺》(98645731)などを発動できるか？",
+          "《サイバー・ドラゴン》(70095154)などの召喚ルールによる特殊召喚を無効にされた後、《強欲で謙虚な壺》(98645731)などを発動できるか？\nできない（特殊召喚を行った扱い）"
+        ],
+        "en": [
+          "Negated summons：After a summoning-procedure Special Summon (e.g. Cyber Dragon(70095154)) is negated, can you activate Pot of Duality(98645731), etc.?",
+          "After a summoning-procedure Special Summon (e.g. Cyber Dragon(70095154)) is negated, can you activate Pot of Duality(98645731), etc.?\nNo (it counts as a Special Summon)"
+        ],
+        "ko": [
+          "소환 무효와 횟수：사이버 드래곤(70095154) 등 소환 규칙에 의한 특수 소환이 무효가 된 뒤, 강욕하고 겸허한 항아리(98645731) 등을 발동할 수 있는가?",
+          "사이버 드래곤(70095154) 등 소환 규칙에 의한 특수 소환이 무효가 된 뒤, 강욕하고 겸허한 항아리(98645731) 등을 발동할 수 있는가?\n불가 (특수 소환을 한 것으로 취급)"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "強謙",
+        "强谦",
+        "召喚無効",
+        "Solemn Warning",
+        "Solemn Judgment"
+      ]
+    },
+    {
+      "id": "summon-count-activation-v-effect",
+      "category": "activation",
+      "cardIds": [
+        4168871,
+        35952884,
+        41420027,
+        49010598,
+        54977057,
+        77414722,
+        82732705,
+        83764718,
+        84749824,
+        90727556,
+        93016201,
+        98645731
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%AF%CD%DF%A4%C7%B8%AC%B5%F5%A4%CA%D4%E4%A1%D5&age=1",
+          "date": "2011-08-25",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%A4%A5%F3%A5%F4%A5%A7%A5%EB%A5%BA%A4%CE%C0%CD%B8%F5%A1%D5&age=10",
+          "date": "2010-08-21",
+          "kind": "archive",
+          "age": 10
+        },
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6#089997D8-7C1E-4235-BFD5-6FF5FE4844F2",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：特招效果的发动被天罚(49010598)、魔法干扰阵(77414722)、流天类星龙(35952884)等无效后，能不能开壶？",
+          "特招效果的发动被天罚(49010598)、魔法干扰阵(77414722)、流天类星龙(35952884)等无效后，能不能开壶？\n能（不算特殊召唤过）\n\n特招效果发动成功，但效果被王宫的弹压(93016201)、技能抽取(82732705)等无效后，能不能开壶？\n不能\n\n死者苏生(83764718)等发动成功，但处理时没特招出来（对象被除外等），能不能开壶？\n不能"
+        ],
+        "ja": [
+          "召喚無効と回数：特殊召喚する効果の発動を《天罰》(49010598)《マジック・ジャマー》(77414722)《シューティング・クェーサー・ドラゴン》(35952884)などで無効にされた後、《強欲で謙虚な壺》(98645731)を発動できるか？",
+          "特殊召喚する効果の発動を《天罰》(49010598)《マジック・ジャマー》(77414722)《シューティング・クェーサー・ドラゴン》(35952884)などで無効にされた後、《強欲で謙虚な壺》(98645731)を発動できるか？\nできる（特殊召喚を行った扱いにならない）\n\n特殊召喚する効果の発動は成功したが、効果を《王宮の弾圧》(93016201)《スキルドレイン》(82732705)などで無効にされた後、《強欲で謙虚な壺》(98645731)を発動できるか？\nできない\n\n《死者蘇生》(83764718)などの発動は成功したが、処理時に特殊召喚できなかった（対象が除外された等）場合、《強欲で謙虚な壺》(98645731)を発動できるか？\nできない"
+        ],
+        "en": [
+          "Negated summons：The activation of a Special Summoning effect is negated by Divine Wrath(49010598), Magic Jammer(77414722), Shooting Quasar Dragon(35952884), etc. Can you activate Pot of Duality(98645731)?",
+          "The activation of a Special Summoning effect is negated by Divine Wrath(49010598), Magic Jammer(77414722), Shooting Quasar Dragon(35952884), etc. Can you activate Pot of Duality(98645731)?\nYes (it does not count)\n\nA Special Summoning effect is activated successfully, but its effect is negated by Royal Oppression(93016201), Skill Drain(82732705), etc. Can you activate Pot of Duality(98645731)?\nNo\n\nMonster Reborn(83764718) etc. is activated successfully, but nothing is Special Summoned when it resolves (e.g. the target was banished). Can you activate Pot of Duality(98645731)?\nNo"
+        ],
+        "ko": [
+          "소환 무효와 횟수：특수 소환하는 효과의 발동이 천벌(49010598)·매직 재머(77414722)·슈팅 퀘이사 드래곤(35952884) 등으로 무효가 된 뒤, 강욕하고 겸허한 항아리(98645731)를 발동할 수 있는가?",
+          "특수 소환하는 효과의 발동이 천벌(49010598)·매직 재머(77414722)·슈팅 퀘이사 드래곤(35952884) 등으로 무효가 된 뒤, 강욕하고 겸허한 항아리(98645731)를 발동할 수 있는가?\n가능 (특수 소환을 한 것으로 취급하지 않음)\n\n특수 소환하는 효과의 발동은 성공했지만, 효과가 왕궁의 탄압(93016201)·스킬 드레인(82732705) 등으로 무효가 된 뒤, 강욕하고 겸허한 항아리(98645731)를 발동할 수 있는가?\n불가\n\n죽은 자의 소생(83764718) 등의 발동은 성공했지만, 처리할 때 특수 소환하지 못한 경우 (대상이 제외됨 등), 강욕하고 겸허한 항아리(98645731)를 발동할 수 있는가?\n불가"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "強謙",
+        "强谦",
+        "召喚無効",
+        "Solemn Warning",
+        "Solemn Judgment"
+      ]
+    },
+    {
+      "id": "summon-count-reverse-restrictions",
+      "category": "activation",
+      "cardIds": [
+        102380,
+        41420027,
+        63014935,
+        75732622,
+        84749824,
+        95291684
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%F4%A5%A9%A5%EB%A5%AB%A5%CB%A5%C3%A5%AF%A1%A6%A5%AF%A5%A4%A1%BC%A5%F3%A1%D5&age=34",
+          "date": "2008-11-08",
+          "kind": "archive",
+          "age": 34
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%C8%A1%BC%A5%C1%A1%A6%A5%B4%A1%BC%A5%EC%A5%E0%A1%D5&age=1",
+          "date": "2009-01-06",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B0%DB%BC%A1%B8%B5%A4%CE%B0%EC%B3%D1%C0%EF%BB%CE%A1%D5&age=18",
+          "date": "2010-05-21",
+          "kind": "archive",
+          "age": 18
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：熔岩魔神(102380)、火山女王(63014935)、拷问巨人(75732622)、异次元的独角战士(95291684)的特招被无效后，这回合能不能通常召唤？",
+          "熔岩魔神(102380)、火山女王(63014935)、拷问巨人(75732622)、异次元的独角战士(95291684)的特招被无效后，这回合能不能通常召唤？\n不能（限制照样生效）"
+        ],
+        "ja": [
+          "召喚無効と回数：《溶岩魔神ラヴァ・ゴーレム》(102380)《ヴォルカニック・クイーン》(63014935)《トーチ・ゴーレム》(75732622)《異次元の一角戦士》(95291684)の特殊召喚を無効にされた後、そのターン通常召喚できるか？",
+          "《溶岩魔神ラヴァ・ゴーレム》(102380)《ヴォルカニック・クイーン》(63014935)《トーチ・ゴーレム》(75732622)《異次元の一角戦士》(95291684)の特殊召喚を無効にされた後、そのターン通常召喚できるか？\nできない（制約はそのまま適用）"
+        ],
+        "en": [
+          "Negated summons：After the Special Summon of Lava Golem(102380), Volcanic Queen(63014935), Torch Golem(75732622) or D.D. Unicorn Knight(95291684) is negated, can you Normal Summon this turn?",
+          "After the Special Summon of Lava Golem(102380), Volcanic Queen(63014935), Torch Golem(75732622) or D.D. Unicorn Knight(95291684) is negated, can you Normal Summon this turn?\nNo (the restriction still applies)"
+        ],
+        "ko": [
+          "소환 무효와 횟수：용암 마신 라바 골렘(102380)·볼캐닉 퀸(63014935)·토치 골렘(75732622)·이차원의 일각전사(95291684)의 특수 소환이 무효가 된 뒤, 그 턴에 일반 소환할 수 있는가?",
+          "용암 마신 라바 골렘(102380)·볼캐닉 퀸(63014935)·토치 골렘(75732622)·이차원의 일각전사(95291684)의 특수 소환이 무효가 된 뒤, 그 턴에 일반 소환할 수 있는가?\n불가 (제약은 그대로 적용)"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "強謙",
+        "强谦",
+        "召喚無効",
+        "Solemn Warning",
+        "Solemn Judgment"
+      ]
+    },
+    {
+      "id": "summon-count-synchro",
+      "category": "activation",
+      "cardIds": [
+        41420027,
+        65196094,
+        84749824,
+        95637655
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%D0%A5%C3%A5%AF%A5%A2%A5%C3%A5%D7%A1%A6%A5%A6%A5%A9%A5%EA%A5%A2%A1%BC%A1%D5&age=10",
+          "date": "2010-01-08",
+          "kind": "archive",
+          "age": 10
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：后援战士(95637655)：同调召唤被无效后，能不能特招后援战士(95637655)？",
+          "后援战士(95637655)：同调召唤被无效后，能不能特招后援战士(95637655)？\n不能\n\n后援战士(95637655)的特招被无效后，这回合能不能同调召唤？\n不能\n\n多彩释放(65196094)：同调召唤被无效后，能不能发动？\n不能"
+        ],
+        "ja": [
+          "召喚無効と回数：《バックアップ・ウォリアー》(95637655)：シンクロ召喚を無効にされた後、《バックアップ・ウォリアー》(95637655)を特殊召喚できるか？",
+          "《バックアップ・ウォリアー》(95637655)：シンクロ召喚を無効にされた後、《バックアップ・ウォリアー》(95637655)を特殊召喚できるか？\nできない\n\n《バックアップ・ウォリアー》(95637655)の特殊召喚を無効にされた後、そのターンシンクロ召喚できるか？\nできない\n\n《バラエティ・アウト》(65196094)：シンクロ召喚を無効にされた後、発動できるか？\nできない"
+        ],
+        "en": [
+          "Negated summons：Backup Warrior(95637655): after a Synchro Summon is negated, can you Special Summon Backup Warrior(95637655)?",
+          "Backup Warrior(95637655): after a Synchro Summon is negated, can you Special Summon Backup Warrior(95637655)?\nNo\n\nAfter Backup Warrior(95637655)'s Special Summon is negated, can you Synchro Summon this turn?\nNo\n\nVariety Comes Out(65196094): after a Synchro Summon is negated, can you activate it?\nNo"
+        ],
+        "ko": [
+          "소환 무효와 횟수：백업 워리어(95637655): 싱크로 소환이 무효가 된 뒤, 백업 워리어(95637655)를 특수 소환할 수 있는가?",
+          "백업 워리어(95637655): 싱크로 소환이 무효가 된 뒤, 백업 워리어(95637655)를 특수 소환할 수 있는가?\n불가\n\n백업 워리어(95637655)의 특수 소환이 무효가 된 뒤, 그 턴에 싱크로 소환할 수 있는가?\n불가\n\n버라이어티 아웃(65196094): 싱크로 소환이 무효가 된 뒤, 발동할 수 있는가?\n불가"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "強謙",
+        "强谦",
+        "召喚無効",
+        "Solemn Warning",
+        "Solemn Judgment"
+      ]
+    },
+    {
+      "id": "summon-count-medium",
+      "category": "activation",
+      "cardIds": [
+        41420027,
+        50088247,
+        84749824
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%C9%B9%B7%EB%B3%A6%A4%CE%C5%C1%C6%BB%BB%D5%A1%D5&age=11",
+          "date": "2011-07-19",
+          "kind": "archive",
+          "age": 11
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：冰结界的传道师(50088247)自身的特招被神之警告(84749824)无效后，能不能特招 5 星以上的怪兽？",
+          "冰结界的传道师(50088247)自身的特招被神之警告(84749824)无效后，能不能特招 5 星以上的怪兽？\n不能"
+        ],
+        "ja": [
+          "召喚無効と回数：《氷結界の伝道師》(50088247)自身の特殊召喚を《神の警告》(84749824)で無効にされた後、レベル５以上のモンスターを特殊召喚できるか？",
+          "《氷結界の伝道師》(50088247)自身の特殊召喚を《神の警告》(84749824)で無効にされた後、レベル５以上のモンスターを特殊召喚できるか？\nできない"
+        ],
+        "en": [
+          "Negated summons：After 氷結界の伝道師(50088247)'s own Special Summon is negated by Solemn Warning(84749824), can you Special Summon Level 5 or higher monsters?",
+          "After 氷結界の伝道師(50088247)'s own Special Summon is negated by Solemn Warning(84749824), can you Special Summon Level 5 or higher monsters?\nNo"
+        ],
+        "ko": [
+          "소환 무효와 횟수：얼음결계의 전도사(50088247) 자신의 특수 소환이 신의 경고(84749824)로 무효가 된 뒤, 레벨 5 이상의 몬스터를 특수 소환할 수 있는가?",
+          "얼음결계의 전도사(50088247) 자신의 특수 소환이 신의 경고(84749824)로 무효가 된 뒤, 레벨 5 이상의 몬스터를 특수 소환할 수 있는가?\n불가"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "強謙",
+        "强谦",
+        "召喚無効",
+        "Solemn Warning",
+        "Solemn Judgment"
+      ]
+    },
+    {
+      "id": "summon-count-summon-limit",
+      "category": "activation",
+      "cardIds": [
+        23516703,
+        41420027,
+        84749824
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%B5%A5%E2%A5%F3%A5%EA%A5%DF%A5%C3%A5%BF%A1%BC%A1%D5&age=16",
+          "date": "2008-08-21",
+          "kind": "archive",
+          "age": 16
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：召唤限制器(23516703)适用中，第 2 次特招被无效，还能不能再特招一次？",
+          "召唤限制器(23516703)适用中，第 2 次特招被无效，还能不能再特招一次？\n能（被无效的不算次数）"
+        ],
+        "ja": [
+          "召喚無効と回数：《サモンリミッター》(23516703)適用中、２回目の特殊召喚を無効にされた。もう一度特殊召喚できるか？",
+          "《サモンリミッター》(23516703)適用中、２回目の特殊召喚を無効にされた。もう一度特殊召喚できるか？\nできる（無効にされた召喚は回数に数えない）"
+        ],
+        "en": [
+          "Negated summons：With Summon Limit(23516703) applied, your 2nd Special Summon is negated. Can you Special Summon once more?",
+          "With Summon Limit(23516703) applied, your 2nd Special Summon is negated. Can you Special Summon once more?\nYes (negated Summons are not counted)"
+        ],
+        "ko": [
+          "소환 무효와 횟수：서먼 리미터(23516703) 적용 중, 2번째 특수 소환이 무효가 되었다. 한 번 더 특수 소환할 수 있는가?",
+          "서먼 리미터(23516703) 적용 중, 2번째 특수 소환이 무효가 되었다. 한 번 더 특수 소환할 수 있는가?\n가능 (무효가 된 소환은 횟수에 넣지 않음)"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "強謙",
+        "强谦",
+        "召喚無効",
+        "Solemn Warning",
+        "Solemn Judgment"
+      ]
+    },
+    {
+      "id": "summon-count-duality",
+      "category": "activation",
+      "cardIds": [
+        41420027,
+        84749824,
+        98645731
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%AF%CD%DF%A4%C7%B8%AC%B5%F5%A4%CA%D4%E4%A1%D5&age=1",
+          "date": "2011-08-25",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：壶本身的发动被无效后，这回合能不能特招、能不能再开一张壶？",
+          "壶本身的发动被无效后，这回合能不能特招、能不能再开一张壶？\n都能"
+        ],
+        "ja": [
+          "召喚無効と回数：《強欲で謙虚な壺》(98645731)自体の発動を無効にされた後、そのターン特殊召喚したり、もう１枚の《強欲で謙虚な壺》(98645731)を発動できるか？",
+          "《強欲で謙虚な壺》(98645731)自体の発動を無効にされた後、そのターン特殊召喚したり、もう１枚の《強欲で謙虚な壺》(98645731)を発動できるか？\nどちらもできる"
+        ],
+        "en": [
+          "Negated summons：After the activation of Pot of Duality(98645731) itself is negated, can you Special Summon or activate another Pot of Duality(98645731) this turn?",
+          "After the activation of Pot of Duality(98645731) itself is negated, can you Special Summon or activate another Pot of Duality(98645731) this turn?\nBoth yes"
+        ],
+        "ko": [
+          "소환 무효와 횟수：강욕하고 겸허한 항아리(98645731) 자체의 발동이 무효가 된 뒤, 그 턴에 특수 소환하거나 또 한 장의 강욕하고 겸허한 항아리(98645731)를 발동할 수 있는가?",
+          "강욕하고 겸허한 항아리(98645731) 자체의 발동이 무효가 된 뒤, 그 턴에 특수 소환하거나 또 한 장의 강욕하고 겸허한 항아리(98645731)를 발동할 수 있는가?\n둘 다 가능"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "強謙",
+        "强谦",
+        "召喚無効",
+        "Solemn Warning",
+        "Solemn Judgment"
+      ]
+    },
+    {
+      "id": "summon-count-independent",
+      "category": "activation",
+      "cardIds": [
+        4168871,
+        41420027,
+        54977057,
+        84749824,
+        98645731
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%AF%CD%DF%A4%C7%B8%AC%B5%F5%A4%CA%D4%E4%A1%D5&age=1",
+          "date": "2011-08-25",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://github.com/301zrg/specials/blob/HEAD/706-meta/CHANGELOG.md",
+          "date": "2026-11-12",
+          "kind": "record"
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：我的召唤被无效之后，同一回合对方也有召唤被无效，我的记录会不会被改掉？",
+          "我的召唤被无效之后，同一回合对方也有召唤被无效，我的记录会不会被改掉？\n不会，双方分开记录\n\n先有第 6 条的情况，之后同一回合又有第 4 条的情况，壶还能不能开？\n不能（第 6 条的记录还在）\n\n死者苏生(83764718)等发动成功，但处理时没特招出来（对象被除外等），能不能开壶？\n不能\n\n特招效果的发动被天罚(49010598)、魔法干扰阵(77414722)、流天类星龙(35952884)等无效后，能不能开壶？\n能（不算特殊召唤过）"
+        ],
+        "ja": [
+          "召喚無効と回数：自分の召喚が無効にされた後、同じターンに相手の召喚も無効にされた。自分の記録が書き換わることはあるか？",
+          "自分の召喚が無効にされた後、同じターンに相手の召喚も無効にされた。自分の記録が書き換わることはあるか？\nない（双方別々に記録）\n\n先に6の状況があり、その後同じターンに4の状況があった場合、《強欲で謙虚な壺》(98645731)を発動できるか？\nできない（6の記録は残る）\n\n《死者蘇生》(83764718)などの発動は成功したが、処理時に特殊召喚できなかった（対象が除外された等）場合、《強欲で謙虚な壺》(98645731)を発動できるか？\nできない\n\n特殊召喚する効果の発動を《天罰》(49010598)《マジック・ジャマー》(77414722)《シューティング・クェーサー・ドラゴン》(35952884)などで無効にされた後、《強欲で謙虚な壺》(98645731)を発動できるか？\nできる（特殊召喚を行った扱いにならない）"
+        ],
+        "en": [
+          "Negated summons：After your Summon is negated, your opponent also has a Summon negated in the same turn. Can that change your record?",
+          "After your Summon is negated, your opponent also has a Summon negated in the same turn. Can that change your record?\nNo, each player is recorded separately\n\n#6 happens first, and then #4 happens in the same turn. Can you activate Pot of Duality(98645731)?\nNo (the record from #6 remains)\n\nMonster Reborn(83764718) etc. is activated successfully, but nothing is Special Summoned when it resolves (e.g. the target was banished). Can you activate Pot of Duality(98645731)?\nNo\n\nThe activation of a Special Summoning effect is negated by Divine Wrath(49010598), Magic Jammer(77414722), Shooting Quasar Dragon(35952884), etc. Can you activate Pot of Duality(98645731)?\nYes (it does not count)"
+        ],
+        "ko": [
+          "소환 무효와 횟수：내 소환이 무효가 된 뒤, 같은 턴에 상대의 소환도 무효가 되었다. 내 기록이 바뀌는가?",
+          "내 소환이 무효가 된 뒤, 같은 턴에 상대의 소환도 무효가 되었다. 내 기록이 바뀌는가?\n바뀌지 않음 (양쪽을 따로 기록)\n\n먼저 6번 상황이 있었고, 그 뒤 같은 턴에 4번 상황이 있었다. 강욕하고 겸허한 항아리(98645731)를 발동할 수 있는가?\n불가 (6번의 기록이 남아 있음)\n\n죽은 자의 소생(83764718) 등의 발동은 성공했지만, 처리할 때 특수 소환하지 못한 경우 (대상이 제외됨 등), 강욕하고 겸허한 항아리(98645731)를 발동할 수 있는가?\n불가\n\n특수 소환하는 효과의 발동이 천벌(49010598)·매직 재머(77414722)·슈팅 퀘이사 드래곤(35952884) 등으로 무효가 된 뒤, 강욕하고 겸허한 항아리(98645731)를 발동할 수 있는가?\n가능 (특수 소환을 한 것으로 취급하지 않음)"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "強謙",
+        "强谦",
+        "召喚無効",
+        "Solemn Warning",
+        "Solemn Judgment"
+      ]
+    },
+    {
+      "id": "summon-count-setting",
+      "category": "activation",
+      "cardIds": [
+        41420027,
+        44028461,
+        44887817,
+        52105192,
+        60764581,
+        66947414,
+        73915051,
+        84749824
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%B9%A5%B1%A1%BC%A5%D7%A1%A6%A5%B4%A1%BC%A5%C8%A1%D5&age=1",
+          "date": "2011-02-09",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：发动替罪羊(73915051)、迷途的羔羊(60764581)等的回合，能不能盖放怪兽？",
+          "发动替罪羊(73915051)、迷途的羔羊(60764581)等的回合，能不能盖放怪兽？\n能（盖放不是召唤）\n\n发动武器洞(52105192)、黑翼回归(44028461)、增草剂(44887817)、头目连战(66947414)的回合，能不能盖放怪兽？\n不能（盖放属于通常召唤）"
+        ],
+        "ja": [
+          "召喚無効と回数：《スケープ・ゴート》(73915051)《迷える仔羊》(60764581)などを発動したターンに、モンスターをセットできるか？",
+          "《スケープ・ゴート》(73915051)《迷える仔羊》(60764581)などを発動したターンに、モンスターをセットできるか？\nできる（セットは召喚ではない）\n\n《アームズ・ホール》(52105192)《ブラック・バック》(44028461)《増草剤》(44887817)《ボスラッシュ》(66947414)を発動したターンに、モンスターをセットできるか？\nできない（セットは通常召喚）"
+        ],
+        "en": [
+          "Negated summons：In the turn you activate Scapegoat(73915051), Stray Lambs(60764581), etc., can you Set a monster?",
+          "In the turn you activate Scapegoat(73915051), Stray Lambs(60764581), etc., can you Set a monster?\nYes (Setting is not a Summon)\n\nIn the turn you activate Hidden Armory(52105192), ブラック・バック(44028461), Miracle Fertilizer(44887817) or Boss Rush(66947414), can you Set a monster?\nNo (Setting is a Normal Summon)"
+        ],
+        "ko": [
+          "소환 무효와 횟수：희생양(73915051)·길 잃은 새끼양(60764581) 등을 발동한 턴에 몬스터를 세트할 수 있는가?",
+          "희생양(73915051)·길 잃은 새끼양(60764581) 등을 발동한 턴에 몬스터를 세트할 수 있는가?\n가능 (세트는 소환이 아님)\n\n암즈 홀(52105192)·블랙 백(44028461)·증초제(44887817)·보스 러시(66947414)를 발동한 턴에 몬스터를 세트할 수 있는가?\n불가 (세트는 일반 소환에 포함)"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "強謙",
+        "强谦",
+        "召喚無効",
+        "Solemn Warning",
+        "Solemn Judgment"
+      ]
+    },
+    {
+      "id": "summon-count-geartown-activation",
+      "category": "activation",
+      "cardIds": [
+        35952884,
+        37694547,
+        41420027,
+        84749824,
+        98645731
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%AF%CD%DF%A4%C7%B8%AC%B5%F5%A4%CA%D4%E4%A1%D5&age=1",
+          "date": "2011-08-25",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%AF%CD%DF%A4%C7%B8%AC%B5%F5%A4%CA%D4%E4%A1%D5&age=21",
+          "date": "2012-04-01",
+          "kind": "archive",
+          "age": 21
+        },
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6#089997D8-7C1E-4235-BFD5-6FF5FE4844F2",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：齿车街(37694547)这类魔陷卡的效果，墓地效果的发动被流天类星龙(35952884)等无效后，壶能不能开？",
+          "本服采用的裁定: 能\n\n寒波亭有明确说明；和\"怪兽效果的发动被无效就能开\"的规则一致；11/02/09 那条问答没写是用什么卡无效的"
+        ],
+        "ja": [
+          "召喚無効と回数：《歯車街》(37694547)のような魔法・罠カードの効果で、墓地効果の発動を《シューティング・クェーサー・ドラゴン》(35952884)などで無効にされた場合、《強欲で謙虚な壺》(98645731)を発動できるか？",
+          "サーバーの採用裁定: できる\n\n寒波亭に明記されている；「モンスター効果の発動が無効にされた場合は発動できる」という規則と一致する；11/02/09 の Q&A はどのカードで無効にしたかを書いていない"
+        ],
+        "en": [
+          "Negated summons：For a Spell/Trap's effect like Geartown(37694547)'s, the activation of its GY effect is negated by Shooting Quasar Dragon(35952884) etc. Can you activate Pot of Duality(98645731)?",
+          "Server-adopted ruling: Yes\n\nKanpatei states it explicitly; it matches the rule \"if a monster effect's activation is negated, you can activate it\"; the 11/02/09 Q&A does not say which card negated it"
+        ],
+        "ko": [
+          "소환 무효와 횟수：톱니바퀴 마을(37694547)(歯車街) 같은 마법·함정 카드의 효과로, 묘지 효과의 발동이 슈팅 퀘이사 드래곤(35952884) 등으로 무효가 된 경우, 강욕하고 겸허한 항아리(98645731)를 발동할 수 있는가?",
+          "서버 채택 재정: 가능\n\n칸파테이에 명확히 적혀 있음; \"몬스터 효과의 발동이 무효가 되면 발동할 수 있다\"는 규칙과 일치함; 11/02/09 Q&A는 어떤 카드로 무효로 했는지 적혀 있지 않음"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "强谦",
+        "Solemn Warning"
+      ]
+    },
+    {
+      "id": "summon-count-geartown-effect",
+      "category": "activation",
+      "cardIds": [
+        37694547,
+        41420027,
+        84749824,
+        93016201,
+        98645731
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%AF%CD%DF%A4%C7%B8%AC%B5%F5%A4%CA%D4%E4%A1%D5&age=1",
+          "date": "2011-08-25",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：齿车街(37694547)墓地效果发动成功，效果被王宫的弹压(93016201)无效后，壶能不能开？",
+          "本服采用的裁定: 不能\n\n王宫的弹压(93016201)无效的是效果，不是发动，各资料一致，没有冲突"
+        ],
+        "ja": [
+          "召喚無効と回数：《歯車街》(37694547)の墓地効果の発動は成功したが、効果を《王宮の弾圧》(93016201)で無効にされた場合、《強欲で謙虚な壺》(98645731)を発動できるか？",
+          "サーバーの採用裁定: できない\n\n《王宮の弾圧》(93016201)が無効にするのは効果であり発動ではない。資料はすべて一致しており食い違いはない"
+        ],
+        "en": [
+          "Negated summons：Geartown(37694547)'s GY effect is activated successfully, but the effect is negated by Royal Oppression(93016201). Can you activate Pot of Duality(98645731)?",
+          "Server-adopted ruling: No\n\nRoyal Oppression(93016201) negates the effect, not the activation; all sources agree"
+        ],
+        "ko": [
+          "소환 무효와 횟수：톱니바퀴 마을(37694547)의 묘지 효과 발동은 성공했지만, 효과가 왕궁의 탄압(93016201)으로 무효가 된 경우, 강욕하고 겸허한 항아리(98645731)를 발동할 수 있는가?",
+          "서버 채택 재정: 불가\n\n왕궁의 탄압(93016201)이 무효로 하는 것은 효과이지 발동이 아님. 자료가 모두 일치하며 충돌 없음"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "强谦",
+        "Solemn Warning"
+      ]
+    },
+    {
+      "id": "summon-count-lava-golem",
+      "category": "activation",
+      "cardIds": [
+        102380,
+        41420027,
+        67300516,
+        84749824
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/?%A1%D4%CD%CF%B4%E4%CB%E2%BF%C0%A5%E9%A5%F4%A5%A1%A1%A6%A5%B4%A1%BC%A5%EC%A5%E0%A1%D5",
+          "date": "",
+          "kind": "reference"
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%BF%BF%B9%C8%B4%E3%A4%CE%C8%F4%CE%B5%A1%D5&age=36",
+          "date": "2009-02-12",
+          "kind": "archive",
+          "age": 36
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%C4%CC%BE%EF%BE%A4%B4%AD&age=21",
+          "date": "2011-01-31",
+          "kind": "archive",
+          "age": 21
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：熔岩魔神(102380)：通常召唤被无效后能不能特招？",
+          "本服采用的裁定: 不能\n\n真红眼飞龙(67300516) 09/02/11 明确\"通常召唤被无效也算通常召唤过\" ；「通常召唤」词条自 2008 年起写明召唤被无效时召唤权视为已用掉"
+        ],
+        "ja": [
+          "召喚無効と回数：《溶岩魔神ラヴァ・ゴーレム》(102380)：通常召喚を無効にされた後、特殊召喚できるか？",
+          "サーバーの採用裁定: できない\n\n《真紅眼の飛竜》(67300516)09/02/11 で「召喚が無効にされても通常召喚を行った扱い」と明記されている ；「通常召喚」の項にも2008年から、召喚を無効にされても召喚権は行使したままと書かれている"
+        ],
+        "en": [
+          "Negated summons：Lava Golem(102380): after a Normal Summon is negated, can it be Special Summoned?",
+          "Server-adopted ruling: No\n\nRed-Eyes Wyvern(67300516) 09/02/11 says clearly that \"a negated Normal Summon still counts as a Normal Summon\" ; the \"Normal Summon\" wiki entry has said since 2008 that a negated Summon still uses up your Normal Summon"
+        ],
+        "ko": [
+          "소환 무효와 횟수：용암 마신 라바 골렘(102380): 일반 소환이 무효가 된 뒤 특수 소환할 수 있는가?",
+          "서버 채택 재정: 불가\n\n진홍안의 비룡(67300516) 09/02/11에 \"소환이 무효가 되어도 일반 소환을 한 것으로 취급\"이라고 명시되어 있음 ; 「통상 소환」 항목에도 2008년부터 소환이 무효가 되어도 소환권은 사용한 것으로 남는다고 적혀 있음"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "强谦",
+        "Solemn Warning"
+      ]
+    },
+    {
+      "id": "summon-count-limit-exception",
+      "category": "activation",
+      "cardIds": [
+        23516703,
+        41420027,
+        84749824
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%B5%A5%E2%A5%F3%A5%EA%A5%DF%A5%C3%A5%BF%A1%BC%A1%D5&age=16",
+          "date": "2008-08-21",
+          "kind": "archive",
+          "age": 16
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%B5%A5%E2%A5%F3%A5%EA%A5%DF%A5%C3%A5%BF%A1%BC%A1%D5&age=74",
+          "date": "2014-10-30",
+          "kind": "archive",
+          "age": 74
+        }
+      ],
+      "text": {
+        "zh": [
+          "召唤无效计次：召唤限制器(23516703)为什么是例外？",
+          "本服采用的裁定: 不算（旧裁定）\n\n召唤限制器(23516703)有自己的直接旧裁定，优先于一般原则"
+        ],
+        "ja": [
+          "召喚無効と回数：《サモンリミッター》(23516703)はなぜ例外か？",
+          "サーバーの採用裁定: 数えない（当時裁定）\n\n《サモンリミッター》(23516703)自身に直接の当時裁定があり、一般原則より優先する"
+        ],
+        "en": [
+          "Negated summons：Why is Summon Limit(23516703) an exception?",
+          "Server-adopted ruling: Not counted (old ruling)\n\nSummon Limit(23516703) has its own direct old ruling, which takes priority over the general principle"
+        ],
+        "ko": [
+          "소환 무효와 횟수：서먼 리미터(23516703)는 왜 예외인가?",
+          "서버 채택 재정: 세지 않음 (당시 재정)\n\n서먼 리미터(23516703)에는 직접적인 당시 재정이 있으므로 일반 원칙보다 우선함"
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "强谦",
+        "Solemn Warning"
+      ]
+    },
+    {
+      "id": "history-negated-flip-sent",
+      "category": "activation",
+      "cardIds": [
+        26202165,
+        41420027,
+        84749824,
+        85087012
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "神之警告：反转召唤被无效",
+          "反转召唤被无效后，怪兽不视为从场上送去墓地，因此三眼怪、卡片炮击士等要求从场上送墓的效果不发动。本服采用寒波亭整理的旧裁定。"
+        ],
+        "ja": [
+          "神の警告：反転召喚の無効",
+          "反転召喚を無効にされたモンスターはフィールドから墓地へ送られた扱いにならず、クリッターやカードガンナーなどの効果は発動しない。寒波亭の旧裁定を採用。"
+        ],
+        "en": [
+          "Solemn Warning: negated Flip Summon",
+          "A monster whose Flip Summon is negated is not treated as sent from the field to the Graveyard. Effects such as Sangan and Card Trooper do not trigger. The server follows the historical ruling collected by Kanpatei."
+        ],
+        "ko": [
+          "신의 경고: 반전 소환 무효",
+          "반전 소환이 무효가 된 몬스터는 필드에서 묘지로 보내진 것으로 취급하지 않으므로 크리터와 카드 거너 등의 효과가 발동하지 않는다. 칸파테이의 옛 재정을 채택한다."
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "反转召唤",
+        "反転召喚"
+      ]
+    },
+    {
+      "id": "history-negated-flip-revive",
+      "category": "activation",
+      "cardIds": [
+        9596126,
+        41420027,
+        84749824,
+        97077563
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "反转召唤被无效：苏生限制",
+          "已经正规特殊召唤的混沌巫师被盖放后，反转召唤再被神之宣告等无效，旧裁定下此前满足的苏生限制被重置，不能用活死人的呼声苏生。2023年10月之后的裁定不同。"
+        ],
+        "ja": [
+          "反転召喚の無効：蘇生制限",
+          "正規に特殊召喚したカオス・ソーサラーが裏側になり、反転召喚を神の宣告などで無効にされた場合、旧裁定では蘇生制限を満たした扱いがリセットされ、リビングデッドの呼び声では蘇生できない。2023年10月以降の裁定とは異なる。"
+        ],
+        "en": [
+          "Negated Flip Summon: revival restriction",
+          "If a properly Special Summoned Chaos Sorcerer is Set and its Flip Summon is later negated by Solemn Judgment or similar, the old ruling resets its proper-summon status; Call of the Haunted cannot revive it. The ruling changed in October 2023."
+        ],
+        "ko": [
+          "반전 소환 무효: 소생 제한",
+          "정규 특수 소환된 카오스 소서러가 뒷면이 된 후 반전 소환이 신의 선고 등으로 무효가 되면, 옛 재정에서는 소생 제한 충족 상태가 초기화되어 리빙 데드가 부르는 소리로 소생할 수 없다. 2023년 10월 이후 재정과 다르다."
+        ]
+      },
+      "keywords": [
+        "神警",
+        "神宣",
+        "苏生限制"
+      ]
+    },
+    {
+      "id": "history-royal-oppression",
+      "category": "activation",
+      "cardIds": [
+        93016201
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B2%A6%B5%DC%A4%CE%C3%C6%B0%B5%A1%D5&age=1",
+          "date": "2010-03-28",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "王宫的弹压：盖放状态直接发动",
+          "可以从盖放状态直接对应特殊召唤或包含特殊召唤的效果发动此卡，同时使用其无效效果。"
+        ],
+        "ja": [
+          "王宮の弾圧：セット状態から発動",
+          "セット状態から特殊召喚または特殊召喚を含む効果に対応して発動し、同時に無効効果を使用できる。"
+        ],
+        "en": [
+          "Royal Oppression: activation from Set",
+          "It can be activated from Set in response to a Special Summon or an effect that includes a Special Summon, applying its negation effect at the same time."
+        ],
+        "ko": [
+          "왕궁의 탄압: 세트 상태에서 발동",
+          "세트 상태에서 특수 소환 또는 특수 소환을 포함한 효과에 대응해 발동하면서 무효 효과를 사용할 수 있다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-royal-tribute",
+      "category": "hidden",
+      "cardIds": [
+        72405967
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B2%A6%B2%C8%A4%CE%C0%B8%A4%B1%EC%D3%A1%D5&age=12",
+          "date": "2006-12-10",
+          "kind": "archive",
+          "age": 12
+        }
+      ],
+      "text": {
+        "zh": [
+          "王家的牲祭：双方确认手牌",
+          "处理时双方互相确认手牌，以核实应丢弃的怪兽。"
+        ],
+        "ja": [
+          "王家の生け贄：手札の相互確認",
+          "処理時に双方が互いの手札を確認し、捨てるべきモンスターを確認する。"
+        ],
+        "en": [
+          "Royal Tribute: mutual hand confirmation",
+          "During resolution, both players check each other’s hand to verify the monsters that must be discarded."
+        ],
+        "ko": [
+          "왕가의 제물: 서로 패 확인",
+          "처리 시 양쪽이 서로 패를 확인하여 버려야 할 몬스터를 확인한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-watcher-imps-damage",
+      "category": "battle",
+      "cardIds": [
+        26084285,
+        67688478
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CA%E8%BC%E9%A4%CE%B4%C6%BB%EB%BC%D4%A1%D5&age=46",
+          "date": "2009-02-06",
+          "kind": "archive",
+          "age": 46
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%C2%A5%A7%A5%DF%A5%CA%A5%A4%A1%A6%A5%C7%A5%D3%A5%EB%A1%D5&age=13",
+          "date": "2007-01-06",
+          "kind": "archive",
+          "age": 13
+        }
+      ],
+      "text": {
+        "zh": [
+          "守墓的监视者、双生恶魔：伤害步骤",
+          "这两张卡的对应无效效果不能在伤害步骤发动。"
+        ],
+        "ja": [
+          "墓守の監視者・ヂェミナイ・デビル：ダメージステップ",
+          "これらの無効効果はダメージステップには発動できない。"
+        ],
+        "en": [
+          "Gravekeeper’s Watcher and Gemini Imps: Damage Step",
+          "Their corresponding negation effects cannot be activated during the Damage Step."
+        ],
+        "ko": [
+          "묘지기의 감시자·제미나이 데빌: 데미지 스텝",
+          "해당 무효 효과는 데미지 스텝에 발동할 수 없다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-guaiba-mutual-destruction",
+      "category": "battle",
+      "cardIds": [
+        1945387,
+        11012887,
+        86445415
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A3%C5%A1%A6%A3%C8%A3%C5%A3%D2%A3%CF%20%A5%CE%A5%F4%A5%A1%A5%DE%A5%B9%A5%BF%A1%BC%A1%D5&age=38",
+          "date": "2011-01-06",
+          "kind": "archive",
+          "age": 38
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A3%C5%A1%A6%A3%C8%A3%C5%A3%D2%A3%CF%20%A5%CE%A5%F4%A5%A1%A5%DE%A5%B9%A5%BF%A1%BC%A1%D5&age=42",
+          "date": "2011-01-10",
+          "kind": "archive",
+          "age": 42
+        },
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%B8%A5%E5%A5%E9%A5%C3%A5%AF%A1%A6%A5%B0%A5%A2%A5%A4%A5%D0%A1%D5&age=25",
+          "date": "2011-07-24",
+          "kind": "archive",
+          "age": 25
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%B8%A5%E5%A5%E9%A5%C3%A5%AF%A1%A6%A5%B0%A5%A2%A5%A4%A5%D0%A1%D5&age=23",
+          "date": "",
+          "kind": "reference",
+          "age": 23
+        }
+      ],
+      "text": {
+        "zh": [
+          "朱罗纪瓜巴龙：战破后双方除外",
+          "战斗破坏对方怪兽后，即使因异次元的女战士等效果双方一起被除外，符合条件的效果仍可发动。瓜巴龙在伤害步骤结束时发动；与异次元的女战士的组合是按元素英雄 新星主明文类推。"
+        ],
+        "ja": [
+          "ジュラック・グアイバ：戦闘破壊後に両方除外",
+          "戦闘破壊後に異次元の女戦士などで双方が除外されても、条件を満たす効果は発動できる。グアイバはダメージステップ終了時に発動。この組合せはE・HERO ノヴァマスターの明文から類推。"
+        ],
+        "en": [
+          "Jurrac Guaiba: both monsters banished after battle",
+          "After destroying a monster by battle, the eligible effect can still activate even if both are subsequently banished by D.D. Warrior Lady or similar. Guaiba activates at the end of the Damage Step; this combination is an analogy from Nova Master’s direct ruling."
+        ],
+        "ko": [
+          "쥬락 구아이바: 전투 파괴 후 양쪽 제외",
+          "전투 파괴 후 이차원의 여전사 등으로 양쪽이 제외되어도 조건을 충족한 효과는 발동 가능하다. 구아이바는 데미지 스텝 종료 시 발동하며 이 조합은 노바 마스터의 명문 재정을 유추한 것이다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-backs-to-wall",
+      "category": "resolution",
+      "cardIds": [
+        32603633
+      ],
+      "sourceVersion": "706-20261110-2",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B5%E6%B6%CB%A1%A6%C7%D8%BF%E5%A4%CE%BF%D8%A1%D5&age=48",
+          "date": "2011-08-08",
+          "kind": "archive",
+          "age": 48
+        }
+      ],
+      "text": {
+        "zh": [
+          "究极·背水之阵：尽可能特殊召唤",
+          "必须尽可能多地特殊召唤；可选不同名六武众少于空位时，特殊召唤可选数量，而不是因空位未填满而失败。"
+        ],
+        "ja": [
+          "究極・背水の陣：可能な限り特殊召喚",
+          "可能な限り特殊召喚する。選べる異なる名前の六武衆が空きゾーンより少なければ、その数だけ特殊召喚する。"
+        ],
+        "en": [
+          "Backs to the Wall: as many as possible",
+          "Special Summon as many as possible. If fewer distinct eligible Six Samurai names are available than open zones, summon the available number rather than failing."
+        ],
+        "ko": [
+          "궁극·배수의 진: 가능한 한 특수 소환",
+          "가능한 한 많이 특수 소환한다. 선택 가능한 서로 다른 이름의 여섯 무사가 빈 존보다 적다면 가능한 수만 소환한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-arcana-light-ruler",
+      "category": "resolution",
+      "cardIds": [
+        5861892,
+        77622396
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%A2%A5%EB%A5%AB%A5%CA%A5%D5%A5%A9%A1%BC%A5%B9%A3%C5%A3%D8%A1%DD%A3%D4%A3%C8%A3%C5%20%A3%CC%A3%C9%A3%C7%A3%C8%A3%D4%20%A3%D2%A3%D5%A3%CC%A3%C5%A3%D2%A1%D5&age=64",
+          "date": "2011-07-05",
+          "kind": "archive",
+          "age": 64
+        }
+      ],
+      "text": {
+        "zh": [
+          "秘仪之力EX-光之支配者：无效与攻击力",
+          "按旧文先无效再处理攻击力变化；天邪鬼的诅咒适用时仍能无效，随后攻击力上升1000。"
+        ],
+        "ja": [
+          "アルカナフォースEX－THE LIGHT RULER：無効と攻撃力",
+          "旧テキストでは無効にしてから攻撃力を処理する。あまのじゃくの呪い適用中も無効になり、攻撃力が1000上昇する。"
+        ],
+        "en": [
+          "Arcana Force EX - The Light Ruler: negation and ATK",
+          "Under the old text, negate first, then handle ATK. Under Reverse Trap, the negation still applies and ATK increases by 1000."
+        ],
+        "ko": [
+          "아르카나 포스 EX-빛의 통치자: 무효와 공격력",
+          "옛 텍스트에서는 먼저 무효로 하고 공격력을 처리한다. 청개구리의 저주 적용 중에도 무효가 되며 공격력이 1000 오른다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-possessed-dark-soul",
+      "category": "resolution",
+      "cardIds": [
+        52860176
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%D8%E1%B0%CD%A4%B9%A4%EB%A5%D6%A5%E9%A5%C3%A5%C9%A1%A6%A5%BD%A5%A6%A5%EB%A1%D5&age=37",
+          "date": "2010-07-23",
+          "kind": "archive",
+          "age": 37
+        }
+      ],
+      "text": {
+        "zh": [
+          "凭依的血魂：怪兽区不足",
+          "空怪兽区不够时仍能发动，取得能放下的怪兽的控制权，放不下的怪兽被破坏。"
+        ],
+        "ja": [
+          "憑依するブラッド・ソウル：空きゾーン不足",
+          "空きモンスターゾーンが足りなくても発動できる。置けるモンスターのコントロールを得て、置けない残りを破壊する。"
+        ],
+        "en": [
+          "Possessed Dark Soul: insufficient monster zones",
+          "It can be activated even with insufficient open monster zones. Take control of the monsters that fit; destroy the remainder."
+        ],
+        "ko": [
+          "빙의하는 블러드 소울: 빈 몬스터 존 부족",
+          "빈 몬스터 존이 부족해도 발동할 수 있다. 놓을 수 있는 몬스터의 컨트롤을 얻고 나머지는 파괴한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-cup-of-ace",
+      "category": "activation",
+      "cardIds": [
+        37812118
+      ],
+      "sourceVersion": "706-20261110",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%AB%A5%C3%A5%D7%A1%A6%A5%AA%A5%D6%A1%A6%A5%A8%A1%BC%A5%B9%A1%D5&age=45",
+          "date": "2011-02-25",
+          "kind": "archive",
+          "age": 45
+        }
+      ],
+      "text": {
+        "zh": [
+          "圣杯A：发动条件",
+          "双方卡组都至少有2张卡才能发动。"
+        ],
+        "ja": [
+          "カップ・オブ・エース：発動条件",
+          "双方のデッキが2枚以上の場合のみ発動できる。"
+        ],
+        "en": [
+          "Cup of Ace: activation condition",
+          "Both players must have at least two cards in their Decks to activate it."
+        ],
+        "ko": [
+          "컵 오브 에이스: 발동 조건",
+          "양쪽 덱에 각각 카드가 2장 이상 있어야 발동할 수 있다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-lightsworn-ladd",
+      "category": "resolution",
+      "cardIds": [
+        21502796,
+        47297616
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A5%E9%A5%A4%A5%C8%A5%ED%A1%BC%A5%C9&age=46",
+          "date": "2011-02-16",
+          "kind": "archive",
+          "age": 46
+        }
+      ],
+      "text": {
+        "zh": [
+          "光道：光与暗之龙与结束阶段",
+          "结束阶段一个光道的必发堆墓效果被光与暗之龙无效后，仍需重复发动，直到光与暗之龙无法再降低攻守为止。"
+        ],
+        "ja": [
+          "ライトロード：光と闇の竜とエンドフェイズ",
+          "エンドフェイズの強制効果が光と闇の竜で無効になった場合、光と闇の竜が攻守を下げられなくなるまでその1体の効果が繰り返し発動する。"
+        ],
+        "en": [
+          "Lightsworn: Light and Darkness Dragon in the End Phase",
+          "When a mandatory End Phase milling effect is negated by Light and Darkness Dragon, that monster’s effect activates repeatedly until the Dragon can no longer reduce its ATK/DEF."
+        ],
+        "ko": [
+          "라이트로드: 빛과 어둠의 용과 엔드 페이즈",
+          "엔드 페이즈의 강제 덱 묘지 보내기 효과가 빛과 어둠의 용에 의해 무효가 되면 용이 공격력과 수비력을 더 낮출 수 없을 때까지 해당 몬스터의 효과가 반복 발동한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-gemini-spark-kagemusha",
+      "category": "resolution",
+      "cardIds": [
+        1498130,
+        33846209
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "二重电光：影武者转移对象",
+          "六武众的影武者将二重电光的对象转移至自身后，虽然影武者被破坏，仍不能抽卡。本服采用寒波亭的处理。"
+        ],
+        "ja": [
+          "デュアルスパーク：影武者による対象変更",
+          "六武衆の影武者が対象を自身に変更した場合、影武者を破壊してもドローできない。寒波亭の処理を採用。"
+        ],
+        "en": [
+          "Gemini Spark: Kagemusha redirects the target",
+          "If Kagemusha redirects Gemini Spark to itself, destroying Kagemusha does not permit the draw. The server adopts Kanpatei’s ruling."
+        ],
+        "ko": [
+          "듀얼 스파크: 카게무샤의 대상 변경",
+          "카게무샤가 듀얼 스파크의 대상을 자신으로 변경하면 카게무샤를 파괴해도 드로우할 수 없다. 칸파테이의 처리를 채택한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-stratos-zero",
+      "category": "activation",
+      "cardIds": [
+        40044918,
+        44508094
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A3%C5%A1%A6%A3%C8%A3%C5%A3%D2%A3%CF%20%A5%A8%A5%A2%A1%BC%A5%DE%A5%F3%A1%D5&age=1",
+          "date": "2012-07-22",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "元素英雄 天空侠：破坏0张",
+          "魔陷破坏效果可以选择不破坏（0张），因此不能仅因该效果发动而连锁星尘龙等要求必然包含破坏的效果。最早存档为2012年，无回答日期。"
+        ],
+        "ja": [
+          "E・HERO エアーマン：0枚破壊",
+          "魔法・罠の破壊効果では0枚を選べるため、破壊を必ず含む効果に対応するスターダスト・ドラゴンなどをチェーンできない。最古の保存版は2012年で回答日は不明。"
+        ],
+        "en": [
+          "Elemental HERO Stratos: destroying zero cards",
+          "Its Spell/Trap destruction effect may choose zero cards, so Stardust Dragon and similar effects requiring definite destruction cannot respond merely to its activation. The earliest archive is from 2012, with no answer date."
+        ],
+        "ko": [
+          "엘리멘틀 히어로 에어맨: 0장 파괴",
+          "마법·함정 파괴 효과는 0장을 선택할 수 있으므로 파괴가 확정된 효과에 대응하는 스타더스트 드래곤 등을 체인할 수 없다. 최초 보존판은 2012년이며 답변 날짜는 불명이다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-honest-damage-calculation",
+      "category": "battle",
+      "cardIds": [
+        37742478
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%AA%A5%CD%A5%B9%A5%C8%A1%D5&age=1",
+          "date": "2012-05-25",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "欧尼斯特：伤害计算时",
+          "按2011旧裁定，欧尼斯特可以在伤害计算时发动。引用存档为2012年，记载的答复日期为2008-03-05。"
+        ],
+        "ja": [
+          "オネスト：ダメージ計算時",
+          "2011年の裁定ではダメージ計算時にも発動できる。保存版は2012年だが回答日は2008-03-05。"
+        ],
+        "en": [
+          "Honest: during damage calculation",
+          "Under the 2011 ruling, Honest may activate during damage calculation. The archive is from 2012, but the recorded answer is dated 2008-03-05."
+        ],
+        "ko": [
+          "어니스트: 데미지 계산 시",
+          "2011년 재정에서는 데미지 계산 시에도 발동할 수 있다. 보존판은 2012년이지만 기록된 답변은 2008-03-05이다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-ryko-mandatory",
+      "category": "activation",
+      "cardIds": [
+        21502796
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%E9%A5%A4%A5%C8%A5%ED%A1%BC%A5%C9%A1%A6%A5%CF%A5%F3%A5%BF%A1%BC%20%A5%E9%A5%A4%A5%B3%A5%A6%A1%D5&age=38",
+          "date": "2011-08-25",
+          "kind": "archive",
+          "age": 38
+        }
+      ],
+      "text": {
+        "zh": [
+          "光道猎犬 雷光：反转必发",
+          "反转效果必须发动，是否选择破坏对象为任意。"
+        ],
+        "ja": [
+          "ライトロード・ハンター ライコウ：強制発動",
+          "リバース効果は強制発動だが、破壊対象を選択するかどうかは任意。"
+        ],
+        "en": [
+          "Ryko, Lightsworn Hunter: mandatory Flip Effect",
+          "The Flip Effect must activate, but choosing a target to destroy is optional."
+        ],
+        "ko": [
+          "라이트로드 헌터 라이코: 강제 발동",
+          "리버스 효과는 강제 발동이나 파괴 대상을 선택할지는 임의이다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-my-body-shield",
+      "category": "battle",
+      "cardIds": [
+        69279219
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B2%E6%A4%AC%BF%C8%A4%F2%BD%E2%A4%CB%A1%D5&age=63",
+          "date": "2011-06-19",
+          "kind": "archive",
+          "age": 63
+        }
+      ],
+      "text": {
+        "zh": [
+          "我身作盾：伤害步骤",
+          "不能在伤害步骤发动。"
+        ],
+        "ja": [
+          "我が身を盾に：ダメージステップ",
+          "ダメージステップには発動できない。"
+        ],
+        "en": [
+          "My Body as a Shield: Damage Step",
+          "It cannot be activated during the Damage Step."
+        ],
+        "ko": [
+          "내 몸을 방패로: 데미지 스텝",
+          "데미지 스텝에는 발동할 수 없다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-inspection-repeat",
+      "category": "activation",
+      "cardIds": [
+        16227556
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B8%A1%B1%DC%A1%D5&age=29",
+          "date": "2010-12-13",
+          "kind": "archive",
+          "age": 29
+        }
+      ],
+      "text": {
+        "zh": [
+          "检阅：每回合可复数发动",
+          "旧裁定允许一回合内多次发动其效果。"
+        ],
+        "ja": [
+          "検閲：1ターンに複数回",
+          "旧裁定では1ターンに複数回効果を発動できる。"
+        ],
+        "en": [
+          "Inspection: multiple activations per turn",
+          "The historical ruling permits its effect to be activated multiple times in the same turn."
+        ],
+        "ko": [
+          "검열: 턴당 복수 발동",
+          "옛 재정에서는 한 턴에 효과를 여러 번 발동할 수 있다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-swap-frog-extra-normal",
+      "category": "activation",
+      "cardIds": [
+        9126351
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "鬼青蛙：追加通常召唤",
+          "多只鬼青蛙可以多次发动第三效果，但不论发动几次，追加通常召唤仍只有1次。本服采用寒波亭的整理。"
+        ],
+        "ja": [
+          "鬼ガエル：追加召喚",
+          "複数の鬼ガエルで3つ目の効果を複数回発動できるが、追加召喚できるのは1体だけ。寒波亭の整理を採用。"
+        ],
+        "en": [
+          "Swap Frog: additional Normal Summon",
+          "Multiple copies can activate the third effect multiple times, but only one additional Normal Summon is granted. The server follows Kanpatei’s notes."
+        ],
+        "ko": [
+          "스왑 프로그: 추가 일반 소환",
+          "여러 장으로 세 번째 효과를 여러 번 발동할 수 있으나 추가 일반 소환은 1번뿐이다. 칸파테이의 정리를 채택한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-tornado-wall",
+      "category": "battle",
+      "cardIds": [
+        18605135
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CE%B5%B4%AC%B3%A4%CE%AE%CA%C9%A1%D5&age=31",
+          "date": "2011-05-15",
+          "kind": "archive",
+          "age": 31
+        }
+      ],
+      "text": {
+        "zh": [
+          "龙卷海流壁：战斗伤害范围",
+          "海存在时仅将攻击怪兽对自己造成的战斗伤害变为0，并非所有战斗伤害均为0。"
+        ],
+        "ja": [
+          "竜巻海流壁：戦闘ダメージの範囲",
+          "海が存在する場合、攻撃モンスターから自分への戦闘ダメージのみ0になり、すべての戦闘ダメージが0になるわけではない。"
+        ],
+        "en": [
+          "Tornado Wall: scope of battle damage",
+          "While Umi is present, only battle damage inflicted to you by attacking monsters becomes zero, not all battle damage."
+        ],
+        "ko": [
+          "토네이도 월: 전투 데미지 범위",
+          "바다가 존재하면 공격 몬스터로부터 자신에게 받는 전투 데미지만 0이 되며 모든 전투 데미지가 0이 되는 것은 아니다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-splendid-venus",
+      "category": "resolution",
+      "cardIds": [
+        5645210
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A3%D4%A3%E8%A3%E5%20%A3%F3%A3%F0%A3%EC%A3%E5%A3%EE%A3%E4%A3%E9%A3%E4%20%A3%D6%A3%C5%A3%CE%A3%D5%A3%D3%A1%D5&age=1",
+          "date": "2008-12-02",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "华丽金星：无效保护范围",
+          "保护己方控制的魔法·陷阱的发动及效果不被无效；并非保护所有双方魔陷。"
+        ],
+        "ja": [
+          "The splendid VENUS：無効化からの保護",
+          "自分がコントロールする魔法・罠カードの発動と効果が無効化されない。双方すべての魔法・罠を保護するわけではない。"
+        ],
+        "en": [
+          "Splendid Venus: protection from negation",
+          "The activations and effects of Spell/Trap Cards you control cannot be negated; it does not protect all Spell/Traps on both sides."
+        ],
+        "ko": [
+          "스플렌디드 비너스: 무효 방지 범위",
+          "자신이 컨트롤하는 마법·함정의 발동과 효과가 무효화되지 않으며 양쪽의 모든 마법·함정을 보호하는 것은 아니다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-ultimate-tyranno",
+      "category": "battle",
+      "cardIds": [
+        15894048
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B5%E6%B6%CB%B6%B2%BD%C3%A1%D5&age=35",
+          "date": "2010-03-07",
+          "kind": "archive",
+          "age": 35
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B5%E6%B6%CB%B6%B2%BD%C3%A1%D5&age=42",
+          "date": "2010-08-16",
+          "kind": "archive",
+          "age": 42
+        }
+      ],
+      "text": {
+        "zh": [
+          "究极恐兽：攻击顺序",
+          "战斗阶段开始时须优先攻击对方所有怪兽，包括战斗阶段内新特殊召唤的怪兽。其无法攻击或攻击完毕后，其他怪兽方可攻击。"
+        ],
+        "ja": [
+          "究極恐獣：攻撃順序",
+          "バトルフェイズ開始時から相手のすべてのモンスター（途中で特殊召喚されたものも含む）を先に攻撃する。攻撃できないか攻撃し終えた後、他のモンスターが攻撃できる。"
+        ],
+        "en": [
+          "Ultimate Tyranno: attack order",
+          "It must attack all opposing monsters first, including ones Special Summoned during the Battle Phase. Other monsters may attack once it cannot attack or has finished attacking."
+        ],
+        "ko": [
+          "궁극 공수: 공격 순서",
+          "배틀 페이즈 중 새로 특수 소환된 몬스터까지 상대의 모든 몬스터를 먼저 공격해야 한다. 공격할 수 없거나 공격을 마친 후 다른 몬스터가 공격할 수 있다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-clear-world-fire",
+      "category": "resolution",
+      "cardIds": [
+        33900648
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%AF%A5%EA%A5%A2%A1%BC%A1%A6%A5%EF%A1%BC%A5%EB%A5%C9%A1%D5&age=28",
+          "date": "2009-08-03",
+          "kind": "archive",
+          "age": 28
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%AF%A5%EA%A5%A2%A1%BC%A1%A6%A5%EF%A1%BC%A5%EB%A5%C9%A1%D5&age=52",
+          "date": "2010-07-23",
+          "kind": "archive",
+          "age": 52
+        }
+      ],
+      "text": {
+        "zh": [
+          "清透世界：炎属性效果处理",
+          "炎属性的1000伤害效果发动后，即使清透世界在连锁中离场，仍进行伤害处理。"
+        ],
+        "ja": [
+          "クリアー・ワールド：炎属性の処理",
+          "炎属性の1000ダメージの効果が発動した後、チェーン中にクリアー・ワールドがフィールドを離れてもダメージ処理を行う。"
+        ],
+        "en": [
+          "Clear World: FIRE effect resolution",
+          "After the FIRE 1000 damage effect activates, the damage still resolves even if Clear World leaves the field during the Chain."
+        ],
+        "ko": [
+          "클리어 월드: 화염 속성 처리",
+          "화염 속성의 1000 데미지 효과 발동 후 체인 중 클리어 월드가 필드를 벗어나도 데미지를 처리한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-generation-shift",
+      "category": "activation",
+      "cardIds": [
+        26439287,
+        34460239,
+        70095154
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%B8%A5%A7%A5%CD%A5%EC%A1%BC%A5%B7%A5%E7%A5%F3%A1%A6%A5%C1%A5%A7%A5%F3%A5%B8%A1%D5&age=6",
+          "date": "2007-05-13",
+          "kind": "archive",
+          "age": 6
+        }
+      ],
+      "text": {
+        "zh": [
+          "世代交替：原本卡名与规则同名",
+          "破坏并检索时依据卡的原本规则卡名检查；原始电子龙不是电子龙，鹰身女郎1等仍按规则同名处理。"
+        ],
+        "ja": [
+          "世代交代：元々のカード名とルール上の同名",
+          "破壊してサーチする際は元々のルール上のカード名を参照する。プロト・サイバー・ドラゴンはサイバー・ドラゴンではなく、ハーピィ・レディ1などはルール上の同名として扱う。"
+        ],
+        "en": [
+          "Generation Shift: original and rule-defined names",
+          "Check the original rule-defined name for destruction and search. Proto-Cyber Dragon is not Cyber Dragon; Harpie Lady 1 and similar cards retain their rule-defined name."
+        ],
+        "ko": [
+          "세대 교체: 원래 카드명과 룰상 같은 이름",
+          "파괴하고 서치할 때 원래의 룰상 카드명을 확인한다. 프로토 사이버 드래곤은 사이버 드래곤이 아니며 해피 레이디 1 등은 룰상 같은 이름으로 취급한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-shallow-grave",
+      "category": "activation",
+      "cardIds": [
+        43434803
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%C0%F5%A4%B9%A4%AE%A4%BF%CA%E8%B7%EA%A1%D5&age=73",
+          "date": "2010-03-16",
+          "kind": "archive",
+          "age": 73
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%C0%F5%A4%B9%A4%AE%A4%BF%CA%E8%B7%EA%A1%D5&age=47",
+          "date": "2008-02-28",
+          "kind": "archive",
+          "age": 47
+        }
+      ],
+      "text": {
+        "zh": [
+          "过浅的墓穴：对方不能特殊召唤",
+          "双方墓地均有可里侧守备特殊召唤的怪兽且己方有空位时，对方空位被封锁或有特召封锁仍可发动；对方无法特殊召唤时仅己方处理。"
+        ],
+        "ja": [
+          "浅すぎた墓穴：相手が特殊召喚できない場合",
+          "双方の墓地に裏側守備で特殊召喚できるモンスターがおり、自分に空きがあれば、相手のゾーンや特殊召喚が封じられていても発動できる。相手が特殊召喚できなければ自分のみ処理する。"
+        ],
+        "en": [
+          "The Shallow Grave: opponent cannot Special Summon",
+          "If both Graveyards contain eligible face-down Defense Position monsters and you have an open zone, activation is allowed even when the opponent’s zones or Special Summons are locked; only you summon if the opponent cannot."
+        ],
+        "ko": [
+          "너무 얕은 무덤: 상대가 특수 소환할 수 없는 경우",
+          "양쪽 묘지에 뒷면 수비 특수 소환 가능한 몬스터가 있고 자신에게 빈 존이 있으면 상대 존이나 특수 소환이 봉쇄되어도 발동 가능하다. 상대가 불가능하면 자신만 처리한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-kristya-return",
+      "category": "resolution",
+      "cardIds": [
+        59509952,
+        82732705
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%C2%E7%C5%B7%BB%C8%A5%AF%A5%EA%A5%B9%A5%C6%A5%A3%A5%A2%A1%D5&age=28",
+          "date": "2010-12-13",
+          "kind": "archive",
+          "age": 28
+        },
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "大天使 克里斯提亚：回卡组效果",
+          "技能抽取适用中，其从场上送墓时回到卡组顶部的效果被无效，正常送墓。"
+        ],
+        "ja": [
+          "大天使クリスティア：デッキトップに戻る効果",
+          "スキルドレイン適用中は、フィールドから墓地へ送られる際にデッキの一番上に戻る効果が無効になり、墓地へ送られる。"
+        ],
+        "en": [
+          "Archlord Kristya: return to Deck",
+          "Under Skill Drain, its effect to return to the top of the Deck instead of being sent from the field to the Graveyard is negated and it goes to the Graveyard."
+        ],
+        "ko": [
+          "대천사 크리스티아: 덱 위로 돌아가는 효과",
+          "스킬 드레인 적용 중에는 필드에서 묘지로 보내질 때 덱 맨 위로 돌아가는 효과가 무효가 되어 묘지로 보내진다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-chain-confirmation",
+      "category": "hidden",
+      "cardIds": [
+        1248895,
+        57139487,
+        15800838
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%DE%A5%A4%A5%F3%A5%C9%A5%AF%A5%E9%A5%C3%A5%B7%A5%E5%A1%D5&age=1",
+          "date": "2010-03-05",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CF%A2%BA%BF%BD%FC%B3%B0%A1%D5&age=30",
+          "date": "2010-09-10",
+          "kind": "archive",
+          "age": 30
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CF%A2%BA%BF%C7%CB%B2%F5%A1%D5&age=34",
+          "date": "2010-09-18",
+          "kind": "archive",
+          "age": 34
+        }
+      ],
+      "text": {
+        "zh": [
+          "连锁破坏、连锁除外：非公开信息确认",
+          "处理时需要确认非公开区域有无符合条件的卡，而公开信息已能证明不存在时，无须再确认。否则按各卡裁定确认必要的手牌或卡组。具体范围依卡片和处理结果而定。"
+        ],
+        "ja": [
+          "連鎖破壊・連鎖除外：非公開情報の確認",
+          "処理時に非公開領域の該当カードの有無を確認する必要がある場合、公開情報から不在が明らかなら確認不要。それ以外は個別裁定に従い必要な手札・デッキを確認する。範囲はカードと処理結果による。"
+        ],
+        "en": [
+          "Chain Destruction / Chain Disappearance: hidden information",
+          "When resolution requires confirming whether matching cards exist in hidden zones, no further confirmation is necessary if public information already proves their absence. Otherwise confirm the necessary hand or Deck according to the individual ruling; the scope depends on the card and resolution."
+        ],
+        "ko": [
+          "연쇄 파괴·연쇄 제외: 비공개 정보 확인",
+          "처리 시 비공개 영역의 해당 카드 유무를 확인해야 할 때 공개 정보로 없음을 확정하면 추가 확인은 필요 없다. 그 외에는 개별 재정에 따라 필요한 패나 덱을 확인하며 범위는 카드와 처리 결과에 따른다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-empty-search-deck",
+      "category": "hidden",
+      "cardIds": [
+        24317029,
+        94886282,
+        5220687
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%C1%C7%C1%E1%A4%A4%A5%D3%A5%C3%A5%B0%A5%CF%A5%E0%A5%B9%A5%BF%A1%BC%A1%D5&age=1",
+          "date": "2010-07-21",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B2%A6%B2%C8%A4%CE%C0%B8%A4%B1%EC%D3%A1%D5&age=12",
+          "date": "2006-12-10",
+          "kind": "archive",
+          "age": 12
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%DE%A5%A4%A5%F3%A5%C9%A5%AF%A5%E9%A5%C3%A5%B7%A5%E5%A1%D5&age=1",
+          "date": "2010-03-05",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CF%A2%BA%BF%BD%FC%B3%B0%A1%D5&age=30",
+          "date": "2010-09-10",
+          "kind": "archive",
+          "age": 30
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CD%BB%B9%E7%A1%D5&age=1",
+          "date": "2016-05-21",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CA%E8%BC%E9%A4%CE%C4%E5%BB%A1%BC%D4%A1%D5&age=62",
+          "date": "2009-04-04",
+          "kind": "archive",
+          "age": 62
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B8%F7%A4%CE%B1%E7%B7%B3%A1%D5&age=22",
+          "date": "2009-10-23",
+          "kind": "archive",
+          "age": 22
+        }
+      ],
+      "text": {
+        "zh": [
+          "守墓的侦察者、光之援军等：空发确认卡组",
+          "需要检索或特殊召唤却没有合法对象时，若公开信息不能证明不存在，应按旧裁定向对方确认必要的卡组。本服对迅捷大仓鼠采用同类处理；确认不意味着可以随意公开其他隐藏区域。"
+        ],
+        "ja": [
+          "墓守の偵察者・光の援軍など：不発時のデッキ確認",
+          "サーチ・特殊召喚の処理で該当カードがなく、公開情報で不在を証明できない場合は旧裁定に従い相手に必要なデッキを確認させる。素早いビッグハムスターも同様に扱う。他の非公開領域を任意に公開できるわけではない。"
+        ],
+        "en": [
+          "Gravekeeper’s Spy / Charge of the Light Brigade: empty search",
+          "If a search or Special Summon has no eligible card and public information cannot establish its absence, allow the opponent to confirm the necessary Deck under the old ruling. The server treats Super-Nimble Mega Hamster similarly by analogy. This is not permission to reveal unrelated hidden zones."
+        ],
+        "ko": [
+          "묘지기의 정찰자·빛의 원군 등: 불발 시 덱 확인",
+          "서치 또는 특수 소환 처리에 해당 카드가 없고 공개 정보로 그 부재를 증명할 수 없다면 옛 재정에 따라 상대에게 필요한 덱을 확인시킨다. 날쌘 빅 햄스터도 유사하게 처리한다. 다른 비공개 영역을 임의로 공개할 수 있다는 뜻은 아니다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-polymerization-proof",
+      "category": "hidden",
+      "cardIds": [
+        24094653
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B2%A6%B2%C8%A4%CE%C0%B8%A4%B1%EC%D3%A1%D5&age=12",
+          "date": "2006-12-10",
+          "kind": "archive",
+          "age": 12
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%DE%A5%A4%A5%F3%A5%C9%A5%AF%A5%E9%A5%C3%A5%B7%A5%E5%A1%D5&age=1",
+          "date": "2010-03-05",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CF%A2%BA%BF%BD%FC%B3%B0%A1%D5&age=30",
+          "date": "2010-09-10",
+          "kind": "archive",
+          "age": 30
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CD%BB%B9%E7%A1%D5&age=1",
+          "date": "2016-05-21",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CA%E8%BC%E9%A4%CE%C4%E5%BB%A1%BC%D4%A1%D5&age=62",
+          "date": "2009-04-04",
+          "kind": "archive",
+          "age": 62
+        }
+      ],
+      "text": {
+        "zh": [
+          "融合：无法进行融合召唤的证明",
+          "效果处理时无法融合召唤，且公开信息不足以确认无法处理时，按本服采用的旧裁定类推向对方确认必要的手牌、场上与额外卡组。融合的直接佐证为截止日后存档，不视为同期单卡明文。"
+        ],
+        "ja": [
+          "融合：融合召喚できないことの証明",
+          "処理時に融合召喚できず、公開情報だけではそれを確認できない場合、本サーバー採用の旧裁定の類推により必要な手札・フィールド・エクストラデッキを相手に確認させる。融合の直接の参考資料は後年の保存版であり、当時の個別明文とは区別する。"
+        ],
+        "en": [
+          "Polymerization: proof that Fusion Summon is impossible",
+          "If no Fusion Summon can be performed at resolution and public information cannot establish that, the server applies the historical confirmation rule by analogy to the necessary hand, field and Extra Deck. The direct Polymerization supporting archive is post-cutoff, not a contemporaneous individual ruling."
+        ],
+        "ko": [
+          "융합: 융합 소환 불가의 증명",
+          "처리 시 융합 소환할 수 없고 공개 정보로 이를 확인할 수 없다면 서버에서 채택한 옛 재정을 유추하여 필요한 패·필드·엑스트라 덱을 상대에게 확인시킨다. 융합의 직접 참고 자료는 기준일 이후 보존판이므로 당시 개별 명문과 구별한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-future-fusion-empty",
+      "category": "hidden",
+      "cardIds": [
+        77565204
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%CC%A4%CD%E8%CD%BB%B9%E7%A1%DD%A5%D5%A5%E5%A1%BC%A5%C1%A5%E3%A1%BC%A1%A6%A5%D5%A5%E5%A1%BC%A5%B8%A5%E7%A5%F3%A1%D5&age=1",
+          "date": "2015-02-11",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "未来融合：空发时的确认顺序",
+          "主卡组不足2张或额外卡组为空时不公开；否则先确认额外卡组。仅当其中仍有未被公开信息排除的正规融合怪兽时，才向对方确认并洗切主卡组。公开信息包括卡组余量、素材条件、禁限枚数与公开区域已见卡。此为本服确认义务的实现边界。"
+        ],
+        "ja": [
+          "未来融合：不発時の確認順序",
+          "メインデッキが2枚未満、またはエクストラデッキが空なら公開しない。それ以外は先にエクストラデッキを確認し、公開情報で除外できない正規の融合モンスターが残っている場合のみメインデッキを相手に確認させシャッフルする。公開情報には残り枚数・素材条件・制限枚数・公開済みカードを含む。サーバーの確認義務の実装範囲。"
+        ],
+        "en": [
+          "Future Fusion: order of confirmation",
+          "Do not reveal if the Main Deck has fewer than two cards or the Extra Deck is empty. Otherwise confirm the Extra Deck first; reveal and shuffle the Main Deck only if a valid Fusion Monster remains that public information cannot rule out. Public information includes Deck size, materials, copy limits and visible cards. This describes the server’s confirmation implementation."
+        ],
+        "ko": [
+          "미래융합: 불발 시 확인 순서",
+          "메인 덱이 2장 미만이거나 엑스트라 덱이 비어 있으면 공개하지 않는다. 그 외에는 엑스트라 덱을 먼저 확인하고 공개 정보로 배제할 수 없는 정규 융합 몬스터가 남아 있을 때만 메인 덱을 상대에게 확인시키고 셔플한다. 공개 정보에는 잔여 매수, 소재 조건, 제한 매수, 공개된 카드가 포함된다. 서버의 확인 의무 구현 범위이다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-ultimate-offering-confirm",
+      "category": "hidden",
+      "cardIds": [
+        80604091
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B7%EC%A4%CE%C2%E5%BD%FE%A1%D5&age=19",
+          "date": "2011-08-26",
+          "kind": "archive",
+          "age": 19
+        }
+      ],
+      "text": {
+        "zh": [
+          "血之代偿：通常召唤失败时",
+          "效果处理时无合法通常召唤对象，若公开信息不能证明不存在，则按非公开信息确认义务向对方确认手牌并洗切。本服采用类推。"
+        ],
+        "ja": [
+          "血の代償：通常召喚できない場合",
+          "処理時に通常召喚できるカードがなく、公開情報で不在を証明できない場合、非公開情報確認の義務に従い相手に手札を確認させシャッフルする。本サーバーの類推裁定。"
+        ],
+        "en": [
+          "Ultimate Offering: no eligible Normal Summon",
+          "If no eligible Normal Summon exists at resolution and public information does not establish that, let the opponent confirm the hand and shuffle it under the historical confirmation rule adopted by analogy."
+        ],
+        "ko": [
+          "피의 대가: 일반 소환할 수 없는 경우",
+          "처리 시 일반 소환 가능한 카드가 없고 공개 정보로 부재를 증명할 수 없다면 비공개 정보 확인 의무에 따라 상대에게 패를 확인시키고 셔플한다. 서버에서 채택한 유추 재정이다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-ehren-flip",
+      "category": "battle",
+      "cardIds": [
+        44178886,
+        25789292,
+        53341729,
+        99735427
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%E9%A5%A4%A5%C8%A5%ED%A1%BC%A5%C9%A1%A6%A5%E2%A5%F3%A5%AF%20%A5%A8%A5%A4%A5%EA%A5%F3%A1%D5&age=1",
+          "date": "2009-08-10",
+          "kind": "archive",
+          "age": 1
+        },
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "光道武僧 艾琳：反转效果与无效",
+          "攻击里侧守备怪兽并将其洗回卡组后，该怪兽的反转效果按旧裁定仍发动，视为在场上发动。因此适用相应的场上效果无效，例如禁忌的圣杯及光暗魔镜。现有实现为Lua兼容近似。"
+        ],
+        "ja": [
+          "ライトロード・モンク エイリン：リバース効果と無効",
+          "裏側守備モンスターを攻撃してデッキに戻した後も、旧裁定ではそのリバース効果が発動し、フィールドで発動した扱いとなる。聖杯や光・闇の魔鏡など対応する無効効果は適用される。現実装はLuaによる近似。"
+        ],
+        "en": [
+          "Ehren, Lightsworn Monk: Flip Effects and negation",
+          "After a face-down Defense Position monster is attacked and returned to the Deck, its Flip Effect still activates under the old ruling, treated as activating on the field. Applicable on-field negation such as Forbidden Chalice or the appropriate Imprisoning Mirror still applies. The implementation is a Lua approximation."
+        ],
+        "ko": [
+          "라이트로드 몽크 에이린: 리버스 효과와 무효",
+          "뒷면 수비 몬스터를 공격하여 덱으로 돌려보낸 뒤에도 옛 재정에서는 리버스 효과가 발동하며 필드에서 발동한 것으로 취급한다. 금지된 성배나 해당 섬광·암흑을 흡수하는 마법 거울 등의 무효 효과가 적용된다. 현재 Lua 근사 구현이다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-hamster-mandatory",
+      "category": "activation",
+      "cardIds": [
+        5220687
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%C1%C7%C1%E1%A4%A4%A5%D3%A5%C3%A5%B0%A5%CF%A5%E0%A5%B9%A5%BF%A1%BC%A1%D5&age=27",
+          "date": "2011-08-29",
+          "kind": "archive",
+          "age": 27
+        },
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "迅捷大仓鼠：反转必须发动",
+          "反转时强制组成连锁，是否特殊召唤由玩家选择。本服采用寒波亭说明。"
+        ],
+        "ja": [
+          "素早いビッグハムスター：強制発動",
+          "リバース時に強制でチェーンブロックを作り、特殊召喚するか否かは任意。寒波亭の説明を採用。"
+        ],
+        "en": [
+          "Super-Nimble Mega Hamster: mandatory activation",
+          "The Flip Effect must form a Chain Link, while the Special Summon is optional. The server follows Kanpatei’s explanation."
+        ],
+        "ko": [
+          "날쌘 빅 햄스터: 강제 발동",
+          "리버스 시 강제로 체인 블록을 만들며 특수 소환 여부는 임의이다. 칸파테이의 설명을 채택한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-gila-mandatory",
+      "category": "activation",
+      "cardIds": [
+        45894482
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%BD%D3%C2%AD%A4%CE%A5%AE%A5%E9%A5%B6%A5%A6%A5%EB%A5%B9%A1%D5&age=62",
+          "date": "2014-07-20",
+          "kind": "archive",
+          "age": 62
+        }
+      ],
+      "text": {
+        "zh": [
+          "骏足之迅猛龙：强制诱发",
+          "通过自身召唤手续特殊召唤成功时，对方墓地苏生的效果必须发动；是否苏生由对方在处理时决定。"
+        ],
+        "ja": [
+          "俊足のギラザウルス：強制誘発",
+          "自身の召喚方法で特殊召喚に成功した時、相手の墓地から蘇生する効果は強制発動し、相手が処理時に蘇生するかを決める。"
+        ],
+        "en": [
+          "Gilasaurus: mandatory Trigger Effect",
+          "When Special Summoned by its own procedure, the opponent’s revival effect must activate; the opponent chooses whether to revive a monster at resolution."
+        ],
+        "ko": [
+          "길라사우루스: 강제 유발",
+          "자신의 소환 절차로 특수 소환에 성공했을 때 상대 묘지 소생 효과는 강제로 발동하며 소생 여부는 상대가 처리 시 결정한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-faceup-battle",
+      "category": "battle",
+      "cardIds": [
+        48092532,
+        43642620,
+        58185394,
+        56840658
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B0%FA%A4%AD%A5%AC%A5%A8%A5%EB%A1%D5&age=66",
+          "date": "2011-07-29",
+          "kind": "archive",
+          "age": 66
+        }
+      ],
+      "text": {
+        "zh": [
+          "表侧条件：原里侧怪兽被战斗破坏",
+          "要求原本在场上表侧表示的离场诱发效果，不能仅因本次战斗翻开而满足。抽卡青蛙有2011年直接问答；其他卡按个别裁定优先、无明文时依通例。"
+        ],
+        "ja": [
+          "表側条件：元々裏側のモンスターの戦闘破壊",
+          "元々フィールドに表側で存在することを要求する離場誘発効果は、その戦闘で表側になっただけでは条件を満たさない。引きガエルには2011年の直接回答がある。他は個別裁定を優先し、明文がなければ一般例による。"
+        ],
+        "en": [
+          "Face-up conditions: battle destruction of a previously face-down monster",
+          "A leave-field Trigger Effect requiring the monster to have been face-up is not satisfied merely because it was flipped face-up in that battle. The cited 2011 direct answer concerns Poison Draw Frog. Individual rulings take precedence; otherwise apply the general pattern."
+        ],
+        "ko": [
+          "앞면 조건: 원래 뒷면 몬스터의 전투 파괴",
+          "원래 필드에 앞면으로 존재해야 하는 필드 이탈 유발 효과는 해당 전투 중 앞면이 된 것만으로 조건을 충족하지 않는다. 드로우 개구리의 2011년 직접 답변이 근거이며 개별 재정을 우선하고 명문이 없으면 일반례를 적용한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-destroyed-returned",
+      "category": "resolution",
+      "cardIds": [
+        16751086,
+        45801022,
+        46897277,
+        43642620,
+        58185394,
+        95519486
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A3%C7%A1%A6%A5%B3%A5%B6%A5%C3%A5%AD%A1%BC%A1%D5&age=66",
+          "date": "2011-07-22",
+          "kind": "archive",
+          "age": 66
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%A8%A5%A2%A1%A6%A5%B5%A1%BC%A5%AD%A5%E5%A5%EC%A1%BC%A5%BF%A1%BC%A1%D5&age=40",
+          "date": "2011-06-03",
+          "kind": "archive",
+          "age": 40
+        }
+      ],
+      "text": {
+        "zh": [
+          "必发诱发：破坏后被返回卡组",
+          "已经满足条件的破坏必发效果，不会仅因在同一连锁后续被返回卡组而消失。巨大平庸鬼、空气循环机有旧版资料，其他同类卡按条件类推；不是所有任意诱发都能如此处理。"
+        ],
+        "ja": [
+          "強制誘発：破壊後デッキへ戻った場合",
+          "破壊で条件を満たした強制誘発効果は、同一チェーンの後続処理でデッキに戻っただけでは失われない。G・コザッキー、エア・サーキュレーターの旧資料を根拠とし、同類は条件に応じて類推する。任意誘発すべてに適用されるわけではない。"
+        ],
+        "en": [
+          "Mandatory triggers: returned to Deck after destruction",
+          "A mandatory destruction trigger whose condition has been met is not lost merely because a subsequent link in the same Chain returns the card to the Deck. Historical sources for Giant Kozaky and Air Circulator support the analogy for similar effects; this does not apply indiscriminately to optional triggers."
+        ],
+        "ko": [
+          "강제 유발: 파괴 후 덱으로 돌아간 경우",
+          "파괴로 조건을 충족한 강제 유발 효과는 같은 체인의 후속 처리에서 덱으로 돌아갔다는 이유만으로 사라지지 않는다. 자이언트 코자키와 에어 서큘레이터의 옛 자료를 근거로 유사 효과에 유추하며 임의 유발 전체에 적용되는 것은 아니다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-union-old",
+      "category": "resolution",
+      "cardIds": [
+        42940404,
+        78349103,
+        23265594,
+        67159705,
+        64500000,
+        65622692,
+        96300057
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%DE%A5%B7%A5%F3%A5%CA%A1%BC%A5%BA%A1%A6%A5%AE%A5%A2%A5%D5%A5%EC%A1%BC%A5%E0%A1%D5&age=16",
+          "date": "2011-08-23",
+          "kind": "archive",
+          "age": 16
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%DE%A5%B7%A5%F3%A5%CA%A1%BC%A5%BA%A1%A6%A5%D4%A1%BC%A5%B9%A5%AD%A1%BC%A5%D1%A1%BC%A1%D5&age=17",
+          "date": "2010-07-10",
+          "kind": "archive",
+          "age": 17
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%AF%B2%BD%BB%D9%B1%E7%A5%E1%A5%AB%A1%A6%A5%D8%A5%D3%A1%BC%A5%A6%A5%A7%A5%DD%A5%F3%A1%D5&age=73",
+          "date": "2011-05-26",
+          "kind": "archive",
+          "age": 73
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%A2%A1%BC%A5%DE%A1%BC%A5%C9%A1%A6%A5%B5%A5%A4%A5%D0%A1%BC%A5%F3%A1%D5&age=46",
+          "date": "2011-01-30",
+          "kind": "archive",
+          "age": 46
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A3%DA%A1%DD%A5%E1%A5%BF%A5%EB%A1%A6%A5%AD%A5%E3%A5%BF%A5%D4%A5%E9%A1%BC%A1%D5&age=35",
+          "date": "2011-06-18",
+          "kind": "archive",
+          "age": 35
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A3%D9%A1%DD%A5%C9%A5%E9%A5%B4%A5%F3%A1%A6%A5%D8%A5%C3%A5%C9%A1%D5&age=35",
+          "date": "2011-04-11",
+          "kind": "archive",
+          "age": 35
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A3%D7%A1%DD%A5%A6%A5%A3%A5%F3%A5%B0%A1%A6%A5%AB%A5%BF%A5%D1%A5%EB%A5%C8%A1%D5&age=23",
+          "date": "2011-07-09",
+          "kind": "archive",
+          "age": 23
+        }
+      ],
+      "text": {
+        "zh": [
+          "经典同盟怪兽：旧装备规则",
+          "以下列出的7张同盟怪兽为范围：只代替战斗破坏、不代替效果破坏；每只怪兽最多装备1张同盟怪兽；装备与解除共用每回合1次。其他同盟怪兽按各自旧卡文。"
+        ],
+        "ja": [
+          "初期ユニオン：旧装備ルール",
+          "関連カードの7体が対象。戦闘破壊のみを肩代わりし、効果破壊は肩代わりしない。1体に装備できるユニオンは1体までで、装備と解除は合わせて1ターンに1度。他は個別の旧テキストによる。"
+        ],
+        "en": [
+          "Classic Union monsters: old equip rules",
+          "For the seven listed Union monsters, substitution covers battle destruction only, not effect destruction. A monster can be equipped with at most one Union monster; equipping and unequipping share a once-per-turn restriction. Other Unions follow their individual historical text."
+        ],
+        "ko": [
+          "초기 유니온: 옛 장착 규칙",
+          "관련 카드 7장에 적용된다. 전투 파괴만 대신하며 효과 파괴는 대신하지 않는다. 몬스터 1장에 유니온 1장만 장착할 수 있고 장착과 해제는 턴당 1회를 공유한다. 다른 카드는 각자의 옛 텍스트를 따른다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-toon-old",
+      "category": "activation",
+      "cardIds": [
+        53183600,
+        91842653,
+        38369349,
+        65458948
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%D6%A5%EB%A1%BC%A5%A2%A5%A4%A5%BA%A1%A6%A5%C8%A5%A5%A1%BC%A5%F3%A1%A6%A5%C9%A5%E9%A5%B4%A5%F3%A1%D5&age=50",
+          "date": "2011-08-05",
+          "kind": "archive",
+          "age": 50
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%C8%A5%A5%A1%BC%A5%F3%A1%A6%A5%C7%A1%BC%A5%E2%A5%F3%A1%D5&age=55",
+          "date": "2011-08-08",
+          "kind": "archive",
+          "age": 55
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%C8%A5%A5%A1%BC%A5%F3%A1%A6%A5%C9%A5%E9%A5%B4%A5%F3%A1%A6%A5%A8%A5%C3%A5%AC%A1%BC%A1%D5&age=53",
+          "date": "2011-08-14",
+          "kind": "archive",
+          "age": 53
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%C8%A5%A5%A1%BC%A5%F3%A1%A6%A5%DE%A1%BC%A5%E1%A5%A4%A5%C9%A1%D5&age=42",
+          "date": "2011-08-24",
+          "kind": "archive",
+          "age": 42
+        }
+      ],
+      "text": {
+        "zh": [
+          "早期卡通怪兽：旧召唤规则",
+          "所列4张卡通怪兽不能通常召唤，须场上存在卡通世界并依各自旧卡文的手续特殊召唤，召唤回合不能攻击。"
+        ],
+        "ja": [
+          "初期トゥーン：旧召喚ルール",
+          "関連カードの4体は通常召喚できず、トゥーン・ワールドがフィールドに存在し、それぞれの旧テキストの手順で特殊召喚する。召喚ターンは攻撃できない。"
+        ],
+        "en": [
+          "Early Toon monsters: old summoning rules",
+          "The four listed Toons cannot be Normal Summoned, require Toon World on the field, and are Special Summoned by their individual historical procedures. They cannot attack during the turn they are summoned."
+        ],
+        "ko": [
+          "초기 툰 몬스터: 옛 소환 규칙",
+          "관련 카드 4장은 일반 소환할 수 없으며 툰 월드가 필드에 존재할 때 각자의 옛 텍스트 절차로 특수 소환한다. 소환한 턴에는 공격할 수 없다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-graveyard-control-equip",
+      "category": "control",
+      "cardIds": [
+        45247637,
+        31829185,
+        48948935
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%E9%AC%E9%AF%A4%CE%B9%EF%B0%F5%A1%D5&age=47",
+          "date": "2009-04-08",
+          "kind": "archive",
+          "age": 47
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%C0%A1%BC%A5%AF%A1%A6%A5%CD%A5%AF%A5%ED%A5%D5%A5%A3%A5%A2%A1%D5&age=66",
+          "date": "2015-06-06",
+          "kind": "archive",
+          "age": 66
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B2%BE%CC%CC%CB%E2%BD%C3%A5%C7%A5%B9%A1%A6%A5%AC%A1%BC%A5%C7%A5%A3%A5%A6%A5%B9%A1%D5&age=1",
+          "date": "2008-03-01",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "夺取控制权的装备：对象变里侧",
+          "蔷薇刻印所夺取的怪兽变里侧后维持转移后的控制权。暗黑人偶 妮可罗菲娅与假面魔兽 死亡护法师的同类装备夺取控制权，本服按该旧裁定类推。"
+        ],
+        "ja": [
+          "コントロール奪取装備：対象が裏側になった場合",
+          "薔薇の刻印で得たコントロールは対象が裏側になっても維持される。ダーク・ネクロフィアと仮面魔獣デス・ガーディウスの同様の装備による奪取は本サーバーで類推する。"
+        ],
+        "en": [
+          "Control-stealing Equip effects: monster turned face-down",
+          "Control gained by Mark of the Rose remains after the monster is turned face-down. The server applies this old ruling by analogy to the corresponding control-stealing Equip effects of Dark Necrofear and Masked Beast Des Gardius."
+        ],
+        "ko": [
+          "컨트롤 탈취 장착 효과: 대상이 뒷면이 될 때",
+          "장미의 각인으로 얻은 컨트롤은 대상이 뒷면이 되어도 유지된다. 다크 네크로피어와 가면마수 데스 가디우스의 유사 장착 탈취 효과에도 서버가 이 옛 재정을 유추 적용한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-glow-up-bulb",
+      "category": "resolution",
+      "cardIds": [
+        67441435,
+        30241314,
+        81674782
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%B0%A5%ED%A1%BC%A5%A2%A5%C3%A5%D7%A1%A6%A5%D0%A5%EB%A5%D6%A1%D5&age=71",
+          "date": "2016-02-20",
+          "kind": "archive",
+          "age": 71
+        }
+      ],
+      "text": {
+        "zh": [
+          "成长的鳞茎：除外替代",
+          "大宇宙、次元裂缝等使卡组顶卡改为除外时，仍能发动自身墓地苏生效果，处理时将顶卡除外后仍可苏生。这里沿用已审核的旧版实现；引用的Wiki存档为2016年，并非同期存档。"
+        ],
+        "ja": [
+          "グローアップ・バルブ：除外への置換",
+          "マクロコスモスなどでデッキの一番上のカードが除外される場合でも自己再生効果を発動でき、処理で除外されても特殊召喚できる。確認済みの旧実装を採用。引用した保存版は2016年で当時の保存版ではない。"
+        ],
+        "en": [
+          "Glow-Up Bulb: banishment replacement",
+          "It can activate its revival effect even if Macro Cosmos or similar replaces sending the top card of the Deck to the Graveyard with banishment; it still revives. This follows the reviewed historical implementation; the cited archive is from 2016, not contemporaneous."
+        ],
+        "ko": [
+          "그로우업 벌브: 제외 대체",
+          "매크로 코스모스 등으로 덱 맨 위 카드가 제외되는 경우에도 자기 소생 효과를 발동할 수 있으며 처리 시 제외되어도 특수 소환한다. 검토된 옛 구현을 따른다. 인용한 보존판은 2016년으로 당시 자료와 구별한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-curse-of-royal",
+      "category": "activation",
+      "cardIds": [
+        2926176,
+        19613556
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B2%A6%B2%C8%A4%CE%BC%F6%A4%A4%A1%D5&age=61",
+          "date": "2011-08-30",
+          "kind": "archive",
+          "age": 61
+        }
+      ],
+      "text": {
+        "zh": [
+          "王家的诅咒：复数魔陷破坏",
+          "本服沿用旧裁定，可以对应包含复数魔陷破坏的效果（如大风暴）。引用2011年存档对更早裁定的记载。"
+        ],
+        "ja": [
+          "王家の呪い：複数枚の魔法・罠の破壊",
+          "本サーバーは旧裁定を採用し、大嵐など複数枚の魔法・罠を破壊する効果にも対応できる。2011年の保存版に記載された以前の裁定を参照。"
+        ],
+        "en": [
+          "Curse of Royal: destruction of multiple Spell/Trap Cards",
+          "The server adopts the earlier ruling allowing it to respond to effects that destroy multiple Spell/Trap Cards, such as Heavy Storm. The 2011 archive describes that earlier ruling."
+        ],
+        "ko": [
+          "왕가의 저주: 여러 마법·함정 파괴",
+          "서버에서는 태풍처럼 여러 마법·함정을 파괴하는 효과에도 대응할 수 있는 이전 재정을 채택한다. 2011년 보존판에 기록된 이전 재정을 참고한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-grandmaster-controller",
+      "category": "control",
+      "cardIds": [
+        83039729,
+        93016201
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "六武众的师范：对方卡片的效果",
+          "是否属于对方卡片的效果，按该卡片的控制者判断。王宫的弹压的效果即使由另一玩家使用，也不能只按使用效果的玩家判断。本服采用寒波亭的问答。"
+        ],
+        "ja": [
+          "六武衆の師範：相手のカードの効果",
+          "相手のカードの効果かどうかはそのカードのコントローラーで判断する。王宮の弾圧の効果を使ったプレイヤーだけで判断しない。寒波亭の回答を採用。"
+        ],
+        "en": [
+          "Grandmaster of the Six Samurai: opponent’s card effect",
+          "Determine whether a card effect belongs to an opponent by the controller of the card, not merely the player who uses Royal Oppression’s effect. The server adopts Kanpatei’s Q&A."
+        ],
+        "ko": [
+          "여섯 무사의 사범: 상대 카드의 효과",
+          "상대 카드의 효과인지는 카드의 컨트롤러로 판단한다. 왕궁의 탄압 효과를 사용한 플레이어만으로 판단하지 않는다. 칸파테이의 문답을 채택한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-necrovalley-self-move",
+      "category": "resolution",
+      "cardIds": [
+        47355498,
+        34230233
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B2%A6%B2%C8%A4%CE%CC%B2%A4%EB%C3%AB%A1%DD%A5%CD%A5%AF%A5%ED%A5%D0%A5%EC%A1%BC%A1%D5&age=1",
+          "date": "2014-06-29",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "王家长眠之谷：墓地自身移动",
+          "本服旧裁定下，仅移动墓地中的自身的效果不因王家长眠之谷无效；暗黑界的龙神 格拉法的自身特殊召唤手续也不受此限制。所引资料为后续存档，按本服已采用的旧处理收录。"
+        ],
+        "ja": [
+          "王家の眠る谷－ネクロバレー：墓地の自身の移動",
+          "本サーバーの旧裁定では墓地の自身のみを移動させる効果は無効にならず、暗黒界の龍神 グラファ自身の特殊召喚手順も妨げられない。後年の保存版を根拠とした既採用処理。"
+        ],
+        "en": [
+          "Necrovalley: moving only the card itself from the Graveyard",
+          "Under the server’s old ruling, effects that move only themselves from the Graveyard are not negated by Necrovalley. Grapha’s own Special Summoning procedure is also not prevented. The cited archive is later; this records the adopted historical handling."
+        ],
+        "ko": [
+          "왕가의 골짜기－네크로밸리: 묘지의 자기 자신 이동",
+          "서버의 옛 재정에서는 묘지의 자기 자신만 이동시키는 효과를 무효로 하지 않으며 암흑계의 용신 그라파 자신의 특수 소환 절차도 막지 않는다. 후대 보존판을 근거로 이미 채택한 처리이다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-limit-reverse-negation",
+      "category": "resolution",
+      "cardIds": [
+        27551,
+        97077563,
+        77585513
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%A5%EA%A5%D3%A5%F3%A5%B0%A5%C7%A5%C3%A5%C9%A4%CE%B8%C6%A4%D3%C0%BC%A1%D5&age=1",
+          "date": "2013-11-20",
+          "kind": "archive",
+          "age": 1
+        }
+      ],
+      "text": {
+        "zh": [
+          "限制苏生、活死人的呼声：无效期间被破坏",
+          "持续陷阱的效果被无效期间，该陷阱被破坏时不会因其自身效果破坏对应怪兽。限制苏生按活死人的呼声类推；直接参考为后续存档。"
+        ],
+        "ja": [
+          "リミット・リバース・リビングデッドの呼び声：無効中に破壊された場合",
+          "永続罠の効果が無効になっている間にその罠が破壊されても、その罠自身の効果で対応するモンスターは破壊されない。リミット・リバースはリビングデッドの呼び声から類推。出典は後年の保存版。"
+        ],
+        "en": [
+          "Limit Reverse / Call of the Haunted: destroyed while negated",
+          "If the Continuous Trap is destroyed while its effect is negated, its own effect does not destroy the associated monster. Limit Reverse is treated by analogy with Call of the Haunted; the direct supporting archive is later."
+        ],
+        "ko": [
+          "리미트 리버스·리빙 데드가 부르는 소리: 무효 중 파괴",
+          "지속 함정의 효과가 무효인 동안 함정이 파괴되어도 그 함정 자신의 효과로 대응 몬스터가 파괴되지 않는다. 리미트 리버스는 리빙 데드가 부르는 소리에서 유추한다. 직접 출처는 후대 보존판이다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-black-garden-sequence",
+      "category": "resolution",
+      "cardIds": [
+        71645242
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%C2%E7%C5%B7%BB%C8%A5%AF%A5%EA%A5%B9%A5%C6%A5%A3%A5%A2%A1%D5&age=28",
+          "date": "2010-12-13",
+          "kind": "archive",
+          "age": 28
+        },
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "黑色花园：攻击力减半与衍生物",
+          "本服采用寒波亭整理的处理：在效果结算时依攻击力减半、蔷薇衍生物生成的顺序进行。"
+        ],
+        "ja": [
+          "ブラック・ガーデン：攻撃力半減とトークン",
+          "寒波亭の整理に従い、効果解決時に攻撃力半減、ローズ・トークン生成の順に処理する。"
+        ],
+        "en": [
+          "Black Garden: ATK reduction and Token",
+          "Following Kanpatei’s notes, resolve ATK halving first and then the Rose Token generation as part of the effect resolution."
+        ],
+        "ko": [
+          "블랙 가든: 공격력 절반과 토큰",
+          "칸파테이의 정리에 따라 효과 처리 시 공격력 절반, 로즈 토큰 생성 순으로 처리한다."
+        ]
+      },
+      "keywords": []
+    },
+    {
+      "id": "history-wattsquirrel-flip",
+      "category": "battle",
+      "cardIds": [
+        23274061
+      ],
+      "sourceVersion": "706-20261207",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%C2%E7%C5%B7%BB%C8%A5%AF%A5%EA%A5%B9%A5%C6%A5%A3%A5%A2%A1%D5&age=28",
+          "date": "2010-12-13",
+          "kind": "archive",
+          "age": 28
+        },
+        {
+          "url": "https://note.com/sabae5280/n/n95ba4b085cf6",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "text": {
+        "zh": [
+          "电气红松鼠：反转效果无效",
+          "按旧裁定，伤害计算后的强制诱发效果能够使战斗对方怪兽的反转效果无效。"
+        ],
+        "ja": [
+          "エレキリス：リバース効果の無効",
+          "旧裁定ではダメージ計算後の強制誘発効果で戦闘相手のリバース効果を無効にできる。"
+        ],
+        "en": [
+          "Wattsquirrel: negating Flip Effects",
+          "Under the old ruling its mandatory trigger after damage calculation can negate the opposing monster’s Flip Effect."
+        ],
+        "ko": [
+          "일렉다람쥐: 리버스 효과 무효",
+          "옛 재정에서는 데미지 계산 후의 강제 유발 효과로 전투 상대의 리버스 효과를 무효로 할 수 있다."
         ]
       },
       "keywords": []
