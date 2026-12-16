@@ -1,7 +1,8 @@
-import {ActionRowBuilder, AttachmentBuilder, ButtonBuilder, ButtonStyle, Client, Events, GatewayIntentBits, MessageFlags, PermissionsBitField, REST, Routes, SlashCommandBuilder} from 'discord.js';
+import {ActionRowBuilder, AttachmentBuilder, ButtonBuilder, ButtonStyle, Client, EmbedBuilder, Events, GatewayIntentBits, MessageFlags, PermissionsBitField, REST, Routes, SlashCommandBuilder} from 'discord.js';
 import {createHash, randomUUID} from 'node:crypto';
 import {platformErrorCode} from '../../bot-core/src/logger.mjs';
 import {splitLines} from '../../bot-core/src/service.mjs';
+import {buildDiscordCardEmbedData} from '../../bot-core/src/cards.mjs';
 import {StatusCard} from './status-card.mjs';
 import {formatMonthly, formatWinStreak} from '../../bot-core/src/i18n.mjs';
 import {shanghaiDay} from '../../bot-core/src/api.mjs';
@@ -34,6 +35,10 @@ export const commandBodies = [
   new SlashCommandBuilder().setName('meta').setDescription('Monthly deck usage, Match win rates and card usage')
     .addStringOption(option => option.setName('month').setDescription('YYYY-MM or YYYYMM; default: last month').setMaxLength(7))
     .addStringOption(option => option.setName('view').setDescription('Data to show; default: four-image report').setAutocomplete(true))
+    .addStringOption(option => option.setName('language').setDescription('Query language').addChoices(
+      {name: 'English', value: 'en-us'}, {name: '日本語', value: 'ja-jp'}, {name: '한국어', value: 'ko-kr'}, {name: '中文', value: 'zh-cn'})),
+  new SlashCommandBuilder().setName('card').setDescription('Search Yu-Gi-Oh! cards and 1103 pool status')
+    .addStringOption(option => option.setName('query').setDescription('Card name or ID').setRequired(true).setMaxLength(64).setAutocomplete(true))
     .addStringOption(option => option.setName('language').setDescription('Query language').addChoices(
       {name: 'English', value: 'en-us'}, {name: '日本語', value: 'ja-jp'}, {name: '한국어', value: 'ko-kr'}, {name: '中文', value: 'zh-cn'})),
   new SlashCommandBuilder().setName('resend').setDescription('管理员补发：本月天梯前10／上月四图月报')
@@ -89,6 +94,11 @@ export class DiscordAdapter {
 
   stop() { this.stopped = true; this.ready = false; clearTimeout(this.loginTimer); this.statusCard?.stop(); this.client.destroy(); }
 
+  async onAutocomplete(interaction) {
+    if (interaction.commandName === 'meta') return this.onMetaAutocomplete(interaction);
+    if (interaction.commandName === 'card') return this.onCardAutocomplete(interaction);
+  }
+
   async onMetaAutocomplete(interaction) {
     if (interaction.commandName !== 'meta') return;
     try {
@@ -106,9 +116,25 @@ export class DiscordAdapter {
     }
   }
 
+  async onCardAutocomplete(interaction) {
+    if (interaction.commandName !== 'card') return;
+    try {
+      const channel = this.channels.get(interaction.channelId), focused = interaction.options.getFocused(true);
+      if (!channel || channel.guildId !== interaction.guildId || !channel.commands || focused.name !== 'query') {
+        await interaction.respond([]); return;
+      }
+      const language = interaction.options.getString?.('language') || localeLanguage(interaction.locale);
+      const choices = await this.service.cardAutocomplete(focused.value, language, {timeoutMs: 1000});
+      await interaction.respond(Array.isArray(choices) ? choices.slice(0, 25) : []);
+    } catch (error) {
+      await this.logger.write('discord_autocomplete_failed', {channel: interaction.channelId, command: 'card', code: platformErrorCode(error)});
+      await interaction.respond([]).catch(() => {});
+    }
+  }
+
   async onInteraction(interaction) {
     if (interaction.isButton?.()) return this.onResendButton(interaction);
-    if (interaction.isAutocomplete?.()) return this.onMetaAutocomplete(interaction);
+    if (interaction.isAutocomplete?.()) return this.onAutocomplete(interaction);
     if (!interaction.isChatInputCommand()) return;
     if (interaction.commandName === 'resend') return this.onResendPanel(interaction);
     const channel = this.channels.get(interaction.channelId);
@@ -116,9 +142,9 @@ export class DiscordAdapter {
       await interaction.reply({content: 'This command is not enabled in this channel.', flags: MessageFlags.Ephemeral}).catch(() => {});
       return;
     }
-    if (!['rooms', 'player', 'status', 'play', 'help', 'top', 'meta'].includes(interaction.commandName)) return;
+    if (!['rooms', 'player', 'status', 'play', 'help', 'top', 'meta', 'card'].includes(interaction.commandName)) return;
     const meta = interaction.commandName === 'meta', view = meta ? interaction.options.getString('view') || 'report' : null;
-    const language = ['play', 'meta'].includes(interaction.commandName) && interaction.options.getString('language') || localeLanguage(interaction.locale);
+    const language = ['play', 'meta', 'card'].includes(interaction.commandName) && interaction.options.getString('language') || localeLanguage(interaction.locale);
     if (adminViews.has(view) && !canManageReports(interaction)) {
       await interaction.reply({content: reportLabel('denied', language), flags: MessageFlags.Ephemeral}).catch(() => {});
       return;
@@ -134,10 +160,22 @@ export class DiscordAdapter {
       const languages = [language];
       const response = interaction.commandName === 'rooms' ? await this.service.rooms(languages) :
         interaction.commandName === 'player' ? await this.service.player(interaction.options.getString('id', true), languages) :
+        interaction.commandName === 'card' ? await this.service.card(interaction.options.getString('query', true), languages, {platform: 'discord', maxCandidates: 8}) :
         interaction.commandName === 'status' ? await this.service.status(languages) :
         interaction.commandName === 'play' ? this.service.play(languages) :
         interaction.commandName === 'top' ? await this.service.top(languages) :
         meta ? await this.service.meta({month: interaction.options.getString('month'), view, language}) : this.service.help(languages, 'discord');
+      if (interaction.commandName === 'card' && response.kind === 'detail' && response.card) {
+        const data = buildDiscordCardEmbedData(response.card, language);
+        const embed = new EmbedBuilder().setTitle(data.title).setColor(data.color);
+        if (data.url) embed.setURL(data.url);
+        if (data.thumbnail) embed.setThumbnail(data.thumbnail);
+        if (data.fields?.length) embed.addFields(data.fields);
+        if (data.description) embed.setDescription(data.description);
+        if (data.footer) embed.setFooter({text: data.footer});
+        await interaction.editReply({embeds: [embed], allowedMentions: {parse: []}});
+        return;
+      }
       const chunks = response.messages.flatMap(value => splitLines(value, 1800));
       const first = chunks.shift() || '—';
       const limit = interaction.attachmentSizeLimit || 8 * 1024 * 1024;
