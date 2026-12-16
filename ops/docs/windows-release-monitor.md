@@ -117,6 +117,12 @@ EXE 通过但页面尚未成功时，独立助手回执为 `EXE_VERIFIED`，页�
 运行配置、凭据、手动封禁、玩家积分、引擎与其他服务不在文件部署范围内。
 AFK/flee/Zombie 历史清理是另行授权且已执行的一次性操作，不加入常驻流程。
 
+### 查卡资源
+
+在服务端仓库根目录运行 `node ops/windows-release-monitor/stage-card-search.cjs <禁用草稿目录> <查卡数据目录> absent`。仅在确认生产端没有指针时使用 absent，升级时换成旧 active.json 的原始文件路径。用入口参数 `-Draft <草稿绝对路径> -NoPause` 验证禁用草稿，跳过队列与生产端。普通双击会执行已启用的批次。
+
+schema 2 的可选 cardSearchResources 独立限定 18 个路径。普通 files 仍禁止 data 和 SQLite。上传前比对监控副本的 ops/versions.json，远端复核 SHA 和 SQLite 元数据。停服前取得与 Python 共用的 .lock。后端阶段跳过相同资源，拒绝覆盖不同内容的同名快照，最后切换 active.json。新进程查卡搜索和历史详情须返回预期版本，否则按维护屏障回滚本批改动，保留原有快照。
+
 ### 模板重分类与维护通知
 
 版本 2 清单可增加以下显式字段；不声明时不访问数据库或 Discord：

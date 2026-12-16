@@ -19,6 +19,8 @@
 
 ## 3. 构建交付材料
 
+Windows 和 Linux 共用 `ops.py release`。准备机自动从 cardSearchSource 的固定提交拉取 Git LFS，验证 17 个文件并生成 active.json，打入 application/plugins/card-search/data。离线制包可追加 `--card-search-checkout <已拉取真实文件的资源仓根目录>`。目标机无需下载查卡库或构建索引。Windows R21-RESOURCES 和 Linux B23-NPM 校验解包结果。详见[查卡资源](card-search-resources.md)。
+
 ### Linux（在一台 Ubuntu 准备机上，普通用户）
 
 ```bash
