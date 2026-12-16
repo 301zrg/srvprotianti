@@ -40,7 +40,8 @@
 | 卡组识别、模板、分类/展示元数据 | [deck_analysis](plugins/deck_analysis/README.md) |
 | 排行榜、玩家查询、卡组胜率 | [ladder-analytics](plugins/ladder-analytics/README.md) |
 | 使用率投影、卡组详情、回填 | [ladder-usage-analytics](plugins/ladder-usage-analytics/README.md) |
-| 卡片名称、类型、异画、CDB | [card-catalog](plugins/card-catalog/README.md) |
+| 卡片名称、类型、异画、统计 CDB | [card-catalog](plugins/card-catalog/README.md) |
+| 四语查卡、历史与现代查询资源 | [card-search](plugins/card-search/README.md) |
 | HTML/CSS/浏览器交互、页面路由、天梯 HTTP 接口 | [ladder-web](plugins/ladder-web/README.md) |
 | 公开房间 API | [public-room-web](plugins/public-room-web/README.md) |
 | 公开录像扫描/下载 API | [public-replay-web](plugins/public-replay-web/README.md) |

@@ -79,3 +79,7 @@ python3 ops/scripts/card_search_resources.py --data plugins/card-search/data ins
   这 161 张卡在查卡里会显示“本地卡库未收录”。若要覆盖，可把 catalog 四库按 `locales/<语言>/cards.cdb` 布局放到临时目录后 `import-modern`，由维护者决定。
 - 再分发：KoishiPro 程序是 GPL-2.0，整合包没有单独的卡片数据许可文件，卡片文本版权属 Konami；
   与资源仓库既有 `catalog/` 属同类公开再分发。**维护者尚未确认**，manifest 的 `redistribution` 字段如实记录。
+
+## 12-16 本地验收候选
+
+本机预览独立导入已冻结的 1103-201103-v7，现代库仍用 modern-20261215-87122cba，未修改上表生产安装基线锁。上线前需按实际部署的历史版本导入并激活；资源来源提交须可取得，备份/恢复与线上烟测另验。卡片显示身份与规则同名计数的区别见 [插件说明](../../plugins/card-search/README.md)。

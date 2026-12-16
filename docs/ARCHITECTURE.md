@@ -46,6 +46,7 @@ flowchart TB
     Protocol --> DM
     HTTP --> Hooks
     Hooks --> Pages
+    Hooks --> CardLookup[card-search 查询 API / 内存索引]
     HTTP -->|管理鉴权后读状态| Maintenance
     Protocol -.->|房间状态与既有任务计数| Maintenance
   end
@@ -66,6 +67,8 @@ flowchart TB
   Assets --> R1
   Assets --> R2
   Catalog --> Plugins
+  LookupDB[独立版本化历史与现代四语 CDB] --> LookupReader[短生命周期只读 SQLite 子进程]
+  LookupReader <-->|索引构建 / 有界详情读取| CardLookup
   DM --> DB
   Protocol -->|录像异步文件写入| Replays
   Plugins -->|公开列表与下载| Replays
@@ -90,6 +93,7 @@ Neos 连接在 `neosRequestListener` 内适配后进入同一 `netRequestHandler
 | 插件发现、依赖与事件 / 服务 | [plugin-system.js](../plugin-system.js) | 宿主进程 |
 | 连接、通用实体与插件事务 | [DataManager.ts](../data-manager/DataManager.ts) | 宿主进程连接外部数据库 |
 | 实际对局规则执行 | `ygopro/ygopro` 与其数据文件 | 每房间子进程，外部游戏引擎资源 |
+| 四语查卡（独立于统计库） | [card-search](../plugins/card-search/README.md) | 宿主插件与短生命周期 SQLite 子进程 |
 | QQ / Discord 平台接入 | [services 入口](../services/README.md) | 各自独立 Node.js 进程 |
 
 CoffeeScript / TypeScript 是对应生成 JS 的修改入口；业务插件是原生 CommonJS JavaScript，

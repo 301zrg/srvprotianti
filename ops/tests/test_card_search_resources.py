@@ -23,7 +23,8 @@ def make_cdb(path, rows):
     db.execute("CREATE TABLE texts (id integer primary key, name text, desc text" + "".join(f", str{i} text" for i in range(1, 17)) + ")")
     for code, row in rows.items():
         db.execute("INSERT INTO datas VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                   (code, 3, row.get("alias", 0), 0, row.get("type", 1), row.get("atk", 1000), 0, 4, 1, 1, 0))
+                   (code, 3, row.get("alias", 0), 0, row.get("type", 1), row.get("atk", 1000), row.get("def", 0),
+                    row.get("level", 4), row.get("race", 1), row.get("attribute", 1), 0))
         db.execute("INSERT INTO texts VALUES (?,?,?" + ",?" * 16 + ")", (code, row["name"], row.get("desc", "d"), *[""] * 16))
     db.commit()
     db.close()

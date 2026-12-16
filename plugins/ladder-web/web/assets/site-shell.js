@@ -378,6 +378,7 @@
     var settings = document.createElement('button');
     settings.type = 'button'; settings.className = 'site-settings-button'; settings.textContent = entryText('settings'); settings.setAttribute('data-site-settings', '');
     settings.addEventListener('click', openSettings); navigation.appendChild(settings);
+    if (global.SrvproCardSearch && !global.SrvproDesktop) navigation.appendChild(global.SrvproCardSearch.trigger());
     root.appendChild(navigation);
   }
 

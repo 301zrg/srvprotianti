@@ -1,0 +1,310 @@
+'use strict';
+
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const test = require('node:test');
+const {spawnSync} = require('child_process');
+const plugin = require('./index');
+const {normalizeName, parseCardId, validQueryText} = require('./lib/normalize');
+const {parseBanlist} = require('./lib/banlist');
+
+const BACKEND = path.resolve(__dirname, '..', '..');
+const TOOL = path.join(BACKEND, 'ops', 'scripts', 'card_search_resources.py');
+const FIXTURE = path.join(__dirname, 'tests', 'build_fixture.py');
+const PYTHON = ['python3', 'python'].find(command => spawnSync(command, ['--version']).status === 0);
+const skip = PYTHON ? false : 'python is required to build the fixtures with the real resource tool';
+const silent = {info() {}, warn() {}};
+
+function run(args) {
+  return spawnSync(PYTHON, args, {encoding: 'utf8'});
+}
+function tool(root, ...args) {
+  const result = run([TOOL, '--data', path.join(root, 'data'), ...args]);
+  return {status: result.status, out: result.stdout, err: result.stderr};
+}
+function fixtureRoot() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'card-search-test-'));
+  const modern = run([FIXTURE, root, 'modern', '20260101', '1']);
+  assert.strictEqual(modern.status, 0, modern.stderr);
+  const modernVersion = modern.stdout.trim();
+  assert.strictEqual(run([FIXTURE, root, 'history', '1103-fixture-v1', '1']).status, 0);
+  assert.strictEqual(tool(root, 'activate', '--kind', 'modern', '--version', modernVersion).status, 0);
+  assert.strictEqual(tool(root, 'activate', '--kind', 'history', '--version', '1103-fixture-v1').status, 0);
+  return {root, modernVersion};
+}
+function cleanup(root) { fs.rmSync(root, {recursive: true, force: true}); }
+
+async function start(dataDirectory, config = {}) {
+  const hooks = {};
+  const services = {};
+  const api = {rootDir: __dirname, config: {dataDirectory, ...config}, log: silent,
+    hook: (name, handler) => { hooks[name] = handler; }, provide: (name, value) => { services[name] = value; }};
+  await plugin.init(api);
+  const call = async (target, method = 'GET') => {
+    const url = new URL(target, 'http://localhost');
+    const request = {method, url: target};
+    const result = {};
+    const response = {writeHead(status, headers) { result.status = status; result.headers = headers; },
+      end(body) { result.body = body ? JSON.parse(body) : null; }};
+    result.handled = hooks.http_request ? await hooks.http_request(request, response, {pathname: url.pathname, query: Object.fromEntries(url.searchParams)}) : false;
+    return result;
+  };
+  return {call, hooks, service: services.cardSearch};
+}
+
+test('normalization folds width, case, punctuation and rejects empty text', () => {
+  assert.strictEqual(normalizeName('ＡＬＰＨＡ Beast'), 'alphabeast');
+  assert.strictEqual(normalizeName('黑·魔导-士'), normalizeName('黑魔导士'));
+  assert.strictEqual(normalizeName('ブラック・マジシャン'), normalizeName('ブラックマジシャン'));
+  assert.strictEqual(normalizeName('・－—_"\'「」,，.。、 '), '');
+  assert.strictEqual(parseCardId('0012'), 12);
+  assert.strictEqual(parseCardId('4294967295'), 4294967295);
+  for (const bad of ['0', '4294967296', '12345678901', '１２', '12a', '', '-1', ' 1']) assert.strictEqual(parseCardId(bad), null, bad);
+  assert.strictEqual(validQueryText('  x  '), 'x');
+  for (const bad of ['', '   ', 'a'.repeat(65), 'a\u0001b', ['a'], undefined]) assert.strictEqual(validQueryText(bad), null);
+  assert.strictEqual(validQueryText('字'.repeat(64)), '字'.repeat(64));
+});
+
+test('banlist uses the named section only', () => {
+  const text = '!2010.9.1\r\n1 3\r\n!2011.3.1\r\n2 0\r\n3 1\r\n!2011.9.1\r\n4 2\r\n';
+  assert.deepStrictEqual([...parseBanlist(text, '2011.3.1')], [[2, 0], [3, 1]]);
+  assert.throws(() => parseBanlist(text, '2012.1.1'));
+});
+
+test('search: four languages, ids, aliases, five limit tiers, tokens and local miss', {skip}, async t => {
+  const {root} = fixtureRoot();
+  t.after(() => cleanup(root));
+  const {call} = await start(path.join(root, 'data'));
+  const get = async target => { const result = await call(target); assert.strictEqual(result.status, 200, target); return result.body; };
+
+  for (const q of ['阿尔法', 'アルファ', 'alpha', '알파', 'ＡＬＰＨＡ', 'alphabeast']) {
+    const body = await get(`/api/cards/search?q=${encodeURIComponent(q)}`);
+    assert.strictEqual(body.total, 1, `${q}: alternate art must not duplicate the card`);
+    assert.strictEqual(body.results[0].cardId, 1001);
+    assert.strictEqual(body.results[0].limit, 1);
+    assert.strictEqual(body.results[0].hasErrataNotice, true);
+    assert.strictEqual(body.source, 'local');
+    assert.strictEqual(body.emptyReason, null);
+    assert.ok(body.catalogVersion.startsWith('modern-') && body.poolVersion === '1103-fixture-v1');
+  }
+  const ja = await get('/api/cards/search?q=alpha&lang=ja');
+  assert.strictEqual(ja.results[0].name, 'アルファ');
+  assert.deepStrictEqual(ja.results[0].names, {zh: '阿尔法', ja: 'アルファ', en: 'Alpha Beast', ko: '알파'});
+
+  // limit tiers: forbidden 0, limited 1, semi-limited 2, unlimited 3 (banlist section chosen explicitly)
+  const tiers = {1002: 0, 1001: 1, 1004: 2, 1005: 3};
+  for (const [id, limit] of Object.entries(tiers)) {
+    const card = (await get(`/api/cards/search?q=${id}`)).results[0];
+    assert.strictEqual(card.limit, limit, `card ${id}`);
+    assert.strictEqual(card.inPool, true);
+  }
+  const token = (await get('/api/cards/search?q=1006')).results[0];
+  assert.deepStrictEqual([token.inPool, token.limit, token.deckEligible], [true, null, false]);
+  assert.strictEqual((await get('/api/cards/search?q=1007')).results[0].zone, 'extra');
+
+  // alias ids resolve to the logical card and keep the queried id
+  const alias = (await get('/api/cards/search?q=0001003')).results[0];
+  assert.deepStrictEqual([alias.cardId, alias.queriedId], [1001, 1003]);
+  const modernAlt = (await get('/api/cards/search?q=2002')).results[0];
+  assert.deepStrictEqual([modernAlt.cardId, modernAlt.queriedId, modernAlt.inPool, modernAlt.limit], [2002, undefined, false, null]);
+
+  assert.strictEqual(modernAlt.relatedPoolCardId, 1005);
+  assert.strictEqual((await get('/api/cards/search?q=2002&poolOnly=1')).total, 0);
+  const ruleName = (await get('/api/cards/search?q=1010')).results[0];
+  assert.deepStrictEqual([ruleName.cardId, ruleName.inPool, ruleName.limit], [1010, true, 1]);
+  assert.strictEqual((await get('/api/cards/search?q=alpha')).total, 1);
+  // modern-only cards are outside the pool and never get a limit
+  const modernOnly = (await get('/api/cards/search?q=2001')).results[0];
+  assert.deepStrictEqual([modernOnly.inPool, modernOnly.limit, modernOnly.hasErrataNotice, modernOnly.deckEligible], [false, null, false, true]);
+  const filtered = await get('/api/cards/search?q=2001&poolOnly=1');
+  assert.deepStrictEqual([filtered.total, filtered.results.length, filtered.emptyReason], [0, 0, 'no_pool_match']);
+  const both = await get('/api/cards/search?q=%E6%96%B0&poolOnly=0&limit=3');
+  assert.ok(both.total >= 2 && both.results.length <= 3);
+  assert.strictEqual(both.results[0].inPool, true, 'pool cards rank before equal-rank modern cards');
+
+  // old and new names both find the pool card, which displays its historical name
+  for (const q of ['旧名称卡', '新名称卡']) {
+    const hit = (await get(`/api/cards/search?q=${encodeURIComponent(q)}`)).results[0];
+    assert.deepStrictEqual([hit.cardId, hit.name], [1008, '旧名称卡'], q);
+  }
+  // an unknown name is a normal empty result that does not claim "outside the pool"
+  const miss = await get('/api/cards/search?q=zzzznotacard');
+  assert.deepStrictEqual([miss.total, miss.results, miss.emptyReason], [0, [], 'not_in_local_catalog']);
+  // only a modern-only language row: names stay null, display falls back
+  const japaneseOnly = (await get('/api/cards/search?q=2003')).results[0];
+  assert.deepStrictEqual([japaneseOnly.names.zh, japaneseOnly.name, japaneseOnly.nameLanguage], [null, 'ジャパンのみ', 'ja']);
+  // ranking: exact beats prefix beats substring, then pool first, then id
+  const ranked = (await get('/api/cards/search?q=card&lang=en')).results.map(card => card.cardId);
+  assert.deepStrictEqual(ranked.slice(0, 3), [1006, 1008, 1009]);
+});
+
+test('search validation, methods and routing', {skip}, async t => {
+  const {root} = fixtureRoot();
+  t.after(() => cleanup(root));
+  const {call} = await start(path.join(root, 'data'));
+  for (const target of ['/api/cards/search', '/api/cards/search?q=', '/api/cards/search?q=%20', '/api/cards/search?q=a&q=b', '/api/cards/search?q=a&lang=zh&lang=en',
+    `/api/cards/search?q=${'a'.repeat(65)}`, '/api/cards/search?q=a%01b', '/api/cards/search?q=%E3%83%BB%EF%BC%8D%E2%80%94']) {
+    const result = await call(target);
+    assert.strictEqual(result.status, 400, target);
+    assert.strictEqual(result.body.error, 'invalid_query');
+  }
+  assert.strictEqual((await call('/api/cards/search?q=alpha&lang=xx')).body.lang, 'zh');
+  assert.strictEqual((await call('/api/cards/search?q=alpha&poolOnly=2')).body.poolOnly, false);
+  const many = (await call('/api/cards/search?q=%E5%8D%A1&limit=0')).body;
+  assert.ok(many.results.length <= 10);
+  assert.strictEqual((await call('/api/cards/search?q=a&limit=2')).body.results.length <= 2, true);
+  assert.strictEqual((await call('/api/cards/search?q=1', 'POST')).status, 405);
+  assert.strictEqual((await call('/api/cards/1001', 'DELETE')).status, 405);
+  for (const bad of ['abc', '0', '99999999999', '1.5', '%31']) {
+    const result = await call(`/api/cards/${bad}`);
+    assert.strictEqual(result.status, bad === '%31' ? 400 : 400, bad);
+    assert.strictEqual(result.body.error, 'invalid_card_id');
+  }
+  assert.strictEqual((await call('/api/cards/1001/extra')).handled, false);
+  assert.strictEqual((await call('/api/other')).handled, false);
+});
+
+test('detail: history text wins for pool cards, modern text for others, language fallback and misses', {skip}, async t => {
+  const {root} = fixtureRoot();
+  t.after(() => cleanup(root));
+  const {call} = await start(path.join(root, 'data'));
+  const sangan = (await call('/api/cards/1001?lang=en')).body;
+  assert.strictEqual(sangan.textSource, 'history');
+  assert.strictEqual(sangan.textLanguage, 'en');
+  assert.strictEqual(sangan.textFallback, false);
+  assert.match(sangan.desc, /^【1103 X】\nold-en\n-{30}\n【2016 Y】\nnew-en$/);
+  assert.deepStrictEqual([sangan.atk, sangan.def, sangan.level], [1000, 0, 4].map((value, index) => index === 2 ? 3 : value));
+  assert.strictEqual((await call('/api/cards/1003')).body.cardId, 1001, 'alias resolves to the canonical card');
+  const plain = (await call('/api/cards/1009?lang=zh')).body;
+  assert.strictEqual(plain.desc, 'history text 1009 zh', 'history text beats the different modern text');
+  assert.strictEqual(plain.hasErrataNotice, false);
+  const altArt = (await call('/api/cards/2002')).body;
+  assert.deepStrictEqual([altArt.cardId, altArt.queriedId, altArt.textSource], [2002, undefined, 'modern']);
+  const ruleName = (await call('/api/cards/1010?lang=en')).body;
+  assert.deepStrictEqual([ruleName.cardId, ruleName.name, ruleName.atk, ruleName.desc, ruleName.limit], [1010, 'Rule-name Card', 1800, 'history text 1010 en', 1]);
+  const modern = (await call('/api/cards/2001?lang=ko')).body;
+  assert.deepStrictEqual([modern.textSource, modern.desc, modern.inPool], ['modern', 'modern only ko', false]);
+  const fallback = (await call('/api/cards/2003?lang=zh')).body;
+  assert.deepStrictEqual([fallback.textLanguage, fallback.textFallback, fallback.desc], ['ja', true, 'ja only']);
+  const pendulum = (await call('/api/cards/2004')).body;
+  assert.deepStrictEqual([pendulum.level, pendulum.lscale, pendulum.rscale], [4, 3, 5]);
+  const link = (await call('/api/cards/2005')).body;
+  assert.deepStrictEqual([link.def, link.linkMarker, link.level], [null, 0x2f, 2]);
+  const spell = (await call('/api/cards/1002')).body;
+  assert.deepStrictEqual([spell.atk, spell.def, spell.level, spell.race], [null, null, null, null]);
+  assert.strictEqual((await call('/api/cards/1007')).body.atk, -2, 'unknown ATK stays -2 for clients to render');
+  const missing = await call('/api/cards/3999999999');
+  assert.deepStrictEqual([missing.status, missing.body], [404, {error: 'card_not_found', localOnly: true}]);
+});
+
+test('missing, corrupted or disabled resources answer 503/404 and never an empty search', {skip}, async t => {
+  const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'card-search-empty-'));
+  t.after(() => cleanup(empty));
+  const absent = await start(path.join(empty, 'nothing'));
+  for (const target of ['/api/cards/search?q=alpha', '/api/cards/search?q=alpha&poolOnly=1', '/api/cards/1001']) {
+    const result = await absent.call(target);
+    assert.strictEqual(result.status, 503, target);
+    assert.strictEqual(result.body.error, 'card_pool_unavailable');
+    assert.strictEqual(result.body.reason, 'no_active_pointer');
+  }
+  const {root, modernVersion} = fixtureRoot();
+  t.after(() => cleanup(root));
+  const file = path.join(root, 'data', 'modern', modernVersion, 'cards.en.cdb');
+  fs.appendFileSync(file, 'x');
+  const corrupt = await start(path.join(root, 'data'));
+  const result = await corrupt.call('/api/cards/search?q=alpha');
+  assert.strictEqual(result.status, 503);
+  assert.strictEqual(result.body.reason, 'resource_verification_failed');
+  assert.strictEqual(corrupt.service.status().available, false);
+
+  const disabled = await start(path.join(root, 'data'), {enabled: false});
+  assert.strictEqual(disabled.hooks.http_request, undefined);
+});
+
+test('hot switch, failed switch and rollback never mix versions or reuse old cache entries', {skip}, async t => {
+  const {root, modernVersion} = fixtureRoot();
+  t.after(() => cleanup(root));
+  const {call, service} = await start(path.join(root, 'data'));
+  assert.strictEqual((await call('/api/cards/2001?lang=zh')).body.desc, 'modern only zh');
+  assert.strictEqual((await call('/api/cards/search?q=2006')).body.total, 0);
+  const before = (await call('/api/cards/1009')).body.desc;
+
+  const next = run([FIXTURE, root, 'modern', '20260102', '2']).stdout.trim();
+  assert.strictEqual(tool(root, 'activate', '--kind', 'modern', '--version', next).status, 0);
+  assert.strictEqual((await call('/api/cards/2001?lang=zh')).body.desc, 'modern only zh', 'old snapshot serves until the new one is loaded');
+  await service.refresh();
+  assert.strictEqual((await call('/api/cards/2001?lang=zh')).body.desc, 'modern only v2 zh');
+  assert.strictEqual((await call('/api/cards/search?q=2006')).body.total, 1);
+  assert.strictEqual((await call('/api/cards/1009')).body.desc, before, '1103 effective text is unchanged by a modern update');
+  assert.strictEqual(service.status().catalogVersion, next);
+
+  // a pointer to a damaged version (bypassing the tool) keeps the working snapshot
+  const broken = run([FIXTURE, root, 'modern', '20260103', '1']).stdout.trim();
+  fs.appendFileSync(path.join(root, 'data', 'modern', broken, 'cards.ja.cdb'), 'x');
+  const pointerPath = path.join(root, 'data', 'active.json');
+  const pointer = JSON.parse(fs.readFileSync(pointerPath, 'utf8'));
+  fs.writeFileSync(pointerPath, JSON.stringify({...pointer, modern: {current: broken, previous: next}}));
+  await service.refresh();
+  assert.strictEqual(service.status().catalogVersion, next);
+  assert.strictEqual(service.status().error.code, 'resource_verification_failed');
+  assert.strictEqual((await call('/api/cards/2001?lang=zh')).body.desc, 'modern only v2 zh');
+  // the tool itself refuses the damaged version and leaves the pointer alone
+  fs.writeFileSync(pointerPath, JSON.stringify(pointer));
+  const refused = tool(root, 'activate', '--kind', 'modern', '--version', broken);
+  assert.strictEqual(refused.status, 1);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(pointerPath, 'utf8')), pointer);
+
+  assert.strictEqual(tool(root, 'rollback', '--kind', 'modern').status, 0);
+  await service.refresh();
+  assert.strictEqual(service.status().catalogVersion, modernVersion);
+  assert.strictEqual((await call('/api/cards/2001?lang=zh')).body.desc, 'modern only zh', 'the cache is keyed by snapshot version');
+  assert.strictEqual((await call('/api/cards/search?q=2006')).body.total, 0);
+
+  // history switches independently
+  assert.strictEqual(run([FIXTURE, root, 'history', '1103-fixture-v2', '2']).status, 0);
+  assert.strictEqual(tool(root, 'activate', '--kind', 'history', '--version', '1103-fixture-v2').status, 0);
+  await service.refresh();
+  assert.strictEqual(service.status().poolVersion, '1103-fixture-v2');
+  assert.strictEqual(service.status().catalogVersion, modernVersion);
+  assert.strictEqual((await call('/api/cards/1009')).body.name, '普通卡·改');
+});
+
+test('concurrent detail reads are bounded and never block the event loop', {skip}, async t => {
+  const {root} = fixtureRoot();
+  t.after(() => cleanup(root));
+  const {call} = await start(path.join(root, 'data'), {maxConcurrentReads: 1, maxQueuedReads: 2});
+  let worstGap = 0;
+  let last = Date.now();
+  const timer = setInterval(() => { const now = Date.now(); worstGap = Math.max(worstGap, now - last); last = now; }, 10);
+  const targets = [];
+  for (const id of [1001, 1002, 1004, 1005, 1007, 1008, 1009, 2001, 2004, 2005]) {
+    for (const lang of ['zh', 'ja', 'en', 'ko']) targets.push(`/api/cards/${id}?lang=${lang}`);
+  }
+  const results = await Promise.all(targets.map(target => call(target)));
+  clearInterval(timer);
+  const statuses = new Set(results.map(result => result.status));
+  assert.ok([...statuses].every(status => status === 200 || status === 503), [...statuses].join());
+  assert.ok(results.some(result => result.status === 200));
+  const busy = results.filter(result => result.status === 503);
+  assert.ok(busy.length > 0, 'the queue limit must reject overflow instead of spawning unbounded children');
+  assert.ok(busy.every(result => result.body.error === 'card_search_busy'));
+  assert.ok(worstGap < 400, `event loop gap ${worstGap}ms`);
+  // a cached card no longer needs a reader at all
+  const again = await Promise.all(Array.from({length: 20}, () => call('/api/cards/1001?lang=zh')));
+  assert.ok(again.every(result => result.status === 200));
+});
+
+test('init does not touch the network or the card-catalog service', {skip}, async t => {
+  const {root} = fixtureRoot();
+  t.after(() => cleanup(root));
+  const originalFetch = globalThis.fetch;
+  let outbound = 0;
+  globalThis.fetch = () => { outbound++; throw new Error('network is forbidden'); };
+  t.after(() => { globalThis.fetch = originalFetch; });
+  const {call} = await start(path.join(root, 'data'));
+  await call('/api/cards/search?q=zzzznotacard');
+  await call('/api/cards/search?q=alpha');
+  assert.strictEqual(outbound, 0);
+});
