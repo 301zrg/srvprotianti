@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const cp = require('node:child_process');
@@ -58,13 +59,14 @@ function createTransport(config, { execFile = promisify(cp.execFile), fetchImpl 
   const windows = process.env.WINDIR || 'C:/Windows';
   const ssh = path.join(windows, 'System32', 'OpenSSH', 'ssh.exe');
   const scp = path.join(windows, 'System32', 'OpenSSH', 'scp.exe');
+  const tar = path.join(windows, 'System32', 'tar.exe');
   const strict = ['-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'HostKeyAlgorithms=ssh-ed25519', '-o', 'ConnectTimeout=10'];
   const execute = (exe, args, timeout = 30000) => execFile(exe, args, { encoding: 'utf8', windowsHide: true, shell: false, timeout, maxBuffer: 2 * 1024 * 1024 });
   const batchPath = job => {
     if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(job?.manifest?.id || '')) throw failure('MANIFEST_INVALID', '批次编号无效。');
     return `${config.remoteBase}/${job.manifest.id}`;
   };
-  const powershell = script => execute(ssh, [...strict, config.sshHost, 'powershell.exe', '-NoProfile', '-NonInteractive', '-EncodedCommand', encodedScript(script)], 120000);
+  const powershell = (script, timeout = 120000) => execute(ssh, [...strict, config.sshHost, 'powershell.exe', '-NoProfile', '-NonInteractive', '-EncodedCommand', encodedScript(script)], timeout);
   const scriptData = value => `$v = '${JSON.stringify(value).replace(/'/g, "''")}' | ConvertFrom-Json;`;
 
   async function readState(job) {
@@ -117,11 +119,36 @@ foreach ($file in $manifest.cardSearchResources.files) {
   New-Item -ItemType Directory -Path $parent -Force | Out-Null
 }
 @{ directoriesReady = $true } | ConvertTo-Json -Compress`);
-    for (const file of remainingTransfers) await execute(scp, [...strict, file.source, `${config.sshHost}:${staging}/${file.relative}`], file.relative.startsWith('card-search-resources/') ? 600000 : 120000);
+    const useBundle = remainingTransfers.length > 20;
+    if (useBundle) {
+      const bundleRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'release-bundle-'));
+      try {
+        const stageDir = path.join(bundleRoot, 'stage');
+        const archivePath = path.join(bundleRoot, 'upload-bundle.tar.gz');
+        fs.mkdirSync(stageDir, { recursive: true });
+        for (const file of remainingTransfers) {
+          const target = path.join(stageDir, file.relative);
+          fs.mkdirSync(path.dirname(target), { recursive: true });
+          fs.copyFileSync(file.source, target);
+        }
+        await execute(tar, ['-czf', archivePath, '-C', stageDir, '.'], 300000);
+        await execute(scp, [...strict, archivePath, `${config.sshHost}:${staging}/.upload-bundle.tar.gz`], 600000);
+      } finally {
+        fs.rmSync(bundleRoot, { recursive: true, force: true });
+      }
+    } else {
+      for (const file of remainingTransfers) await execute(scp, [...strict, file.source, `${config.sshHost}:${staging}/${file.relative}`], file.relative.startsWith('card-search-resources/') ? 600000 : 120000);
+    }
     const supportHashes = remainingTransfers.filter(file => !payload.some(candidate => candidate.source === file.relative))
       .map(file => [file.relative, file.sha256]);
-    const verification = { ...data, support: supportHashes };
+    const verification = { ...data, support: supportHashes, bundled: useBundle };
     const prepared = await powershell(`$ErrorActionPreference = 'Stop'; ${scriptData(verification)}
+if ($v.bundled) {
+  $bundle = Join-Path $v.staging '.upload-bundle.tar.gz';
+  & tar.exe -xzf $bundle -C $v.staging;
+  if ($LASTEXITCODE -ne 0) { throw 'Uploaded bundle extract failed.' }
+  Remove-Item -LiteralPath $bundle -Force;
+}
 $manifestPath = Join-Path $v.staging 'manifest.json';
 if ((Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $v.manifestHash) { throw 'Uploaded manifest hash mismatch.' }
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json;
@@ -140,7 +167,7 @@ if (Test-Path -LiteralPath (Join-Path $v.remoteBase 'coordinator.lock')) { throw
 if (Test-Path -LiteralPath $v.batch) {
   Confirm-Files $v.batch 'Existing batch differs; use a new batch id.'
 } else { Move-Item -LiteralPath $v.staging -Destination $v.batch -ErrorAction Stop }
-@{ prepared = $true } | ConvertTo-Json -Compress`);
+@{ prepared = $true } | ConvertTo-Json -Compress`, 300000);
     if (jsonResponse(prepared.stdout).prepared !== true) throw failure('REMOTE_RESPONSE_INVALID', '服务器未确认候选上传校验。');
   }
 
