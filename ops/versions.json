@@ -158,171 +158,135 @@
   },
   "cardSearchSource": {
     "repository": "https://github.com/301zrg/srvprotianti-resources.git",
-    "commit": "3e9ccce4e3fae52a79416fb13b9031dd6b3c8b27",
+    "commit": "a94ec9c2ec13f5fdde91e71b721b3ce5cef8695b",
     "directory": "card-search",
-    "status": "local-unpublished-candidate: push exactly this commit to the resource repository before any fetch/deploy"
+    "status": "local-unpublished-candidate: publish and verify the pinned resource commit before deploying"
   },
   "cardSearch": {
     "format": 1,
-    "note": "Initial card-search snapshots. install-baseline installs everything listed here and creates active.json only when it does not exist, so a hot-switched pointer is never reset. Independent of resourceFingerprints (engine/catalog).",
+    "note": "Release baseline for 1103-201103-v7. Never resets an existing active pointer; activate only with matching server script/CDB release. Independent of engine/catalog resource fingerprints.",
     "modern": {
-      "version": "modern-20261215-87122cba",
-      "files": [
-        {
-          "path": "modern/modern-20261215-87122cba/cards.en.cdb",
-          "bytes": 7909376,
-          "sha256": "a18bbcf349e17a72d8a5d1e993849dab4989058cb6ae9c3178bf57c6b410dd27"
-        },
-        {
-          "path": "modern/modern-20261215-87122cba/cards.ja.cdb",
-          "bytes": 11847680,
-          "sha256": "d27e12522b0e6b6e1c4efd3c41e852f53037936eb10aab8a0dd0a48f1f6528d8"
-        },
-        {
-          "path": "modern/modern-20261215-87122cba/cards.ko.cdb",
-          "bytes": 10540032,
-          "sha256": "18cc840176a3a4730195e81eb0c2d40f7991aa24238fb20c7252ba576ed5b823"
-        },
-        {
-          "path": "modern/modern-20261215-87122cba/cards.zh.cdb",
-          "bytes": 7908352,
-          "sha256": "59a77a5c197a97fca4903a310f91c17157b1c3bb0370428f3b806c7e91f1cd99"
-        },
-        {
-          "path": "modern/modern-20261215-87122cba/manifest.json",
-          "bytes": 2304,
-          "sha256": "697b5348af1b8e1d30cf8c692c8b548ce06f32a597bfcd04620329c213ffeae0"
-        }
-      ],
-      "manifestSha256": "697b5348af1b8e1d30cf8c692c8b548ce06f32a597bfcd04620329c213ffeae0"
+      "success": true,
+      "action": "describe",
+      "entry": {
+        "version": "modern-20261215-87122cba",
+        "files": [
+          {
+            "path": "modern/modern-20261215-87122cba/cards.en.cdb",
+            "bytes": 7909376,
+            "sha256": "a18bbcf349e17a72d8a5d1e993849dab4989058cb6ae9c3178bf57c6b410dd27"
+          },
+          {
+            "path": "modern/modern-20261215-87122cba/cards.en.cdb-shm",
+            "bytes": 32768,
+            "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+          },
+          {
+            "path": "modern/modern-20261215-87122cba/cards.en.cdb-wal",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "modern/modern-20261215-87122cba/cards.ja.cdb",
+            "bytes": 11847680,
+            "sha256": "d27e12522b0e6b6e1c4efd3c41e852f53037936eb10aab8a0dd0a48f1f6528d8"
+          },
+          {
+            "path": "modern/modern-20261215-87122cba/cards.ko.cdb",
+            "bytes": 10540032,
+            "sha256": "18cc840176a3a4730195e81eb0c2d40f7991aa24238fb20c7252ba576ed5b823"
+          },
+          {
+            "path": "modern/modern-20261215-87122cba/cards.ko.cdb-shm",
+            "bytes": 32768,
+            "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+          },
+          {
+            "path": "modern/modern-20261215-87122cba/cards.ko.cdb-wal",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "modern/modern-20261215-87122cba/cards.zh.cdb",
+            "bytes": 7908352,
+            "sha256": "59a77a5c197a97fca4903a310f91c17157b1c3bb0370428f3b806c7e91f1cd99"
+          },
+          {
+            "path": "modern/modern-20261215-87122cba/manifest.json",
+            "bytes": 2304,
+            "sha256": "697b5348af1b8e1d30cf8c692c8b548ce06f32a597bfcd04620329c213ffeae0"
+          }
+        ],
+        "manifestSha256": "697b5348af1b8e1d30cf8c692c8b548ce06f32a597bfcd04620329c213ffeae0"
+      }
     },
     "history": {
-      "version": "1103-201103-v3",
-      "files": [
-        {
-          "path": "history/1103-201103-v3/card-search.json",
-          "bytes": 372,
-          "sha256": "e8827e2037b3cff50927a2608840898bc0e3a7fbe8d01f55937ba903aad6ec72"
-        },
-        {
-          "path": "history/1103-201103-v3/en-US/cards.cdb",
-          "bytes": 1458176,
-          "sha256": "b6065aae20f9c913b8b10de8690d385c9f4d8aa543dac57f2fd1fef5419974aa"
-        },
-        {
-          "path": "history/1103-201103-v3/en-US/strings.conf",
-          "bytes": 37743,
-          "sha256": "726f9467495e8ed271035d712f2584b6e981539690cbf4237f50229d9b0bc823"
-        },
-        {
-          "path": "history/1103-201103-v3/ja-JP/cards.cdb",
-          "bytes": 2088960,
-          "sha256": "d6b8be0668c531140a9ccad8f7e11f8d490d0ade2d45cbadf19531c2869a3e20"
-        },
-        {
-          "path": "history/1103-201103-v3/ja-JP/strings.conf",
-          "bytes": 49184,
-          "sha256": "54718ad6eb701f2bbe1ec07fb0a52c09c4378a050a877857af555a1a1c77ef67"
-        },
-        {
-          "path": "history/1103-201103-v3/ko-KR/cards.cdb",
-          "bytes": 1892352,
-          "sha256": "28fd0cc6f7c3d811cd2ebdf06fcb09e111898bbd5df3cfd335778fae49a5e082"
-        },
-        {
-          "path": "history/1103-201103-v3/ko-KR/strings.conf",
-          "bytes": 43424,
-          "sha256": "2e7f725d7a6ba9db978a70cb738559a47de6a6f8e7bad11cc33fc9e1bfa2cf44"
-        },
-        {
-          "path": "history/1103-201103-v3/lflist.conf",
-          "bytes": 1511,
-          "sha256": "ea375c0874c8674aac515e6020aa7db85b372608eebeb15e6896fc108143a1cc"
-        },
-        {
-          "path": "history/1103-201103-v3/manifest.json",
-          "bytes": 2756,
-          "sha256": "4a731da2052625795244dbcb9e953adc42ed3e3c94829a22d484f91a21a44277"
-        },
-        {
-          "path": "history/1103-201103-v3/zh-CN/cards.cdb",
-          "bytes": 1441792,
-          "sha256": "a418dcf0f90686e056bd057d5001a783768fe4380745ed99d09204f0f356037f"
-        },
-        {
-          "path": "history/1103-201103-v3/zh-CN/strings.conf",
-          "bytes": 47314,
-          "sha256": "f387fb5904f9e2c6977470f1240bf2ef68bf1d453b9cffa4b4f7711767a08191"
-        }
-      ],
-      "markerSha256": "e8827e2037b3cff50927a2608840898bc0e3a7fbe8d01f55937ba903aad6ec72"
+      "success": true,
+      "action": "describe",
+      "entry": {
+        "version": "1103-201103-v7",
+        "files": [
+          {
+            "path": "history/1103-201103-v7/card-search.json",
+            "bytes": 374,
+            "sha256": "6e289c07662229d4ad5aa07e465eaa3cb661ba07c0ffb4fe0d2f0cfb6580aac4"
+          },
+          {
+            "path": "history/1103-201103-v7/en-US/cards.cdb",
+            "bytes": 1544192,
+            "sha256": "dbe04ae2111503b3586fd07223b4f56f1e47419a40773a7a7c5ca82fd3ce6f7c"
+          },
+          {
+            "path": "history/1103-201103-v7/en-US/strings.conf",
+            "bytes": 37743,
+            "sha256": "726f9467495e8ed271035d712f2584b6e981539690cbf4237f50229d9b0bc823"
+          },
+          {
+            "path": "history/1103-201103-v7/ja-JP/cards.cdb",
+            "bytes": 2224128,
+            "sha256": "5d3ee83941f2cbf2ff7cf3bc452be4210c5f0273af41a9a0f0a5bf2854bbf5d6"
+          },
+          {
+            "path": "history/1103-201103-v7/ja-JP/strings.conf",
+            "bytes": 49184,
+            "sha256": "54718ad6eb701f2bbe1ec07fb0a52c09c4378a050a877857af555a1a1c77ef67"
+          },
+          {
+            "path": "history/1103-201103-v7/ko-KR/cards.cdb",
+            "bytes": 1994752,
+            "sha256": "a9b9d046a56c1e0f3fee1a17a4d59f26df378fab84f4e66d0268d0834d954a28"
+          },
+          {
+            "path": "history/1103-201103-v7/ko-KR/strings.conf",
+            "bytes": 43424,
+            "sha256": "2e7f725d7a6ba9db978a70cb738559a47de6a6f8e7bad11cc33fc9e1bfa2cf44"
+          },
+          {
+            "path": "history/1103-201103-v7/lflist.conf",
+            "bytes": 1511,
+            "sha256": "ea375c0874c8674aac515e6020aa7db85b372608eebeb15e6896fc108143a1cc"
+          },
+          {
+            "path": "history/1103-201103-v7/manifest.json",
+            "bytes": 3060,
+            "sha256": "08c87e33726099cbc7f4fe92fe3ae575198e3ef25b9d0810f67776e3e5cfb289"
+          },
+          {
+            "path": "history/1103-201103-v7/zh-CN/cards.cdb",
+            "bytes": 1531904,
+            "sha256": "3b086ea654e2412e0b8a204a095372b8c7c8358e7fb3e7c5ecb135bb9be56d8a"
+          },
+          {
+            "path": "history/1103-201103-v7/zh-CN/strings.conf",
+            "bytes": 47314,
+            "sha256": "f387fb5904f9e2c6977470f1240bf2ef68bf1d453b9cffa4b4f7711767a08191"
+          }
+        ],
+        "markerSha256": "6e289c07662229d4ad5aa07e465eaa3cb661ba07c0ffb4fe0d2f0cfb6580aac4"
+      }
     },
     "candidates": {
-      "history": [
-        {
-          "version": "1103-201103-v4",
-          "files": [
-            {
-              "path": "history/1103-201103-v4/card-search.json",
-              "bytes": 374,
-              "sha256": "d9f91353dc9e3a7a055bd77b5049dfd6b120d7638137cddd928dd41485bcdca3"
-            },
-            {
-              "path": "history/1103-201103-v4/en-US/cards.cdb",
-              "bytes": 1544192,
-              "sha256": "391486dc31dde9852a9f6baf3125ff534dd780f5b3598f458c19c292c2ff5d40"
-            },
-            {
-              "path": "history/1103-201103-v4/en-US/strings.conf",
-              "bytes": 37743,
-              "sha256": "726f9467495e8ed271035d712f2584b6e981539690cbf4237f50229d9b0bc823"
-            },
-            {
-              "path": "history/1103-201103-v4/ja-JP/cards.cdb",
-              "bytes": 2224128,
-              "sha256": "52459e1394f399b7e344ef64351a18a3cc4323466f8eeb47e6404611fc65d845"
-            },
-            {
-              "path": "history/1103-201103-v4/ja-JP/strings.conf",
-              "bytes": 49184,
-              "sha256": "54718ad6eb701f2bbe1ec07fb0a52c09c4378a050a877857af555a1a1c77ef67"
-            },
-            {
-              "path": "history/1103-201103-v4/ko-KR/cards.cdb",
-              "bytes": 1994752,
-              "sha256": "43189d29601a29c9deca37d8cdd7e20f055a89f84ab33fc06936dc42df570827"
-            },
-            {
-              "path": "history/1103-201103-v4/ko-KR/strings.conf",
-              "bytes": 43424,
-              "sha256": "2e7f725d7a6ba9db978a70cb738559a47de6a6f8e7bad11cc33fc9e1bfa2cf44"
-            },
-            {
-              "path": "history/1103-201103-v4/lflist.conf",
-              "bytes": 1511,
-              "sha256": "ea375c0874c8674aac515e6020aa7db85b372608eebeb15e6896fc108143a1cc"
-            },
-            {
-              "path": "history/1103-201103-v4/manifest.json",
-              "bytes": 3060,
-              "sha256": "7166833910bf7e5ce30b6bf319e3ae21eb1319b84965223a134c4eb3756d59c3"
-            },
-            {
-              "path": "history/1103-201103-v4/zh-CN/cards.cdb",
-              "bytes": 1527808,
-              "sha256": "bb134201a3c0d00bf3877958e27209f304e46145171db3f6147da0fcd8a9618b"
-            },
-            {
-              "path": "history/1103-201103-v4/zh-CN/strings.conf",
-              "bytes": 47314,
-              "sha256": "f387fb5904f9e2c6977470f1240bf2ef68bf1d453b9cffa4b4f7711767a08191"
-            }
-          ],
-          "markerSha256": "d9f91353dc9e3a7a055bd77b5049dfd6b120d7638137cddd928dd41485bcdca3",
-          "status": "unpublished-candidate",
-          "note": "CDB v4 candidate (srvprotiantiweb fix/1103-cdb-v4@ebbe4ed9). Installed but never activated by install-baseline; activate only together with the matching 706 script release."
-        }
-      ]
+      "history": []
     }
   },
   "resourceFingerprints": [
