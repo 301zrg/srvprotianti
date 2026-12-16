@@ -7,6 +7,7 @@ const strings = {
     unavailable: '查询暂时不可用', noChart: '最近没有可绘制的积分变化',
     decks: '本月使用卡组', matches: '场',
     helpTitle: '可用指令', helpRooms: '查询当前全部房间', helpPlayer: '查询玩家本月战绩', playerId: '玩家ID',
+    helpCard: '查询卡片1103卡池状态与效果', cardQuery: '卡名或卡号',
     helpStatus: '查询当前房间和人数', helpPlay: '查看整合包、桌面助手与连接方法', helpHelp: '显示指令帮助', helpTop: '查询本月排行榜前10',
     helpReport: '查询上月或指定月的完整四图月报', helpDecks: '查询卡组使用率与对阵胜率', helpCards: '查询指定类别的卡片使用率前10',
     statusTitle: '服务器房间状态', statusRooms: '公开房间', statusPlaying: '进行中', statusPlayers: '房间内人数估算',
@@ -67,6 +68,7 @@ const strings = {
     unavailable: '현재 조회할 수 없습니다', noChart: '그래프로 표시할 최근 점수 변화가 없습니다',
     decks: '이번 달 사용 덱', matches: '경기',
     helpTitle: '사용 가능한 명령어', helpRooms: '현재 모든 방 조회', helpPlayer: '플레이어의 이번 달 전적 조회', playerId: '플레이어 ID',
+    helpCard: '카드 1103 풀 상태 및 텍스트 검색', cardQuery: '카드명 또는 ID',
     helpStatus: '현재 방과 인원 조회', helpPlay: '게임 패키지·데스크톱 도우미 다운로드 및 접속 안내', helpHelp: '명령어 목록 표시', helpTop: '이번 달 상위 10명 조회',
     helpReport: '지난달 또는 지정 월의 보고서 이미지 4장 조회', helpDecks: '덱 사용률과 상대 덱별 승률 조회', helpCards: '지정 부문의 카드 채용률 상위10장 조회',
     statusTitle: '서버 방 현황', statusRooms: '공개 방', statusPlaying: '대전 중', statusPlayers: '방에 있는 인원(추정)',
@@ -97,14 +99,23 @@ export function formatQqReportUsage(languages) {
   }).join('\n\n');
 }
 
+export function formatQqCardUsage(languages) {
+  return languages.map(code => {
+    const s = strings[code];
+    return `@机器人 查卡 <${s.cardQuery}> — ${s.helpCard}`;
+  }).join('\n\n');
+}
+
 export function formatHelp(languages, platform = 'qq') {
   return languages.map(code => {
     const s = strings[code];
     const prefix = platform === 'discord' ? '/' : '@机器人 ';
     const player = platform === 'discord' ? `player id:<${s.playerId}>` : `战绩 <${s.playerId}>`;
+    const card = platform === 'discord' ? `card query:<${s.cardQuery}> [language]` : `查卡 <${s.cardQuery}>`;
     const commands = platform === 'discord' ? ['rooms', player, 'status', 'play', 'help', 'top'] :
       ['房间', player, '状态', '玩法', '帮助', '排行'];
     return `${s.helpTitle}:\n${prefix}${commands[0]} — ${s.helpRooms}\n${prefix}${commands[1]} — ${s.helpPlayer}\n` +
+      `${prefix}${card} — ${s.helpCard}\n` +
       `${prefix}${commands[2]} — ${s.helpStatus}\n${prefix}${commands[3]} — ${s.helpPlay}\n` +
       `${prefix}${commands[4]} — ${s.helpHelp}\n${prefix}${commands[5]} — ${s.helpTop}` +
       (platform === 'discord' ? '\n/meta [month:YYYY-MM] [view] [language] — ' + ({'zh-cn': '卡组使用率、Match 胜率、五类卡片使用率及发推素材', 'ja-jp': 'デッキ使用率・マッチ勝率・5部門のカード採用率・X素材', 'ko-kr': '덱 사용률·매치 승률·5개 부문 카드 채용률·X 자료', 'en-us': 'Deck usage, Match win rates, five card zones and X assets'}[code]) :

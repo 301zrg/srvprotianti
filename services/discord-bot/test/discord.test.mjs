@@ -11,7 +11,7 @@ import {StatusCard, statusCardText} from '../src/status-card.mjs';
 const logger = {write: async () => {}};
 
 test('Discord registers old and new commands and uses the requester locale', async () => {
-  assert.deepEqual(commandBodies.map(command => command.name), ['rooms', 'player', 'status', 'play', 'help', 'top', 'meta', 'resend']);
+  assert.deepEqual(commandBodies.map(command => command.name), ['rooms', 'player', 'status', 'play', 'help', 'top', 'meta', 'card', 'resend']);
   const called = [], replies = [];
   const adapter = Object.create(DiscordAdapter.prototype);
   adapter.channels = new Map([['c', {channelId: 'c', guildId: 'g', commands: true, languages: ['zh-cn', 'en-us']}]]);
@@ -385,4 +385,88 @@ test('daily ranking sends one dated message with stable nonce and propagates del
   await adapter.sendDailyRanking(target, {ladder: []}, '202610', '2026-10-12'); assert.equal(payload.body.nonce, nonce);
   adapter.client.rest.post = async () => { throw {code: 'TIMEOUT'}; };
   await assert.rejects(adapter.sendDailyRanking(target, {ladder: []}, '202610', '2026-10-12'), error => error.code === 'TIMEOUT');
+});
+
+test('card command registers autocomplete query and renders Embed for single detail or text for candidates', async () => {
+  const cardCmd = commandBodies.find(command => command.name === 'card');
+  const queryOpt = cardCmd.options.find(option => option.name === 'query');
+  assert.equal(queryOpt.required, true);
+  assert.equal(queryOpt.max_length, 64);
+  assert.equal(queryOpt.autocomplete, true);
+
+  const calls = [], replies = [], deferred = [];
+  const adapter = Object.create(DiscordAdapter.prototype);
+  adapter.channels = new Map([['c', {channelId: 'c', guildId: 'g', commands: true}]]);
+  adapter.logger = logger;
+  adapter.service = {
+    card: async (query, languages, options) => {
+      calls.push({query, languages, options});
+      if (query === '26202165') {
+        return {
+          kind: 'detail',
+          card: {
+            cardId: 26202165, name: 'Sangan', names: {zh: '三眼怪', ja: 'クリッター', en: 'Sangan'},
+            type: 33, inPool: true, limit: 1, hasErrataNotice: true, deckEligible: true, status: 'limited',
+            atk: 1000, def: 600, level: 3, race: 8, attribute: 32,
+            activeText: 'When this card is sent from the field to the Graveyard...',
+            textSource: 'history', textVersion: '1103-201103-v7', textLanguage: 'en', textFallback: false
+          },
+          messages: ['fallback']
+        };
+      }
+      return {kind: 'candidates', messages: ['Found 2 matches']};
+    }
+  };
+  const makeCard = (query, language = null, locale = 'en-US') => ({
+    isChatInputCommand: () => true, channelId: 'c', guildId: 'g', commandName: 'card', locale, deferred: true,
+    options: {getString: name => name === 'query' ? query : name === 'language' ? language : null},
+    deferReply: async arg => { deferred.push(arg); },
+    editReply: async payload => { replies.push(payload); },
+    followUp: async () => {}
+  });
+
+  await adapter.onInteraction(makeCard('26202165', 'en-us'));
+  assert.deepEqual(calls[0], {query: '26202165', languages: ['en-us'], options: {platform: 'discord', maxCandidates: 8}});
+  assert.equal(deferred.length, 1);
+  assert.equal(replies[0].embeds.length, 1);
+  assert.deepEqual(replies[0].allowedMentions, {parse: []});
+  const json = replies[0].embeds[0].toJSON();
+  assert.equal(json.title, 'Sangan (26202165)');
+  assert.equal(json.url, 'https://ygocdb.com/card/26202165');
+  assert.equal(json.thumbnail.url, 'https://cdn.233.momobako.com/ygoimg/en/26202165.webp!half');
+
+  await adapter.onInteraction(makeCard('Dragon', null, 'ja'));
+  assert.deepEqual(calls[1].languages, ['ja-jp']);
+  assert.equal(replies[1].content, 'Found 2 matches');
+  assert.deepEqual(replies[1].allowedMentions, {parse: []});
+});
+
+test('card autocomplete enforces channel permissions, focused option, short deadline and fails closed to []', async () => {
+  const autoCalls = [], responded = [];
+  const adapter = Object.create(DiscordAdapter.prototype);
+  adapter.channels = new Map([['c', {channelId: 'c', guildId: 'g', commands: true}]]);
+  adapter.logger = logger;
+  adapter.service = {
+    cardAutocomplete: async (value, language, options) => {
+      autoCalls.push({value, language, options});
+      if (value === 'err') throw new Error('timeout');
+      return [{name: '三眼怪 (26202165) · 限制(1)', value: '26202165'}];
+    }
+  };
+  const makeAuto = (overrides = {}) => ({
+    isAutocomplete: () => true, isChatInputCommand: () => false,
+    commandName: 'card', channelId: 'c', guildId: 'g', locale: 'zh-CN',
+    options: {getFocused: () => ({name: 'query', value: '三眼'}), getString: () => null},
+    respond: async choices => { responded.push(choices); },
+    ...overrides
+  });
+
+  await adapter.onInteraction(makeAuto());
+  assert.deepEqual(autoCalls[0], {value: '三眼', language: 'zh-cn', options: {timeoutMs: 1000}});
+  assert.deepEqual(responded[0], [{name: '三眼怪 (26202165) · 限制(1)', value: '26202165'}]);
+
+  await adapter.onInteraction(makeAuto({channelId: 'other'}));
+  await adapter.onInteraction(makeAuto({options: {getFocused: () => ({name: 'language', value: 'zh'}), getString: () => null}}));
+  await adapter.onInteraction(makeAuto({options: {getFocused: () => ({name: 'query', value: 'err'}), getString: () => null}}));
+  assert.deepEqual(responded.slice(1), [[], [], []]);
 });

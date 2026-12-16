@@ -1,5 +1,5 @@
 import {QQBot} from '@tencent-connect/qqbot-nodejs';
-import {formatQqReportUsage, formatWinStreak, message} from '../../bot-core/src/i18n.mjs';
+import {formatQqCardUsage, formatQqReportUsage, formatWinStreak, message} from '../../bot-core/src/i18n.mjs';
 import {platformErrorCode} from '../../bot-core/src/logger.mjs';
 import {reportLabel} from '../../bot-core/src/monthly-report-text.mjs';
 import {parseQqCommand} from './commands.mjs';
@@ -76,10 +76,11 @@ export class QqAdapter {
       eventType: incoming.rawEventType || 'unknown',
       command: command?.name || 'help'
     });
-    const response = command?.invalid ? {messages: [formatQqReportUsage(group.languages)]} :
+    const response = command?.invalid ? {messages: [command.name === 'card' ? formatQqCardUsage(group.languages) : formatQqReportUsage(group.languages)]} :
       !command ? this.service.help(group.languages, 'qq') :
       command.name === 'rooms' ? await this.service.rooms(group.languages) :
       command.name === 'player' ? await this.service.player(command.id, group.languages) :
+      command.name === 'card' ? await this.service.card(command.query, group.languages, {platform: 'qq', maxCandidates: 6}) :
       command.name === 'status' ? await this.service.status(group.languages) :
       command.name === 'top' ? await this.service.top(group.languages) :
       command.name === 'play' ? this.service.play(group.languages) :

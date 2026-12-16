@@ -275,3 +275,30 @@ test('QQ scheduled failures distinguish explicit rejection from uncertain networ
   adapter.fetch = async () => new Response(JSON.stringify({}), {status: 200});
   await assert.rejects(postScheduled(adapter, group, {token: 'private', body: {}}), error => error.deliveryUncertain === true);
 });
+
+test('QQ card search parses 查卡 without conflicting with 卡片 usage commands and routes to service.card', async () => {
+  assert.deepEqual(parseQqCommand('查卡 三眼怪'), {name: 'card', query: '三眼怪'});
+  assert.deepEqual(parseQqCommand('@机器人 查卡 26202165'), {name: 'card', query: '26202165'});
+  assert.deepEqual(parseQqCommand('<@!bot> 查卡 Blue-Eyes White Dragon'), {name: 'card', query: 'Blue-Eyes White Dragon'});
+  assert.equal(parseQqCommand('查卡').invalid, true);
+  assert.equal(parseQqCommand('查卡 ' + 'a'.repeat(65)).invalid, true);
+  assert.deepEqual(parseQqCommand('卡片 怪兽'), {name: 'meta', month: undefined, view: 'monster'});
+  assert.equal(parseQqCommand('/card 三眼怪'), null);
+  assert.match(formatHelp(['zh-cn'], 'qq'), /@机器人 查卡/);
+
+  const calls = [], replies = [];
+  const adapter = Object.create(QqAdapter.prototype);
+  adapter.groups = new Map([['g1', {groupOpenId: 'g1', commands: true, languages: ['zh-cn']}]]);
+  adapter.unknownGroups = new Set();
+  adapter.logger = {write: async () => {}};
+  adapter.service = {card: async (...args) => { calls.push(args); return {kind: 'detail', messages: ['三眼怪详情']}; }};
+  adapter.bot = {sendText: async (_target, text) => { replies.push(text); }};
+  const msg = content => ({kind: 'group', groupOpenid: 'g1', content, rawEventType: 'GROUP_AT_MESSAGE_CREATE',
+    replyTarget: {scope: 'group', targetId: 'g1', msgId: 'm1'}});
+  await adapter.onMessage(msg('查卡 三眼怪'));
+  await adapter.onMessage(msg('查卡'));
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0], ['三眼怪', ['zh-cn'], {platform: 'qq', maxCandidates: 6}]);
+  assert.equal(replies[0], '三眼怪详情');
+  assert.match(replies[1], /@机器人 查卡/);
+});

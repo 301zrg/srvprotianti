@@ -8,7 +8,7 @@
 - 离线预建只读检索库 `<data>/indexes/<modern>__<history>/search-index.sqlite`（由 `card_search_resources.py` 在 `activate`/`rollback`/`build-index` 时生成，`active.json` 记录校验和）。主线程启动与轮询仅校验指针、8 个 CDB 文件大小与预建索引 SHA-256，不加载 CDB 进内存，也不立即拉起 Worker。
 - 按需懒启动单个只读 Worker（`worker_threads`，`maxOldGenerationSizeMb: 96`、`maxYoungGenerationSizeMb: 16`）：首次 `search` 或 `detail` 请求到来时才启动并只读打开 `search-index.sqlite` 执行查询，详情复用同 Worker 内的 SQLite 连接与主线程 LRU，不再 `spawn` 子进程。默认空闲 5 分钟（`idleTimeoutMs: 300000`）自动终止 Worker 释放内存，同时保持 `status().available === true`，下次请求到来时无感拉起。缺库或损坏不影响游戏宿主，未授权不变更引擎、统计或现网资源。
 - 资源安装需 Node.js 支持 node:sqlite。当前本地候选锁定 modern-20261215-87122cba 与 1103-201103-v7；生产安装与生效版本需在联合发布时核对，不可提前展示尚未生效的历史效果。资源仓库未推送的版本锁不能直接远程部署。
-- 官网八页复用 card-search.js/css，桌面助手不启用查卡。QQ/Discord Bot 的命令与自动补全尚未接入。
+- 官网八页复用 card-search.js/css，桌面助手不启用查卡。QQ Bot（`查卡`）与 Discord Bot（`/card` 及自动补全）已通过 `services/` 独立接入公开 HTTP 接口。
 
 测试：node --test plugins/card-search/card-search.test.js；python -m unittest discover -s ops/tests -p test_card_search_resources.py。
 

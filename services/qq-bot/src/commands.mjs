@@ -5,6 +5,12 @@ export function parseQqCommand(content) {
     [/^帮助$/, 'help'], [/^(排行|排行榜)$/, 'top']]) if (pattern.test(cleaned)) return {name};
   const player = /^战绩\s+(.+)$/.exec(cleaned);
   if (player) return {name: 'player', id: player[1].trim()};
+  const card = /^查卡(?:\s+(.*))?$/.exec(cleaned);
+  if (card) {
+    const query = (card[1] || '').trim();
+    if (!query || [...query].length > 64) return {name: 'card', invalid: true};
+    return {name: 'card', query};
+  }
   const report = /^(月报|卡组|卡片)(?:\s+(.*))?$/.exec(cleaned);
   if (!report) return null;
   const args = (report[2] || '').split(/\s+/).filter(Boolean);
