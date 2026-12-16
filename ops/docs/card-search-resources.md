@@ -83,3 +83,8 @@ python3 ops/scripts/card_search_resources.py --data plugins/card-search/data ins
 ## 12-16 本地验收候选
 
 本机预览独立导入已冻结的 1103-201103-v7，现代库仍用 modern-20261215-87122cba，未修改上表生产安装基线锁。上线前需按实际部署的历史版本导入并激活；资源来源提交须可取得，备份/恢复与线上烟测另验。卡片显示身份与规则同名计数的区别见 [插件说明](../../plugins/card-search/README.md)。
+
+
+## 审计后安装约束
+
+重复 install-baseline 对已存在的版本直接校验文件清单、锁中大小/哈希及资源格式，不重复从 checkout 复制。损坏的同名目录会拒绝安装，不会就地覆盖或改写现有指针；需先按运维流程修复。prune 的 keep 必须为非负整数。当前正式资源锁仍是未推送候选及 v3/v4，实际发布前须确认资源仓可取得并按对应 706 正式生效版本锁定和安装，不能用本地 v7 预览代替发布回执。Worker 运行及容量门禁见 [查卡插件](../../plugins/card-search/README.md)。

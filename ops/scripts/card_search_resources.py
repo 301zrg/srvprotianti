@@ -661,6 +661,7 @@ def status(data):
 
 
 def prune(data, keep):
+    require(isinstance(keep, int) and keep >= 0, "keep must be a non-negative integer")
     removed = []
     with data.lock():
         active = data.read_active()
@@ -715,30 +716,50 @@ def install_baseline(data, versions_path, source_checkout=None):
             version = item["version"]
             kind = "modern" if item is lock["modern"] else "history"
             target = data.modern_dir(version) if kind == "modern" else data.history_dir(version)
-            staging = data.new_staging(kind)
-            try:
+            # Validate paths against this version, then verify existing data in place.
+            # A damaged installed version is refused, never silently overwritten.
+            def verify_locked(directory):
+                expected = set()
                 for file in item["files"]:
                     relative = Path(file["path"])
-                    require(not relative.is_absolute() and ".." not in relative.parts, f"Unsafe lock path: {file['path']}")
-                    origin = base / relative
+                    require(not relative.is_absolute() and ".." not in relative.parts and
+                            len(relative.parts) > 2 and relative.parts[:2] == (kind, version),
+                            f"Unsafe lock path: {file['path']}")
+                    local = Path(*relative.parts[2:])
+                    require(local not in expected, f"Duplicate lock path: {file['path']}")
+                    expected.add(local)
+                    origin = directory / local
                     require(origin.is_file(), f"Locked resource missing: {file['path']}")
                     with origin.open("rb") as stream:
                         require(not stream.read(64).startswith(LFS_POINTER), f"Locked resource is an LFS pointer: {file['path']}")
                     require(origin.stat().st_size == file["bytes"] and sha256_file(origin) == file["sha256"],
                             f"Locked resource differs from versions.json: {file['path']}")
+                actual = {f.relative_to(directory) for f in directory.rglob("*") if f.is_file()}
+                require(actual == expected, f"Unexpected files in {kind}/{version}")
+                if kind == "modern":
+                    manifest = read_json(directory / "manifest.json")
+                    require(sha256_file(directory / "manifest.json") == item["manifestSha256"], "Modern manifest differs from lock")
+                    validate_modern_files(directory, manifest)
+                else:
+                    validate_history_directory(directory)
+                    require(sha256_file(directory / "card-search.json") == item["markerSha256"], "History marker differs from lock")
+            if target.exists():
+                require(target.is_dir(), f"Installed version is not a directory: {target}")
+                verify_locked(target)
+                continue
+            staging = data.new_staging(kind)
+            try:
+                for file in item["files"]:
+                    relative = Path(file["path"])
+                    require(not relative.is_absolute() and ".." not in relative.parts and
+                            len(relative.parts) > 2 and relative.parts[:2] == (kind, version),
+                            f"Unsafe lock path: {file['path']}")
+                    origin = base / relative
+                    require(origin.is_file(), f"Locked resource missing: {file['path']}")
                     destination = staging / Path(*relative.parts[2:])
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(origin, destination)
-                if target.exists():
-                    discard(staging)
-                    continue
-                if kind == "modern":
-                    manifest = read_json(staging / "manifest.json")
-                    require(sha256_file(staging / "manifest.json") == item["manifestSha256"], "Modern manifest differs from lock")
-                    validate_modern_files(staging, manifest)
-                else:
-                    validate_history_directory(staging)
-                    require(sha256_file(staging / "card-search.json") == item["markerSha256"], "History marker differs from lock")
+                verify_locked(staging)
                 data.publish(staging, target)
                 installed.append(f"{kind}/{version}")
             except BaseException:

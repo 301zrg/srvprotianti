@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const {LANGUAGES, normalizeName} = require('./normalize');
+const {LANGUAGES, normalizeName, normalizeEffect, pickName} = require('./normalize');
 const {parseBanlist} = require('./banlist');
 const {splitText} = require('./text');
 const {decodeRow} = require('./search');
@@ -101,7 +101,7 @@ async function resolveSources(dataDir) {
 function rowMap(rows) {
   const map = new Map();
   for (const [id, alias, type, name, errata, atk, def, level, race, attribute, desc] of rows) {
-    map.set(id, {alias, type, name: typeof name === 'string' && name.trim() ? name : null, errata: errata === 1, stats: decodeRow({type,atk,def,level,race,attribute}), effect: normalizeName(errata===1 ? splitText(desc).activeText : desc)});
+    map.set(id, {alias, type, name: typeof name === 'string' && name.trim() ? name : null, errata: errata === 1, stats: decodeRow({type,atk,def,level,race,attribute}), desc});
   }
   return map;
 }
@@ -181,7 +181,7 @@ function buildSnapshot({modernId, historyId, modernRows, historyRows, banlist, e
     for (const language of LANGUAGES) {
       const row = fields.displayRows[language]?.get(id);
       names[language] = row?.name ?? null;
-      effects[language] = row?.effect ?? null;
+      effects[language] = row ? normalizeEffect(fields.inPool && row.errata ? splitText(row.desc).activeText : row.desc) : null;
       const variants = new Set();
       for (const source of nameSources) {
         for (const raw of fields.rawIds) {
@@ -193,7 +193,8 @@ function buildSnapshot({modernId, historyId, modernRows, historyRows, banlist, e
       norm[language] = [...variants];
     }
     const stats = LANGUAGES.map(language => fields.displayRows[language]?.get(id)?.stats).find(Boolean);
-    return {id, inPool: fields.inPool, type: fields.type, zone: classifyZone(fields.type), names, norm, effects, stats,
+    const displayNames=Object.fromEntries(LANGUAGES.map(l=>[l,pickName(names,l,id).name]));
+    return {id, displayNames, inPool: fields.inPool, type: fields.type, zone: classifyZone(fields.type), names, norm, effects, stats,
       hasErrataNotice: fields.hasErrataNotice, relatedPoolCardId: fields.relatedPoolCardId ?? null, numericOnly: Boolean(fields.numericOnly), deckEligible: (fields.type & TYPE_TOKEN) === 0, limit: fields.limit, rawIds: fields.rawIds};
   };
 

@@ -16,6 +16,8 @@ const FIXTURE = path.join(__dirname, 'tests', 'build_fixture.py');
 const PYTHON = ['python3', 'python'].find(command => spawnSync(command, ['--version']).status === 0);
 const skip = PYTHON ? false : 'python is required to build the fixtures with the real resource tool';
 const silent = {info() {}, warn() {}};
+const startedServices=[];
+test.after(()=>{for(const service of startedServices)service.close();});
 
 function run(args) {
   return spawnSync(PYTHON, args, {encoding: 'utf8'});
@@ -42,6 +44,7 @@ async function start(dataDirectory, config = {}) {
   const api = {rootDir: __dirname, config: {dataDirectory, ...config}, log: silent,
     hook: (name, handler) => { hooks[name] = handler; }, provide: (name, value) => { services[name] = value; }};
   await plugin.init(api);
+  if(services.cardSearch)startedServices.push(services.cardSearch);
   const call = async (target, method = 'GET') => {
     const url = new URL(target, 'http://localhost');
     const request = {method, url: target};
@@ -324,7 +327,7 @@ test('advanced search: AND keywords, effective text, filters, sorting and pagina
   assert.equal(detail.activeText,'old-en');assert.equal(detail.comparisonText,'new-en');
   assert.deepEqual(ids(await search({category:'monster',race:'1',attribute:'1',levelMin:'3',levelMax:'3',atkMax:'1000',poolOnly:'1'})),[1001]);
   assert.deepEqual(ids(await search({category:'monster',atkUnknown:'1',poolOnly:'1'})),[1007]);
-  assert.deepEqual(ids(await search({category:'spell',subtype:'normalSpellTrap',poolOnly:'1'})),[1002,1008]);
+  assert.deepEqual(ids(await search({category:'spell',subtype:'normalSpellTrap',poolOnly:'1'})),[1002,1008,1011]);
   assert.equal((await search({q:'1001',atkMin:'2000'})).total,0);
   for(const [key,id] of [['forbidden',1002],['limited',1001],['semi',1004],['unlimited',1005],['token',1006],['outside',2001]]){
     const r=await search({status:key,browse:'1'});assert.ok(ids(r).includes(id));assert.ok(r.results.every(c=>c.status===key));
@@ -342,4 +345,60 @@ test('advanced search: AND keywords, effective text, filters, sorting and pagina
   for(const query of ['q=a&page=0','q=a&sort=garbage','q=a&attribute=3','q=a&race=3','q=a&atkMin=200&atkMax=100','q=a&defUnknown=1&defMin=0','q=a&scope=x','q=a&status=invalid','q=a&subtype=invalid']){
     assert.equal((await call('/api/cards/search?'+query)).status,400,query);
   }
+});
+
+
+test('audited service entry, numeric fallback and English word boundaries', {skip}, async t=>{
+  const {root}=fixtureRoot();t.after(()=>cleanup(root));
+  const {call,service}=await start(path.join(root,'data'));
+  const ids=r=>r.results.map(c=>c.cardId);
+  assert.deepEqual(ids(await service.search({query:'alpha',language:'en',limit:10})),[1001]);
+  assert.equal((await service.search({query:'neverexists',language:'zh',limit:10,terms:[]})).total,0);
+  await assert.rejects(service.search({query:'',language:'zh',terms:['alpha']}),RangeError);
+  await assert.rejects(service.search({query:'a',page:0}),RangeError);
+  assert.deepEqual(ids((await call('/api/cards/search?q=7&lang=en&poolOnly=1')).body),[1011]);
+  assert.deepEqual(ids(await service.search({query:'500',scope:'all',language:'en',poolOnly:true})),[1011]);
+  assert.deepEqual(ids(await service.search({query:'end phase',scope:'effect',language:'en',poolOnly:true})),[1011]);
+  assert.equal((await service.search({query:'end',scope:'effect',language:'en',poolOnly:true})).results.some(c=>c.cardId===1004),false);
+  assert.equal((await service.search({query:'1001',scope:'name',language:'en'})).results[0].cardId,1001);
+  assert.equal((await service.search({query:'1001',scope:'all',language:'en'})).results[0].cardId,1001);
+});
+
+test('manual refresh bypasses retry backoff after the same pointer is repaired', {skip}, async t=>{
+  const {root,modernVersion}=fixtureRoot();t.after(()=>cleanup(root));
+  const file=path.join(root,'data','modern',modernVersion,'cards.en.cdb');
+  const original=fs.readFileSync(file);fs.appendFileSync(file,'bad');
+  const {service}=await start(path.join(root,'data'));
+  assert.equal(service.status().available,false);
+  fs.writeFileSync(file,original);
+  await service.refresh({force:false});assert.equal(service.status().available,false);
+  await service.refresh();assert.equal(service.status().available,true);
+  assert.equal((await service.search({query:'alpha'})).total,1);
+});
+
+test('detail singleflight coalesces aliases and fallback languages and releases failures', async t=>{
+  const {createDetailCache,getCardDetail}=require('./lib/search');
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'lookup-flight-'));t.after(()=>cleanup(dir));
+  const file=path.join(dir,'cards.cdb');fs.writeFileSync(file,'x');
+  const card={id:1,names:{en:'Name'},type:33,zone:'monster',inPool:true,limit:3,deckEligible:true,stats:{}};
+  const snapshot={id:'v1',poolVersion:'v1',catalogVersion:'modern',byRaw:new Map([[1,1],[2,1]]),cards:new Map([[1,card]]),paths:{history:{en:file}},sizes:{[file]:1}};
+  const cache=createDetailCache(2);
+  let reads=0,fail=true;
+  const reader={async readCard(){reads++;await new Promise(r=>setTimeout(r,20));if(fail)throw new Error('transient');return {type:33,atk:1000,def:1000,level:4,desc:'effect'};}};
+  const requests=()=>Array.from({length:24},(_,i)=>getCardDetail(snapshot,{reader,cache},i%2?2:1,i%2?'zh':'en'));
+  const errors=await Promise.allSettled(requests());assert.equal(reads,1);assert.ok(errors.every(x=>x.status==='rejected'));
+  fail=false;const results=await Promise.all(requests());assert.equal(reads,2);assert.equal(results[1].queriedId,2);assert.equal(results[1].textFallback,true);
+  await Promise.all(requests());assert.equal(reads,2);
+});
+
+test('worker search queue is bounded and concurrent search/detail remain usable', {skip}, async t=>{
+  const {root}=fixtureRoot();t.after(()=>cleanup(root));
+  const {service}=await start(path.join(root,'data'));
+  const requests=Array.from({length:64},()=>service.search({browse:true,sort:'name',language:'en'}));
+  const results=await Promise.allSettled(requests);
+  assert.ok(results.some(r=>r.status==='fulfilled'));
+  assert.ok(results.some(r=>r.status==='rejected'&&r.reason.code==='busy'));
+  assert.ok(results.every(r=>r.status==='fulfilled'||r.reason.code==='busy'));
+  assert.equal((await service.detail(1001,'en')).cardId,1001);
+  assert.equal((await service.search({query:'alpha'})).total,1);
 });

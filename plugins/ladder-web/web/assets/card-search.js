@@ -14,6 +14,8 @@
     en:'Normal|Effect|Fusion|Ritual|Spirit|Union|Gemini|Tuner|Synchro|Token|Quick-Play|Continuous|Equip|Field|Counter|Flip|Toon|Xyz|Pendulum|Special Summon|Link|Normal'.split('|'),
     ko:'일반|효과|융합|의식|스피릿|유니온|듀얼|튜너|싱크로|토큰|속공|지속|장착|필드|카운터|리버스|툰|엑시즈|펜듈럼|특수 소환|링크|일반'.split('|')
   };
+  const normalFilterNames={zh:['通常怪兽','通常魔法/陷阱'],ja:['通常モンスター','通常魔法・罠'],en:['Normal Monster','Normal Spell/Trap'],ko:['일반 몬스터','일반 마법/함정']};
+  const subtypeLabel=k=>k==='normal'?normalFilterNames[lang()][0]:k==='normalSpellTrap'?normalFilterNames[lang()][1]:typeNames[lang()][typeKeys.indexOf(k)];
   const raceNames={
     zh:'战士族|魔法师族|天使族|恶魔族|不死族|机械族|水族|炎族|岩石族|鸟兽族|植物族|昆虫族|雷族|龙族|兽族|兽战士族|恐龙族|鱼族|海龙族|爬虫类族|念动力族|幻神兽族|创造神族|幻龙族|电子界族|幻想魔族'.split('|'),
     ja:'戦士族|魔法使い族|天使族|悪魔族|アンデット族|機械族|水族|炎族|岩石族|鳥獣族|植物族|昆虫族|雷族|ドラゴン族|獣族|獣戦士族|恐竜族|魚族|海竜族|爬虫類族|サイキック族|幻神獣族|創造神族|幻竜族|サイバース族|幻想魔族'.split('|'),
@@ -67,7 +69,7 @@
     const any=[['',l[37]]],options=(keys,labels)=>keys.map((k,i)=>[k,labels[i]]);
     select(grid,'scope',l[25],options(['name','effect','all'],l.slice(26,29)),'name');
     const category=select(grid,'category',l[29],[...any,...options(['monster','spell','trap'],l.slice(56,59))]);
-    const subtype=select(grid,'subtype',l[30],[...any,...options(typeKeys,typeNames[lang()])]);
+    const subtype=select(grid,'subtype',l[30],[...any,...typeKeys.map(k=>[k,subtypeLabel(k)])]);
     const attr=select(grid,'attribute',l[31],[...any,...attrNames[lang()].map((name,i)=>[String(2**i),name])]);
     const race=select(grid,'race',l[32],[...any,...raceNames[lang()].map((name,i)=>[String(2**i),name])]);
     function range(key,label,max,unknown){
@@ -98,7 +100,7 @@
     function syncFilters(){
       const cat=category.value,old=subtype.value;
       const allowed=cat==='monster'?typeKeys.filter((_,i)=>i<=9||(i>=15&&i<=20)):cat==='spell'?['normalSpellTrap','ritual','quickplay','continuous','equip','field']:cat==='trap'?['normalSpellTrap','continuous','counter']:typeKeys;
-      subtype.replaceChildren();for(const [value,label] of [...any,...allowed.map(k=>[k,typeNames[lang()][typeKeys.indexOf(k)]])]){const o=el('option',label);o.value=value;subtype.append(o);}
+      subtype.replaceChildren();for(const [value,label] of [...any,...allowed.map(k=>[k,subtypeLabel(k)])]){const o=el('option',label);o.value=value;subtype.append(o);}
       subtype.value=allowed.includes(old)?old:'';
       const disable=cat==='spell'||cat==='trap';
       for(const n of [attr,race]){n.disabled=disable;if(disable)n.value='';}
@@ -117,7 +119,8 @@
         const card=await request('/api/cards/'+id+'?lang='+language,detailController.signal);if(!d.open||token!==detailEpoch)return;
         detail.replaceChildren();const back=button(l[22],'card-search-back');back.addEventListener('click',()=>{clearDetail();results.querySelector('button')?.focus();});
         const title=el('h3',card.name),meta=el('div',null,'card-search-meta');meta.append(el('span',String(card.cardId)),statusTag(card));
-        const copy=button(l[51],'card-search-copy');copy.addEventListener('click',async()=>{copy.textContent=await copyId(String(card.queriedId||card.cardId))?l[52]:l[53];});meta.append(copy);
+        const copy=button(l[51],'card-search-copy');let copyTimer;
+        copy.addEventListener('click',async()=>{clearTimeout(copyTimer);copy.disabled=true;copy.textContent=await copyId(String(card.queriedId||card.cardId))?l[52]:l[53];copy.disabled=false;copyTimer=setTimeout(()=>{if(copy.isConnected)copy.textContent=l[51];},1500);});meta.append(copy);
         if(card.queriedId&&card.queriedId!==card.cardId)meta.append(el('small','#'+card.queriedId));
         const body=el('div',null,'card-search-info'),image=el('a',null,'card-search-image');
         image.href='https://ygocdb.com/card/'+(card.queriedId||card.cardId);image.target='_blank';image.rel='noopener noreferrer';image.setAttribute('aria-label',l[62]+' '+card.name);
@@ -141,7 +144,7 @@
         if(global.SrvproCardImages)dispose=global.SrvproCardImages.mount(image,{cardId:card.queriedId||card.cardId,language});
       }catch(error){if(error.name!=='AbortError'&&token===detailEpoch&&d.open){detail.replaceChildren(el('p',l[7]));const back=button(l[22]);back.addEventListener('click',clearDetail);detail.append(back);}}
     }
-    async function search(target=1,browse=true){
+    async function search(target=1,browse=true,explicit=false){
       clearSearch();const q=input.value.trim(),token=epoch,language=lang();page=target;
       if(!q&&!browse){message.textContent=l[23];return;}
       if([...q].length>64||!form.reportValidity()){message.textContent=l[60];return;}
@@ -162,7 +165,7 @@
           item.append(line,summary);item.addEventListener('click',()=>showCard(card.queriedId||card.cardId));results.append(item);
         }
         pager.hidden=totalPages<=1;pageLabel.textContent=page+' / '+totalPages;pageNo.max=String(Math.max(totalPages,1));pageNo.value=String(page);prev.disabled=page<=1;next.disabled=page>=totalPages;
-        if(data.total===1)showCard(data.results[0].queriedId||data.results[0].cardId);
+        if(data.total===1&&(explicit||!global.matchMedia('(max-width: 640px)').matches))showCard(data.results[0].queriedId||data.results[0].cardId);
       }catch(error){if(error.name!=='AbortError'&&token===epoch&&d.open)message.textContent=error.status===400?l[60]:l[7];}
     }
     const hasFilters=()=>Object.entries(controls).some(([k,n])=>!['scope','sort','order'].includes(k)&&!n.disabled&&(n.type==='checkbox'?n.checked:n.value!==''));
@@ -173,7 +176,7 @@
     input.addEventListener('input',()=>{if(composing)return;clearSearch();timer=setTimeout(()=>search(1,Boolean(input.value.trim())||hasFilters()),250);});
     only.addEventListener('change',()=>{if(only.checked&&status.value==='outside')status.value='';search();});
     form.addEventListener('change',e=>{if(e.target===only||e.target===input)return;if(e.target===status&&status.value==='outside')only.checked=false;syncFilters();search();});
-    form.addEventListener('submit',e=>{e.preventDefault();if(!composing)search();});
+    form.addEventListener('submit',e=>{e.preventDefault();if(!composing)search(1,true,true);});
     reset.addEventListener('click',()=>{only.checked=true;for(const n of Object.values(controls)){if(n.type==='checkbox')n.checked=false;else n.value='';}controls.scope.value='name';sort.value='relevance';order.value='asc';syncFilters();search(1,Boolean(input.value.trim())||hasFilters());});
     close.addEventListener('click',()=>d.close());
     d.addEventListener('close',()=>{clearSearch();d.remove();dialog=null;if(previous?.isConnected)previous.focus();});

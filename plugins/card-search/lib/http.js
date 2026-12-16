@@ -1,7 +1,6 @@
 'use strict';
 
 const {LANGUAGES, parseCardId} = require('./normalize');
-const {searchCards, getCardDetail} = require('./search');
 const {parseOptions} = require('./query');
 
 const JSON_HEADERS = {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'};
@@ -26,8 +25,7 @@ function readParams(request, url) {
   return {...(url.query || {})};
 }
 
-function createHandler({manager, reader, cache, log}) {
-  const unavailable = response => send(response, 503, {error: 'card_pool_unavailable', reason: manager.status().error?.code ?? null});
+function createHandler({service, log}) {
 
   return async function handle(request, response, url) {
     const detailMatch = /^\/api\/cards\/([^/]+)$/.exec(url.pathname || '');
@@ -45,29 +43,23 @@ function createHandler({manager, reader, cache, log}) {
       }
       const language = LANGUAGES.includes(params.lang) ? params.lang : 'zh';
       if (isSearch) {
-        let options;
-        try {options = parseOptions(params);} catch(error) {if(error instanceof RangeError) {send(response,400,{error:'invalid_query'});return true;} throw error;}
-        const poolOnly = params.poolOnly === '1';
-        const limit = /^\d{1,3}$/.test(params.limit ?? '') && Number(params.limit) >= 1 && Number(params.limit) <= 20 ? Number(params.limit) : 10;
-        const snapshot = manager.snapshot();
-        if (!snapshot) { unavailable(response); return true; }
         try {
-          send(response, 200, searchCards(snapshot, {...options, language, poolOnly, limit}));
-        } catch (error) {
-          if (error instanceof RangeError) send(response, 400, {error: 'invalid_query'});
+          const options=parseOptions(params);
+          send(response,200,await service.search(options));
+        }catch(error){
+          if(error instanceof RangeError)send(response,400,{error:'invalid_query'});
           else throw error;
         }
         return true;
       }
       const id = parseCardId(detailMatch[1]);
       if (id === null) { send(response, 400, {error: 'invalid_card_id'}); return true; }
-      const snapshot = manager.snapshot();
-      if (!snapshot) { unavailable(response); return true; }
-      const detail = await getCardDetail(snapshot, {reader, cache}, id, language);
+      const detail = await service.detail(id,language);
       if (!detail) send(response, 404, {error: 'card_not_found', localOnly: true});
       else send(response, 200, detail);
     } catch (error) {
-      if (error.code === 'busy') send(response, 503, {error: 'card_search_busy'}, {'Retry-After': '1'});
+      if (error.code==='card_pool_unavailable') send(response,503,{error:'card_pool_unavailable',reason:error.reason??null});
+      else if (error.code === 'busy') send(response, 503, {error: 'card_search_busy'}, {'Retry-After': '1'});
       else if (['timeout', 'sqlite_unavailable', 'verification_failed', 'reader_failed', 'spawn_failed', 'output_too_large',
         'resource_changed', 'ENOENT'].includes(error.code)) {
         log.warn({err: error}, 'Card search resource read failed');

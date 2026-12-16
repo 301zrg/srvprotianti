@@ -32,4 +32,21 @@ function pickName(names, language, fallbackId) {
   return {name: String(fallbackId), nameLanguage: null};
 }
 
-module.exports = {LANGUAGES, UINT32_MAX, MAX_QUERY_CODE_POINTS, normalizeName, parseCardId, validQueryText, pickName};
+// Effect text keeps word boundaries. Name search retains its existing loose matching.
+function normalizeEffect(value) {
+  return String(value ?? '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim();
+}
+function effectMatches(text, term, language) {
+  const normalized=normalizeEffect(term);
+  if (!normalized) return false;
+  if (/^\d+$/u.test(normalized)) {
+    let at=text.indexOf(normalized);
+    while(at>=0){if(!/\d/.test(text[at-1]||'')&&!/\d/.test(text[at+normalized.length]||''))return true;at=text.indexOf(normalized,at+1);}
+    return false;
+  }
+  if (language==='en' || /^[a-z0-9 ]+$/u.test(normalized)) {
+    return (' '+text+' ').includes(' '+normalized+' ');
+  }
+  return text.includes(normalized);
+}
+module.exports = {normalizeEffect, effectMatches, LANGUAGES, UINT32_MAX, MAX_QUERY_CODE_POINTS, normalizeName, parseCardId, validQueryText, pickName};

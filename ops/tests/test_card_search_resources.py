@@ -247,6 +247,30 @@ class ResourceTests(unittest.TestCase):
             csr.install_baseline(csr.DataDirectory(self.root / "fresh2"), versions, checkout)
         self.assertEqual(list((self.root / "fresh2" / "modern").glob("*")), [])
 
+    def test_prune_negative_keep_refused(self):
+        modern = self.modern("m1")
+        with self.assertRaises(csr.CardSearchError):
+            csr.prune(self.data, -1)
+        self.assertTrue(self.data.modern_dir(modern).is_dir())
+
+    def test_baseline_existing_version_reverified_without_source_copy(self):
+        modern = self.modern("m1")
+        revision = self.history()
+        entries = {"modern": csr.describe(self.data, "modern", modern), "history": csr.describe(self.data, "history", revision)}
+        versions = self.root / "versions.json"
+        versions.write_text(json.dumps({"cardSearchSource":{"directory":"card-search"}, "cardSearch":{"format":1, **entries}}))
+        absent_checkout = self.root / "absent-checkout"
+        installed = csr.install_baseline(self.data, versions, absent_checkout)
+        self.assertEqual(installed["installed"], [])
+        file = self.data.modern_dir(modern) / "cards.en.cdb"
+        original = file.read_bytes()
+        file.write_bytes(original + b"x")
+        pointer_before = self.data.active_path.read_bytes()
+        with self.assertRaises(csr.CardSearchError):
+            csr.install_baseline(self.data, versions, absent_checkout)
+        self.assertEqual(file.read_bytes(), original + b"x")
+        self.assertEqual(self.data.active_path.read_bytes(), pointer_before)
+
     def test_banlist_parser_uses_the_named_section_not_the_first_one(self):
         text = "!2010.9.1\n1 3\n!2011.3.1\n2 0\n3 1\n# c\n!2011.9.1\n4 2\n"
         self.assertEqual(csr.parse_banlist(text, "2011.3.1"), {2: 0, 3: 1})

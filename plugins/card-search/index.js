@@ -4,7 +4,7 @@ const path = require('path');
 const {createReader} = require('./lib/reader');
 const {createManager} = require('./lib/manager');
 const {createHandler} = require('./lib/http');
-const {createDetailCache, searchCards, getCardDetail} = require('./lib/search');
+const {createWorkerService} = require('./lib/worker-service');
 
 const integer = (value, fallback, min, max) => Number.isInteger(value) && value >= min && value <= max ? value : fallback;
 
@@ -30,30 +30,16 @@ module.exports.init = async api => {
     return;
   }
   const dataDir = path.resolve(api.rootDir, config.dataDirectory);
-  const reader = createReader({
-    maxConcurrent: config.maxConcurrentReads, maxQueued: config.maxQueuedReads,
-    detailTimeoutMs: config.readTimeoutMs, indexTimeoutMs: config.indexTimeoutMs
-  });
-  const manager = createManager({dataDir, reader, log: api.log, intervalMs: config.reloadIntervalSeconds * 1000});
-  const cache = createDetailCache(config.detailCacheEntries);
-  api.hook('http_request', createHandler({manager, reader, cache, log: api.log}));
-  api.provide('cardSearch', {
-    status: () => manager.status(),
-    refresh: () => manager.refresh(),
-    search: options => {
-      const snapshot = manager.snapshot();
-      if (!snapshot) throw Object.assign(new Error('card_pool_unavailable'), {code: 'card_pool_unavailable'});
-      return searchCards(snapshot, options);
-    },
-    detail: async (id, language) => {
-      const snapshot = manager.snapshot();
-      if (!snapshot) throw Object.assign(new Error('card_pool_unavailable'), {code: 'card_pool_unavailable'});
-      return getCardDetail(snapshot, {reader, cache}, id, language);
-    }
-  });
-  // A missing or broken resource set must not stop the game server: the API answers 503.
-  await Promise.race([manager.refresh(), new Promise(resolve => setTimeout(resolve, 15000).unref())]);
-  manager.start();
+  const service=createWorkerService({dataDir,config,log:api.log});
+  api.hook('http_request',createHandler({service,log:api.log}));
+  api.provide('cardSearch',service);
+  // Startup can proceed even if lookup resources are missing or slow.
+  let timer;
+  try{
+    await Promise.race([service.refresh({force:false}),new Promise(resolve=>{timer=setTimeout(resolve,15000);timer.unref();})]);
+  }catch(error){api.log.warn({err:error},'Card search startup unavailable');}
+  finally{clearTimeout(timer);}
+
 };
 
 module.exports._test = {normalizeConfig, createManager, createReader};

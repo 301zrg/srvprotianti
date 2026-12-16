@@ -1,6 +1,6 @@
 'use strict';
 
-const {normalizeName, parseCardId, validQueryText} = require('./normalize');
+const {LANGUAGES, normalizeName, validQueryText} = require('./normalize');
 const SUBTYPES = {normal:0x10,effect:0x20,fusion:0x40,ritual:0x80,spirit:0x200,union:0x400,gemini:0x800,tuner:0x1000,synchro:0x2000,token:0x4000,quickplay:0x10000,continuous:0x20000,equip:0x40000,field:0x80000,counter:0x100000,flip:0x200000,toon:0x400000,xyz:0x800000,pendulum:0x1000000,specialSummon:0x2000000,link:0x4000000,normalSpellTrap:0};
 const CATEGORIES = {monster:1,spell:2,trap:4};
 const STATUSES = ['forbidden','limited','semi','unlimited','outside','token'];
@@ -8,7 +8,20 @@ const SORTS = ['relevance','id','name','atk','def','level','status'];
 function status(card) {
   return !card.inPool ? 'outside' : !card.deckEligible ? 'token' : STATUSES[card.limit];
 }
-function parseOptions(params) {
+// Accept HTTP strings and typed service options through the same validator.
+function parseOptions(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new RangeError('invalid_query');
+  const params=Object.create(null);
+  for (const [key,value] of Object.entries(input)) {
+    if (key==='terms' || key==='effectTerms') continue; // never trust caller-derived terms
+    if (value===undefined) continue;
+    if (typeof value==='boolean') params[key]=value?'1':'0';
+    else if (typeof value==='number' && Number.isSafeInteger(value)) params[key]=String(value);
+    else if (typeof value==='string') params[key]=value;
+    else throw new RangeError('invalid_query');
+  }
+  if (params.q===undefined) params.q=params.query;
+  if (params.lang===undefined) params.lang=params.language;
   const bad = () => {throw new RangeError('invalid_query');};
   const enumValue = (key, choices, fallback) => {
     if (params[key] == null || params[key] === '') return fallback;
@@ -22,6 +35,10 @@ function parseOptions(params) {
     return Number(value);
   };
   const result = {
+    language:LANGUAGES.includes(params.lang)?params.lang:'zh',
+    poolOnly:params.poolOnly==='1',
+    limit:/^\d{1,3}$/.test(params.limit??'')&&Number(params.limit)>=1&&Number(params.limit)<=20?Number(params.limit):10,
+    browse:params.browse==='1',
     scope:enumValue('scope',['name','effect','all'],'name'),
     category:enumValue('category',Object.keys(CATEGORIES),undefined),
     subtype:enumValue('subtype',Object.keys(SUBTYPES),undefined),
@@ -43,11 +60,12 @@ function parseOptions(params) {
   if(typeof raw!=='string') bad();
   const query = raw.trim() === '' ? '' : validQueryText(raw);
   if(query===null || (query && !normalizeName(query))) bad();
-  const terms = query.split(/\s+/u).map(normalizeName).filter(Boolean);
+  const effectTerms = query.split(/\s+/u).filter(term=>normalizeName(term));
+  const terms = effectTerms.map(normalizeName);
   if(terms.length>8) bad();
   const filters = ['category','subtype','status','attribute','race','atkMin','atkMax','defMin','defMax','levelMin','levelMax'].some(k=>result[k]!==undefined) || result.atkUnknown || result.defUnknown;
   if (!query && !filters && params.browse !== '1') bad();
-  return {...result, query, terms};
+  return {...result, query, terms, effectTerms};
 }
 function matchesFilters(card,o) {
   if(o.category && !(card.type & CATEGORIES[o.category])) return false;
@@ -64,8 +82,10 @@ function matchesFilters(card,o) {
   }
   return true;
 }
+const collators = new Map();
 function compareMatches(o, language, nameOf) {
-  const collator = new Intl.Collator(language,{numeric:true,sensitivity:'base'});
+  if(o.sort==='name'&&!collators.has(language)) collators.set(language,new Intl.Collator(language,{numeric:true,sensitivity:'base'}));
+  const collator=o.sort==='name'?collators.get(language):null;
   const tie = (a,b) => a.rank-b.rank || Number(b.card.inPool)-Number(a.card.inPool) || a.card.id-b.card.id;
   const dir=o.order==='desc'?-1:1;
   return (a,b)=>{

@@ -29,16 +29,21 @@ NAMES = {  # id -> (zh, ja, en, ko)
     1008: ("旧名称卡", "旧名称", "Old Name Card", "옛 이름"),
     1009: ("普通卡", "普通", "Plain Card", "일반"),
     1010: ("规则同名卡", "ルール上同名", "Rule-name Card", "룰상 같은 이름"),
+    1011: ("7", "7", "7", "7"),
 }
 POOL = {1001: dict(type=0x21, atk=1000, level=3), 1002: dict(type=0x2), 1003: dict(type=0x21, alias=1001, atk=1000, level=3),
         1004: dict(type=0x4), 1005: dict(type=0x11, atk=2500, level=7), 1006: dict(type=0x4011, atk=0, level=1),
-        1007: dict(type=0x41, atk=-2, level=8), 1008: dict(type=0x2), 1009: dict(type=0x21, atk=800, level=4), 1010: dict(type=0x21, alias=1001, atk=1800, level=4)}
+        1007: dict(type=0x41, atk=-2, level=8), 1008: dict(type=0x2), 1009: dict(type=0x21, atk=800, level=4), 1010: dict(type=0x21, alias=1001, atk=1800, level=4), 1011: dict(type=0x2)}
 LANGS = csr.LANGS
 
 
 def hist_desc(code, lang):
     if code == 1001:
         return f"【1103 X】\nold-{lang}\n{SEP}\n【2016 Y】\nnew-{lang}"
+    if code == 1011 and lang == "en":
+        return "During the End Phase, gain 500 LP."
+    if code == 1004 and lang == "en":
+        return "Send this card to the Graveyard during the Standby Phase."
     return f"history text {code} {lang}"
 
 

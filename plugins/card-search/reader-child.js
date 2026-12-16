@@ -16,8 +16,7 @@ function open(filename) {
   try {
     ({DatabaseSync} = require('node:sqlite'));
   } catch (error) {
-    console.error('node:sqlite is unavailable in this Node.js runtime');
-    process.exit(2);
+    throw Object.assign(new Error('node:sqlite is unavailable in this Node.js runtime'),{code:'sqlite_unavailable'});
   }
   return new DatabaseSync(filename, {readOnly: true});
 }
@@ -27,26 +26,33 @@ function fail(code, message) {
   process.exit(code);
 }
 
-function indexMode(specText) {
-  const spec = JSON.parse(specText);
+function readIndex(spec) {
+  let total=0;
+  if(!Array.isArray(spec.files)||spec.files.length!==8)throw Object.assign(new Error('invalid index spec'),{code:'verification_failed'});
+  for(const file of spec.files){
+    if(!Number.isSafeInteger(file.bytes)||file.bytes<0)throw Object.assign(new Error('invalid file size'),{code:'verification_failed'});
+    total+=file.bytes;
+  }
+  if(total>256*1024*1024)throw Object.assign(new Error('index resources exceed 256 MiB'),{code:'verification_failed'});
   const files = {};
   for (const file of spec.files) {
     const stat = fs.statSync(file.path);
-    if (stat.size !== file.bytes) fail(3, `Size mismatch: ${file.key}`);
+    if (stat.size !== file.bytes) throw Object.assign(new Error(`Size mismatch: ${file.key}`),{code:'verification_failed'});
     const hash = crypto.createHash('sha256').update(fs.readFileSync(file.path)).digest('hex');
-    if (hash !== file.sha256) fail(3, `SHA-256 mismatch: ${file.key}`);
+    if (hash !== file.sha256) throw Object.assign(new Error(`SHA-256 mismatch: ${file.key}`),{code:'verification_failed'});
     const db = open(file.path);
     try {
       const rows = db.prepare(
         'SELECT d.id AS id, d.alias AS alias, d.type AS type, t.name AS name, d.atk,d.def,d.level,d.race,d.attribute,t.desc, ' +
         "CASE WHEN (t.desc LIKE '【1103%' OR t.desc LIKE '[1103%') AND INSTR(t.desc, ?) > 0 THEN 1 ELSE 0 END AS errata " +
-        'FROM datas d LEFT JOIN texts t ON t.id = d.id').all(SEPARATOR);
-      files[file.key] = rows.map(row => [row.id, row.alias, row.type, row.name, row.errata, row.atk, row.def, row.level, row.race, row.attribute, row.desc]);
+        'FROM datas d LEFT JOIN texts t ON t.id = d.id').iterate(SEPARATOR);
+      files[file.key] = [];
+      for (const row of rows) files[file.key].push([row.id, row.alias, row.type, row.name, row.errata, row.atk, row.def, row.level, row.race, row.attribute, row.desc]);
     } finally {
       db.close();
     }
   }
-  process.stdout.write(JSON.stringify({files}));
+  return {files};
 }
 
 function cardMode(filename, idText) {
@@ -63,11 +69,13 @@ function cardMode(filename, idText) {
   }
 }
 
-try {
+if (require.main===module) try {
   const [mode, first, second] = process.argv.slice(2);
-  if (mode === 'index') indexMode(first);
+  if (mode === 'index') process.stdout.write(JSON.stringify(readIndex(JSON.parse(first))));
   else if (mode === 'card') cardMode(first, second);
   else fail(1, 'Usage: reader-child.js index <spec> | card <file> <id>');
 } catch (error) {
-  fail(1, String(error && error.message || error));
+  fail(error.code==='sqlite_unavailable'?2:error.code==='verification_failed'?3:1, String(error && error.message || error));
 }
+
+module.exports={readIndex};

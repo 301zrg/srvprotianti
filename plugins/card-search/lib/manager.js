@@ -6,7 +6,7 @@ const {loadSnapshot} = require('./snapshot');
 
 // Holds the one active, immutable snapshot. A new pointer is loaded in the background
 // and swapped in as a whole only after it fully verified; any failure keeps the old one.
-function createManager({dataDir, reader, log, intervalMs = 30000, retryMs = 300000, load = loadSnapshot}) {
+function createManager({dataDir, reader, log, intervalMs = 30000, retryMs = 300000, load = loadSnapshot, onStatus = () => {}}) {
   let snapshot = null;
   let lastError = null;
   let loading = null;
@@ -18,14 +18,14 @@ function createManager({dataDir, reader, log, intervalMs = 30000, retryMs = 3000
     return `${pointer?.modern?.current}|${pointer?.history?.current}`;
   };
 
-  const refresh = () => {
+  const refresh = ({force=false}={}) => {
     if (loading) return loading;
     loading = (async () => {
       let signature = null;
       try {
         signature = await peekSignature();
         if (snapshot && snapshot.pointerSignature === signature) { lastError = null; return; }
-        if (failed && failed.signature === signature && Date.now() - failed.at < retryMs) return;
+        if (!force && failed && failed.signature === signature && Date.now() - failed.at < retryMs) return;
         const next = await load(dataDir, reader);
         snapshot = next;
         lastError = null;
@@ -38,11 +38,13 @@ function createManager({dataDir, reader, log, intervalMs = 30000, retryMs = 3000
         log.warn({err: error, kept: snapshot ? snapshot.id : null}, 'Card search snapshot could not be loaded');
       } finally {
         loading = null;
+        onStatus(status());
       }
     })();
     return loading;
   };
 
+  const status=()=>({available:Boolean(snapshot),error:lastError,catalogVersion:snapshot?.catalogVersion??null,poolVersion:snapshot?.poolVersion??null,loadedAt:snapshot?.loadedAt??null,stats:snapshot?.stats??null});
   return {
     refresh,
     start() {
@@ -52,9 +54,7 @@ function createManager({dataDir, reader, log, intervalMs = 30000, retryMs = 3000
     },
     stop() { if (timer) clearInterval(timer); timer = null; },
     snapshot: () => snapshot,
-    status: () => ({available: Boolean(snapshot), error: lastError,
-      catalogVersion: snapshot?.catalogVersion ?? null, poolVersion: snapshot?.poolVersion ?? null,
-      loadedAt: snapshot?.loadedAt ?? null, stats: snapshot?.stats ?? null})
+    status
   };
 }
 
