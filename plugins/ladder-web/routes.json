@@ -8,5 +8,6 @@
   "/deck-stats.html": "web/deck-stats.html",
   "/player-stats.html": "web/player-stats.html",
   "/usage-stats.html": "web/usage-stats.html",
-  "/deck-detail.html": "web/deck-detail.html"
+  "/deck-detail.html": "web/deck-detail.html",
+  "/rulings.html": "web/rulings.html"
 }

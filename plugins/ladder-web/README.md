@@ -56,7 +56,11 @@ analytics 模块正常加载但不提供服务，此时本插件记录缺失服�
 
 ## 四语查卡
 
-官网八页通过共享导航、card-search.js/css 访问独立 card-search 插件；只在浏览器启用，不扩展桌面桥接。详见 [查卡插件](../card-search/README.md)。缺库、空结果和请求失败均在弹窗内处理，不阻塞原有页面。
+官网九页通过共享导航、card-search.js/css 访问独立 card-search 插件；只在浏览器启用，不扩展桌面桥接。详见 [查卡插件](../card-search/README.md)。缺库、空结果和请求失败均在弹窗内处理，不阻塞原有页面。
+
+## 四语旧裁定
+
+固定 GET /rulings.html 与五个 JSON 入口，限制每文件 5 MiB；按需读取、ETag 元数据缓存、浏览器搜索，不常驻裁定索引。内容与生成器见 [裁定维护](rulings/README.md)。桌面仅同步裁定，不加载查卡资源。
 
 ## 常见修改与验证
 
