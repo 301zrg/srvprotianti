@@ -54,6 +54,13 @@ analytics 模块正常加载但不提供服务，此时本插件记录缺失服�
 - API 参数/字段/统计分母变化更新公共契约；页面交互变化只更新页面专题。
   普通样式修复不追加全局交接记录。
 
+## 规则查询预留（尚未开放）
+
+- 固定 GET `/rulings.html` 已注册，不增加公共导航。HTML 每请求读取，`Cache-Control: no-cache`。
+- 仅固定 `/assets/rulings-manifest.json`、`/assets/rulings-{zh,en,ja,ko}.json` 可读取 JSON；每个最多 5 MiB，有效 JSON 才返回 200，缺失 404、不可读/损坏/超限 503。成功响应要求重新验证，失败不缓存。其他 JSON 不开放。
+- 发布数据时先校验 JSON/SHA，写同盘临时文件后替换，失败保留旧文件；先完成各语言制品再更新 manifest。将来消费端核对 content revision，避免多文件更新期间混用；本次无数据 schema 或正式 UI。JS/CSS 沿用已有资产路径。
+- 查卡 UI 未来可用既有 JS/CSS 静态资产通道；独立 card-search 插件/API 另验收，不在本插件伪造查询或开放任意 API。桌面助手规则页可走签名静态包，不依赖远程 API。
+
 ## 常见修改与验证
 
 ### 网页版 YGOPRO 地址配置与上传

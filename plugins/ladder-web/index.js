@@ -7,6 +7,14 @@ const assetContentTypes = {
   '.js': 'application/javascript; charset=utf-8'
 };
 
+// Only these public ruling snapshots may be served as JSON. Other assets
+// retain their existing CSS/JS allowlist.
+const rulingAssets = new Set([
+  'rulings-manifest.json', 'rulings-zh.json', 'rulings-en.json',
+  'rulings-ja.json', 'rulings-ko.json'
+]);
+const rulingAssetLimit = 5 * 1024 * 1024;
+
 const json = (response, value) => {
   response.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
   response.end(JSON.stringify(value));
@@ -144,21 +152,52 @@ module.exports.init = api => {
       try { requested = decodeURIComponent(url.pathname.slice('/assets/'.length)); }
       catch (error) { requested = ''; }
       const filename = path.basename(requested);
-      const contentType = assetContentTypes[path.extname(filename).toLowerCase()];
+      const rulingAsset = rulingAssets.has(filename);
+      const contentType = rulingAsset ? 'application/json; charset=utf-8' : assetContentTypes[path.extname(filename).toLowerCase()];
       if (!filename || filename !== requested || !contentType) {
         response.writeHead(400, {'Content-Type': 'text/plain; charset=utf-8'});
         response.end('Bad asset filename.');
         return true;
       }
       try {
-        const contents = await fs.promises.readFile(path.join(assetRoot, filename));
+        const assetPath = path.join(assetRoot, filename);
+        let contents;
+        if (rulingAsset) {
+          // Read one bounded snapshot from a single handle, even during replacement.
+          const handle = await fs.promises.open(assetPath, 'r');
+          try {
+            const size = (await handle.stat()).size;
+            if (size > rulingAssetLimit) throw new Error('Oversized ruling asset');
+            const buffer = Buffer.alloc(size + 1);
+            let read = 0;
+            while (read < buffer.length) {
+              const result = await handle.read(buffer, read, buffer.length - read, read);
+              if (!result.bytesRead) break;
+              read += result.bytesRead;
+            }
+            if (read !== size) throw new Error('Ruling asset changed while reading');
+            contents = buffer.subarray(0, read);
+            JSON.parse(contents.toString('utf8'));
+          } finally {
+            await handle.close();
+          }
+        } else {
+          contents = await fs.promises.readFile(assetPath);
+        }
         const headers = {'Content-Type': contentType};
+        if (rulingAsset) headers['Cache-Control'] = 'no-cache';
         if (filename === 'web-client-config.js') headers['Cache-Control'] = 'no-store';
         response.writeHead(200, headers);
         response.end(contents);
       } catch (error) {
-        response.writeHead(404, {'Content-Type': 'text/plain; charset=utf-8'});
-        response.end('Asset not found.');
+        if (rulingAsset) {
+          const missing = error.code === 'ENOENT';
+          response.writeHead(missing ? 404 : 503, {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'});
+          response.end(JSON.stringify({error: missing ? 'rulings_not_found' : 'rulings_unavailable'}));
+        } else {
+          response.writeHead(404, {'Content-Type': 'text/plain; charset=utf-8'});
+          response.end('Asset not found.');
+        }
       }
       return true;
     }
@@ -228,7 +267,9 @@ module.exports.init = api => {
         // Read first so a missing/misconfigured file can still return a clean
         // 404 instead of attempting to replace headers already sent as 200.
         const contents = await fs.promises.readFile(filename);
-        response.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'});
+        const headers = {'Content-Type': 'text/html; charset=utf-8'};
+        if (url.pathname === '/rulings.html') headers['Cache-Control'] = 'no-cache';
+        response.writeHead(200, headers);
         response.end(contents);
       } catch (error) {
         response.writeHead(404, {'Content-Type': 'text/plain; charset=utf-8'});
