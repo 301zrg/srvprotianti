@@ -4,6 +4,12 @@
 这样玩家现有卡组和录像的 IndexedDB仍归原网站，网页静态托管不必搬到游戏机。
 网站 Origin 真正变化时需要通知玩家在旧站导出、在新站导入；服务端备份不能迁移浏览器本地存储。
 
+## 查卡恢复
+
+按旧服实际生效的服务端提交和[资源锁](card-search-resources.md)提前制作发布包。独立核对 engine.oldRulings、引擎 CDB 与生产回执，查卡 v7 锁不能证明规则引擎已同步。玩家库和录像沿用联合备份流程，勿用旧机 data 覆盖查卡资源。
+
+在解包后的 application 下运行 `python ops/scripts/ops.py card-search-check --application . --versions ops/versions.json`（Linux 用 python3）。默认插件启用并读取插件目录下的 data。启动后从本机和公网分别 GET `/api/cards/search?q=89631139&poolOnly=1` 和 `/api/cards/89631139?lang=zh`，核对 HTTP 200、cardId、catalogVersion、poolVersion 和历史卡文。仅公网失败时检查新版 Nginx GET 白名单。
+
 ## 地址和责任表
 
 | 项目/组件 | 输入 | 修改方式 |

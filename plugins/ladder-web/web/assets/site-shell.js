@@ -14,13 +14,14 @@
     {id: 'ladder', path: '/ladder.html'},
     {id: 'deckStats', path: '/deck-stats.html'},
     {id: 'playerStats', path: '/player-stats.html'},
-    {id: 'usageStats', path: '/usage-stats.html', aliases: ['/deck-detail.html']}
+    {id: 'usageStats', path: '/usage-stats.html', aliases: ['/deck-detail.html']},
+    {id: 'rulings', path: '/rulings.html'}
   ];
   var NAV_TEXT = {
-    zh: {intro: '使用介绍', rooms: '房间列表', replays: '录像下载', ladder: '天梯排行', deckStats: '卡组胜率', playerStats: '玩家战绩', usageStats: '使用率', language: '语言', navigation: '主导航'},
-    ja: {intro: '使用説明', rooms: 'ルーム一覧', replays: 'リプレイ', ladder: 'ランキング', deckStats: 'デッキ勝率', playerStats: 'プレイヤー戦績', usageStats: '使用率', language: '言語', navigation: 'メインナビゲーション'},
-    en: {intro: 'Usage Guide', rooms: 'Rooms', replays: 'Replays', ladder: 'Ladder', deckStats: 'Deck Rates', playerStats: 'Player Stats', usageStats: 'Usage', language: 'Language', navigation: 'Primary navigation'},
-    ko: {intro: '사용 가이드', rooms: '룸 목록', replays: '리플레이', ladder: '랭킹', deckStats: '덱 승률', playerStats: '플레이어 전적', usageStats: '사용률', language: '언어', navigation: '주 탐색'}
+    zh: {intro: '使用介绍', rooms: '房间列表', replays: '录像下载', ladder: '天梯排行', deckStats: '卡组胜率', playerStats: '玩家战绩', usageStats: '使用率', rulings: '旧裁定', language: '语言', navigation: '主导航'},
+    ja: {intro: '使用説明', rooms: 'ルーム一覧', replays: 'リプレイ', ladder: 'ランキング', deckStats: 'デッキ勝率', playerStats: 'プレイヤー戦績', usageStats: '使用率', rulings: '旧裁定', language: '言語', navigation: 'メインナビゲーション'},
+    en: {intro: 'Usage Guide', rooms: 'Rooms', replays: 'Replays', ladder: 'Ladder', deckStats: 'Deck Rates', playerStats: 'Player Stats', usageStats: 'Usage', rulings: 'Rulings', language: 'Language', navigation: 'Primary navigation'},
+    ko: {intro: '사용 가이드', rooms: '룸 목록', replays: '리플레이', ladder: '랭킹', deckStats: '덱 승률', playerStats: '플레이어 전적', usageStats: '사용률', rulings: '옛 재정', language: '언어', navigation: '주 탐색'}
   };
   var ENTRY_TEXT = {
     zh: {ladder:'一键匹配', home:'开始游戏', 'deck-editor':'卡组编辑', 'replay-list':'查看录像', regular:'网页联机', match:'点击匹配', settings:'设置', username:'账号', password:'密码', remember:'记住密码', save:'保存', clear:'清除已保存账号', close:'关闭', self:'查询自己', ranking:'查询我的天梯排行', stats:'查询我的玩家战绩', note:'账号默认保存；未勾选记住密码时，密码仅在当前标签页保留。', saved:'已保存', memory:'浏览器存储不可用，账号仅在当前页面保留。', cleared:'已清除已保存账号', required:'请先在设置中保存账号。', invalid:'账号或密码格式不适用于游戏入口，请检查设置（合计最多 19 个字符，不含 $ 或换行）。', blocked:'新窗口未能打开，请允许弹窗后重试。', waiting:'正在向网页版交接账号…', accepted:'网页版已接收账号，实际登录结果请查看游戏页面。', failed:'网页版未能接收账号，请在游戏页面手动填写或重试。', cancelled:'已取消账号交接。', timeout:'账号交接超时，请在游戏页面手动填写或重试。'},
@@ -378,6 +379,7 @@
     var settings = document.createElement('button');
     settings.type = 'button'; settings.className = 'site-settings-button'; settings.textContent = entryText('settings'); settings.setAttribute('data-site-settings', '');
     settings.addEventListener('click', openSettings); navigation.appendChild(settings);
+    if (global.SrvproCardSearch && !global.SrvproDesktop) navigation.appendChild(global.SrvproCardSearch.trigger());
     root.appendChild(navigation);
   }
 

@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "dataDirectory": "data",
+  "reloadIntervalSeconds": 30,
+  "maxConcurrentReads": 3,
+  "maxQueuedReads": 30,
+  "readTimeoutMs": 4000,
+  "indexTimeoutMs": 60000,
+  "detailCacheEntries": 100
+}

@@ -36,6 +36,7 @@ verify_b23_links() {
 b23_npm() {
     as_deploy "$WORK/release/application" 'WORK="$HOME/srvpro-linux-work"
 RELEASE="$WORK/release"
+python3 /srv/srvpro-input/ops/scripts/ops.py card-search-check --application . --versions /srv/srvpro-input/ops/versions.json
 npm ci 2>&1 | tee "$WORK/reports/npm-ci.log"
 npm run build 2>&1 | tee "$WORK/reports/npm-build.log"
 python3 /srv/srvpro-input/ops/scripts/ops.py catalog-check --catalog "$RELEASE/components/catalog" --versions /srv/srvpro-input/ops/versions.json

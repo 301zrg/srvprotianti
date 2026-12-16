@@ -13,7 +13,14 @@ const {run, valid, idle, barrier} = require('./server-flow.cjs');
 
 const check = (condition, code) => { if (!condition) throw Error(code); };
 const json = filename => JSON.parse(fs.readFileSync(filename, 'utf8'));
-const sha = filename => crypto.createHash('sha256').update(fs.readFileSync(filename)).digest('hex');
+function sha(filename) {
+  // Schema 1 coordinators are shipped without the resource module.
+  const hash = crypto.createHash('sha256'), fd = fs.openSync(filename, 'r'), buffer = Buffer.allocUnsafe(65536);
+  try {
+    for (let n; (n = fs.readSync(fd, buffer, 0, buffer.length, null)) > 0;) hash.update(buffer.subarray(0, n));
+    return hash.digest('hex');
+  } finally { fs.closeSync(fd); }
+}
 const hash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const safeCode = error => /^[a-z][a-z0-9_]{0,79}$/.test(error?.message) ? error.message : 'coordinator_operation_failed';
@@ -45,7 +52,7 @@ function validateManifest(m, batch) {
     typeof m.title === 'string' && m.title.length > 0 && Array.isArray(m.files), 'manifest_invalid');
   check(path.basename(path.resolve(batch)) === m.id, 'batch_id_mismatch');
   const allowed = ['schemaVersion', 'id', 'title', 'enabled', 'server', 'files', 'health', 'desktop'];
-  if (m.schemaVersion === 2) allowed.push('deckReclassification', 'notifications', 'releaseNotes', 'runtimeCleanup');
+  if (m.schemaVersion === 2) allowed.push('deckReclassification', 'notifications', 'releaseNotes', 'runtimeCleanup', 'cardSearchResources');
   check(Object.keys(m).every(key => allowed.includes(key)), 'manifest_invalid');
   const s = m.server;
   check(s && [s.projectRoot, s.pm2Home, s.pm2Script].every(p => typeof p === 'string' && path.isAbsolute(p) && !/[\r\n\0"]/.test(p)) &&
@@ -57,10 +64,13 @@ function validateManifest(m, batch) {
     check(f && typeof f === 'object', 'manifest_invalid');
     relative(f.path); relative(f.source);
     const key = f.path.toLowerCase(), source = f.source.toLowerCase();
+    check(!Object.hasOwn(f, 'resourceBytes') && !Object.hasOwn(f, 'resourceImmutable') &&
+      !/(^|\/)data(\/|$)/.test(key) && !/^card-search-resources(\/|$)/.test(source) &&
+      !/(^|\/)data(\/|$)|\.(sqlite3?|db)$/.test(source), 'private_file');
     check(!/(^|\/)(config|logs?|replays?|recordings?|node_modules|\.git|\.pm2|deployment-backups|db|database)(\/|$)/i.test(key) &&
       !/(^|\/)(config|admin_user|random_duel_ban|ban)\.json$/i.test(key) &&
       !/\.(db|sqlite|sqlite3|log|dmp)$/i.test(key) && !/^data\/(?!i18n\.json$)/i.test(key), 'private_file');
-    check(!targets.has(key) && !sources.has(source) && !['manifest.json', 'state.json', 'preflight-state.json', 'server-coordinator.cjs', 'server-flow.cjs', 'release-options.cjs', 'deck-maintenance.cjs', 'discord-notifications.cjs', 'announce-release.cjs', 'release-announcement.json', 'release-announcement.lock', 'launch-once.ps1', 'read-state.ps1'].includes(source), 'manifest_duplicate');
+    check(!targets.has(key) && !sources.has(source) && !['manifest.json', 'state.json', 'preflight-state.json', 'server-coordinator.cjs', 'server-flow.cjs', 'release-options.cjs', 'card-search-release.cjs', 'deck-maintenance.cjs', 'discord-notifications.cjs', 'announce-release.cjs', 'release-announcement.json', 'release-announcement.lock', 'launch-once.ps1', 'read-state.ps1'].includes(source), 'manifest_duplicate');
     check(hash(f.sha256) && (f.beforeSha256 === null || hash(f.beforeSha256)) && ['backend', 'website'].includes(f.phase), 'manifest_invalid');
     check(f.phase !== 'website' || f.path.startsWith('plugins/ladder-web/web/'), 'website_path');
     targets.add(key); sources.add(source); inside(s.projectRoot, f.path); inside(batch, f.source);
@@ -77,18 +87,48 @@ function validateManifest(m, batch) {
 function createFileInstaller({manifest, batch, onInstalled = () => {}}) {
   validateManifest(manifest, batch);
   const installed = new Set();
-  const files = phase => manifest.files.filter(f => f.phase === phase).sort((a, b) => Number(/\.html?$/i.test(a.path)) - Number(/\.html?$/i.test(b.path)));
+  const cards = manifest.cardSearchResources && require('./card-search-release.cjs');
+  const all = cards ? cards.releaseFiles(manifest) : manifest.files;
+  let lock;
+  function acquire() {
+    if (!cards || lock) return;
+    const filename = inside(manifest.server.projectRoot, cards.ROOT + '.lock');
+    fs.mkdirSync(path.dirname(filename), {recursive: true});
+    try { fs.closeSync(fs.openSync(filename, 'wx')); }
+    catch { throw Error('card_search_locked'); }
+    lock = filename;
+  }
+  function close() {
+    if (lock) { fs.unlinkSync(lock); lock = null; }
+  }
+  function files(phase) {
+    const selected = all.filter(f => f.phase === phase);
+    // Preserve backend order: the resource pointer is the final rename.
+    if (phase === 'website') selected.sort((a, b) => Number(/\.html?$/i.test(a.path)) - Number(/\.html?$/i.test(b.path)));
+    return selected;
+  }
   const target = f => inside(manifest.server.projectRoot, f.path);
   const original = f => inside(path.join(batch, 'original'), f.path);
   function verifyFile(f) {
-    check(sha(inside(batch, f.source)) === f.sha256, 'payload_hash_mismatch');
+    const source = inside(batch, f.source);
+    check(f.resourceBytes ? fs.statSync(source).size === f.resourceBytes && cards.digest(source) === f.sha256 :
+      sha(source) === f.sha256, 'payload_hash_mismatch');
     const dest = target(f);
+    if (f.resourceBytes && fs.existsSync(dest) && cards.digest(dest) === f.sha256) return;
     check(f.beforeSha256 === null ? !fs.existsSync(dest) : fs.existsSync(dest) && sha(dest) === f.beforeSha256, 'before_hash_mismatch');
   }
-  function verify(phase) { for (const f of phase ? files(phase) : manifest.files) verifyFile(f); }
+  function verify(phase) {
+    for (const f of phase ? files(phase) : all) verifyFile(f);
+    if (cards && phase !== 'website') {
+      check(lock || !fs.existsSync(inside(manifest.server.projectRoot, cards.ROOT + '.lock')), 'card_search_locked');
+      cards.verifyPointer(manifest, batch, inside);
+    }
+  }
   function install(phase) {
-    const selected = files(phase);
+    if (phase === 'backend') acquire();
     verify(phase);
+    // An identical resource belongs to the previous installation, even on retry.
+    const selected = files(phase).filter(f => !f.resourceBytes || !fs.existsSync(target(f)) || cards.digest(target(f)) !== f.sha256);
     for (const f of selected) {
       if (f.beforeSha256 === null) continue;
       const backup = original(f);
@@ -114,7 +154,7 @@ function createFileInstaller({manifest, batch, onInstalled = () => {}}) {
     }
   }
   function rollback(phase) {
-    const selected = files(phase).filter(f => installed.has(f.path));
+    const selected = files(phase).filter(f => installed.has(f.path)).reverse();
     for (const f of selected) {
       check(fs.existsSync(target(f)) && sha(target(f)) === f.sha256, 'rollback_target_changed');
       if (f.beforeSha256 !== null) check(sha(original(f)) === f.beforeSha256, 'backup_hash_mismatch');
@@ -132,7 +172,7 @@ function createFileInstaller({manifest, batch, onInstalled = () => {}}) {
       installed.delete(f.path);
     }
   }
-  return {verify, install, rollback};
+  return {verify, install, rollback, acquire, close};
 }
 
 function loadReclassificationTool(manifest, batch) {
@@ -530,7 +570,7 @@ function createRuntimeAdapter(options) {
     sameOriginal();
     const current = await snapshot();
     check(barrier(current) && await persisted(true), 'last_barrier_failed');
-    lastBarrier = current; installer.verify('backend');
+    lastBarrier = current; installer.acquire(); installer.verify('backend');
     issuedAt = now(); issued();
     pm2(['stop', s.appName]);
     const stopped = game(); ownedGeneration = metadata(stopped);
@@ -577,6 +617,10 @@ function createRuntimeAdapter(options) {
           checking = 'private_guard';
           const guard = await request('/api/ladder/player/stats', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({player: '', password: '', scope: 'month'})});
           check(guard.status === 403 && guard.value?.code === 'authentication_required', 'private_guard_missing');
+        }
+        if (manifest.cardSearchResources && version === 'new') {
+          checking = 'card_search';
+          await require('./card-search-release.cjs').probe(request, manifest.cardSearchResources);
         }
         if (decks && version === 'new') {
           checking = 'template_download';
@@ -636,7 +680,7 @@ function createRuntimeAdapter(options) {
   }
   return {verify, snapshot, maintain, persisted, switchBackend, health, rollback, publishWebsite,
     notify: phase => { check(notifications, 'notifications_not_configured'); return notifications.notify(phase); },
-    close: async () => { if (notifications) await notifications.close(); }};
+    close: async () => { installer.close(); if (notifications) await notifications.close(); }};
 }
 
 function atomicReceipt(filename, state) {

@@ -99,6 +99,24 @@ location = /deck-detail.html {
     include /etc/nginx/srvpro/website-proxy.conf;
 }
 
+location = /rulings.html {
+    if ($srvpro_raw_path != $uri) { return 404; }
+    if ($request_method != GET) {
+        add_header Allow GET always;
+        return 405;
+    }
+    include /etc/nginx/srvpro/website-proxy.conf;
+}
+
+location ~ "^/api/cards/(search|[0-9]{1,10})$" {
+    if ($srvpro_raw_path != $uri) { return 404; }
+    if ($request_method != GET) {
+        add_header Allow GET always;
+        return 405;
+    }
+    include /etc/nginx/srvpro/website-proxy.conf;
+}
+
 location = /api/ladder {
     if ($srvpro_raw_path != $uri) { return 404; }
     if ($request_method != GET) {

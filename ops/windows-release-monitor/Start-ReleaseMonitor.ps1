@@ -1,6 +1,7 @@
 ﻿[CmdletBinding()]
 param(
     [string]$Workspace = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..\server-release-monitor'))),
+    [string]$Draft,
     [switch]$Once,
     [switch]$Preflight,
     [switch]$RemotePreflight,
@@ -18,6 +19,7 @@ Write-Host 'Ctrl+C 或关闭窗口只停止本机等待；已启动的服务器�
 
 try {
     $monitorArgs = @((Join-Path $PSScriptRoot 'monitor.cjs'), '--workspace', ([IO.Path]::GetFullPath($Workspace)))
+    if ($Draft) { $monitorArgs += @('--draft', [IO.Path]::GetFullPath($Draft)) }
     if ($Once) { $monitorArgs += '--once' }
     if ($Preflight) { $monitorArgs += '--preflight' }
     if ($RemotePreflight) { $monitorArgs += '--remote-preflight' }

@@ -86,8 +86,9 @@ test('failed backend restores old health before opening and blocks the website',
   assert.deepEqual(f.calls, ['verify', 'close', 'switch', 'health:new', 'rollback', 'health:old', 'open', 'release-lock']);
 });
 
-test('a rollback receipt keeps the new health failure after the old service recovers', async () => {
-  const detail = {version: 'new', check: 'hook_probe', reason: 'hook_probe_timeout', attempts: 1, elapsedMilliseconds: 12000};
+for (const [check, reason] of [['hook_probe', 'hook_probe_timeout'], ['card_search', 'card_search_health_failed']])
+test('rollback receipt keeps the new health failure: ' + check, async () => {
+  const detail = {version: 'new', check, reason, attempts: 1, elapsedMilliseconds: 12000};
   const f = fixture({health: async version => {
     if (version === 'new') throw Object.assign(Error('health_probe_failed'), {healthFailure: {...detail, body: 'never-print'}});
     return {pid: 3};

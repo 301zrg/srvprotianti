@@ -17,6 +17,7 @@ function validateRuntimeCleanup(value) {
 }
 
 function validateReleaseOptions(manifest) {
+  if (manifest.cardSearchResources !== undefined) require('./card-search-release.cjs').validateResources(manifest);
   const {validateDeckReclassification} = require('./deck-maintenance.cjs');
   const {validateNotifications, validateReleaseNotes} = require('./discord-notifications.cjs');
   const deckReclassification = validateDeckReclassification(manifest.deckReclassification);

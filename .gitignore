@@ -5,6 +5,7 @@
 /plugins/card-catalog/databases/*.cdb
 /plugins/card-catalog/databases/*.cdb-shm
 /plugins/card-catalog/databases/*.cdb-wal
+/plugins/card-search/data/
 /deck-reclassify-*.json
 /*.dump
 /logs/

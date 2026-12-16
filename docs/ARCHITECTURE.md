@@ -46,6 +46,7 @@ flowchart TB
     Protocol --> DM
     HTTP --> Hooks
     Hooks --> Pages
+    Hooks --> CardLookup[card-search 查询 API / 预建 SQLite]
     HTTP -->|管理鉴权后读状态| Maintenance
     Protocol -.->|房间状态与既有任务计数| Maintenance
   end
@@ -66,6 +67,8 @@ flowchart TB
   Assets --> R1
   Assets --> R2
   Catalog --> Plugins
+  LookupDB[独立版本化历史与现代四语 CDB] --> LookupReader[短生命周期只读 SQLite 子进程]
+  LookupReader <-->|索引构建 / 有界详情读取| CardLookup
   DM --> DB
   Protocol -->|录像异步文件写入| Replays
   Plugins -->|公开列表与下载| Replays
@@ -90,6 +93,7 @@ Neos 连接在 `neosRequestListener` 内适配后进入同一 `netRequestHandler
 | 插件发现、依赖与事件 / 服务 | [plugin-system.js](../plugin-system.js) | 宿主进程 |
 | 连接、通用实体与插件事务 | [DataManager.ts](../data-manager/DataManager.ts) | 宿主进程连接外部数据库 |
 | 实际对局规则执行 | `ygopro/ygopro` 与其数据文件 | 每房间子进程，外部游戏引擎资源 |
+| 四语查卡（独立于统计库） | [card-search](../plugins/card-search/README.md) | 宿主插件与按需启动的只读 SQLite Worker |
 | QQ / Discord 平台接入 | [services 入口](../services/README.md) | 各自独立 Node.js 进程 |
 
 CoffeeScript / TypeScript 是对应生成 JS 的修改入口；业务插件是原生 CommonJS JavaScript，
@@ -503,6 +507,7 @@ flowchart LR
     Coordinator --> HookProbe[隔离 Node 钩子探针：不连接数据库]
     Coordinator -->|带 stop 权限的 loopback 请求| MaintenanceAPI[维护状态 / 完整空闲屏障]
     Coordinator -->|仅指定游戏 app| GamePM2[PM2 游戏进程]
+    Coordinator -->|后端最后切换 active.json| CardData[锁定的四语库和预建 SQLite]
     Coordinator --> ExplicitFiles[逐项新旧 SHA 的文件切换与备份]
     Coordinator -->|仅显式模板批次且游戏已停止| DeckData[分类字段与汇总的备份 / 重分类 / 恢复]
 ```

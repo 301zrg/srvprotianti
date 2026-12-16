@@ -573,3 +573,32 @@ test('the global lock is released when the runtime cannot be created', async t =
   assert.equal(fs.existsSync(path.join(f.base, 'batches', 'coordinator.lock')), false);
   assert.equal(fs.existsSync(path.join(f.batch, 'state.json')), false);
 });
+
+test('card data cannot enter ordinary files or spoof resource metadata', t => {
+  const f = fixture(t);
+  f.manifest.schemaVersion = 2;
+  f.add('plugins/card-search/data/active.json', null, '{}');
+  assert.throws(() => server.validateManifest(f.manifest, f.batch), /private_file/);
+  f.manifest.files[0].path = 'index.js';
+  f.manifest.files[0].source = 'payload/index.js';
+  f.manifest.files[0].resourceBytes = 2;
+  assert.throws(() => server.validateManifest(f.manifest, f.batch), /private_file/);
+});
+
+test('card snapshots require ordered, complete, immutable paths and a matching API', async t => {
+  const f = fixture(t), cards = require('./card-search-release.cjs');
+  f.add('index.js', 'old', 'new');
+  f.manifest.schemaVersion = 2;
+  const files = cards.expectedPaths('m', 'h').map(path => ({path, bytes: 1, sha256: digest('x'), beforeSha256: null}));
+  const r = f.manifest.cardSearchResources = {format: 1, sourceCommit: 'a'.repeat(40), modern: 'm', history: 'h', files};
+  assert.equal(cards.releaseFiles(f.manifest).at(-1).path, cards.ROOT + 'active.json');
+  files[0].beforeSha256 = digest('y');
+  assert.throws(() => server.validateManifest(f.manifest, f.batch), /card_search_release_invalid/);
+  files[0].beforeSha256 = null;
+  files[0].path = '../players.sqlite';
+  assert.throws(() => server.validateManifest(f.manifest, f.batch), /card_search_release_invalid/);
+  const value = {catalogVersion: 'm', poolVersion: 'h', cardId: 89631139, textSource: 'history', desc: 'ok'};
+  await cards.probe(async url => ({status: 200, value: url.includes('/search') ? {...value, results: [value]} : value}), r);
+  await assert.rejects(cards.probe(async () => ({status: 200, value: {catalogVersion: 'm', poolVersion: 'old'}}), r),
+    /card_search_health_failed/);
+});
