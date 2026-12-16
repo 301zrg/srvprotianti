@@ -4,15 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1103 Rulings</title>
-<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="/assets/common.css">
+<link rel="stylesheet" href="/assets/rulings.css?v=1">
 </head>
 <body>
-<main style="max-width: 48rem; margin: 2rem auto; padding: 1rem">
-  <h1>1103 · Rulings</h1>
-  <p lang="zh">旧裁定查询正在整理，尚未开放。</p>
-  <p lang="en">The historical rulings reference is being prepared and is not yet available.</p>
-  <p lang="ja">旧裁定の検索ページは準備中です。現在はご利用いただけません。</p>
-  <p lang="ko">옛 재정 검색 페이지는 준비 중이며 아직 이용할 수 없습니다.</p>
+<div data-site-shell></div>
+<main class="rulings-main">
+<h1 data-i18n="title">1103 旧裁定查询</h1>
+<p class="muted" data-i18n="intro">首批已核查的旧裁定，并非完整规则手册。</p>
+<div class="web-controls">
+<input id="rulings-query" type="search" maxlength="120" data-i18n-ph="placeholder" aria-label="Search">
+<select id="rulings-category" aria-label="Category"></select>
+<button type="button" id="rulings-reset" data-i18n="reset">清空</button>
+</div>
+<p id="rulings-status" class="muted" role="status"></p>
+<div class="rulings-layout">
+<section id="rulings-list" aria-label="Results"></section>
+<section id="rulings-detail" class="web-card" aria-live="polite"></section>
+</div>
+<div class="web-pagination" id="rulings-pager" hidden>
+<button id="rulings-prev" type="button" data-i18n="prev">上一页</button>
+<span id="rulings-page"></span>
+<button id="rulings-next" type="button" data-i18n="next">下一页</button>
+</div>
+<noscript><p lang="zh">需要 JavaScript 才能查询裁定。</p><p lang="ja">検索には JavaScript が必要です。</p><p lang="en">JavaScript is required for search.</p><p lang="ko">검색하려면 JavaScript가 필요합니다.</p></noscript>
 </main>
+<script src="/assets/web-client-config.js?v=20261009"></script>
+<script src="/assets/site-shell.js?v=20261216-rulings"></script>
+<script src="/assets/rulings.js?v=1"></script>
 </body>
 </html>
