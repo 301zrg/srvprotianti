@@ -367,7 +367,6 @@
     navigation.className = 'nav';
     navigation.setAttribute('aria-label', localizedNavigation('navigation'));
     NAVIGATION.forEach(function (item) {
-      if (item.id === 'rulings' && global.SrvproDesktop && !isCurrentPage(item)) return;
       var link = document.createElement('a');
       link.href = canonicalUrl(item.path);
       link.textContent = localizedNavigation(item.id);

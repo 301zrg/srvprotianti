@@ -1,5 +1,6 @@
 'use strict';
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const assetContentTypes = {
@@ -88,6 +89,8 @@ module.exports.init = api => {
   const routes = JSON.parse(fs.readFileSync(path.resolve(api.rootDir, api.config.routesFile), 'utf8'));
   const webRoot = path.join(api.rootDir, 'web');
   const assetRoot = path.join(webRoot, 'assets');
+  // Metadata-only validation cache (ino/size/mtime/ctime + ETag, <1 KiB total for 5 files).
+  const rulingAssetCache = new Map();
   api.hook('http_request', async (request, response, url) => {
     if (request.method === 'POST' && ['/api/ladder/player', '/api/ladder/player/deck', '/api/ladder/player/stats'].includes(url.pathname)) {
       response.setHeader?.('Cache-Control', 'no-store');
@@ -162,12 +165,29 @@ module.exports.init = api => {
       try {
         const assetPath = path.join(assetRoot, filename);
         let contents;
+        let etag = null;
         if (rulingAsset) {
           // Read one bounded snapshot from a single handle, even during replacement.
           const handle = await fs.promises.open(assetPath, 'r');
           try {
-            const size = (await handle.stat()).size;
+            const stat = await handle.stat();
+            const size = stat.size;
             if (size > rulingAssetLimit) throw new Error('Oversized ruling asset');
+            const cached = rulingAssetCache.get(filename);
+            const cacheHit = cached &&
+              cached.ino === stat.ino &&
+              cached.size === size &&
+              cached.mtimeMs === stat.mtimeMs &&
+              cached.ctimeMs === stat.ctimeMs;
+            if (cacheHit) {
+              etag = cached.etag;
+              const ifNoneMatch = request.headers?.['if-none-match'];
+              if (ifNoneMatch && String(ifNoneMatch).split(',').some(tag => tag.trim() === etag || tag.trim() === '*')) {
+                response.writeHead(304, {'Cache-Control': 'no-cache', 'ETag': etag});
+                response.end();
+                return true;
+              }
+            }
             const buffer = Buffer.alloc(size + 1);
             let read = 0;
             while (read < buffer.length) {
@@ -177,7 +197,11 @@ module.exports.init = api => {
             }
             if (read !== size) throw new Error('Ruling asset changed while reading');
             contents = buffer.subarray(0, read);
-            JSON.parse(contents.toString('utf8'));
+            if (!cacheHit) {
+              JSON.parse(contents.toString('utf8'));
+              etag = '"' + crypto.createHash('sha256').update(contents).digest('hex').slice(0, 16) + '"';
+              rulingAssetCache.set(filename, {ino: stat.ino, size, mtimeMs: stat.mtimeMs, ctimeMs: stat.ctimeMs, etag});
+            }
           } finally {
             await handle.close();
           }
@@ -185,12 +209,16 @@ module.exports.init = api => {
           contents = await fs.promises.readFile(assetPath);
         }
         const headers = {'Content-Type': contentType};
-        if (rulingAsset) headers['Cache-Control'] = 'no-cache';
+        if (rulingAsset) {
+          headers['Cache-Control'] = 'no-cache';
+          if (etag) headers['ETag'] = etag;
+        }
         if (filename === 'web-client-config.js') headers['Cache-Control'] = 'no-store';
         response.writeHead(200, headers);
         response.end(contents);
       } catch (error) {
         if (rulingAsset) {
+          rulingAssetCache.delete(filename);
           const missing = error.code === 'ENOENT';
           response.writeHead(missing ? 404 : 503, {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'});
           response.end(JSON.stringify({error: missing ? 'rulings_not_found' : 'rulings_unavailable'}));
