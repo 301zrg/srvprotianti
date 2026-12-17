@@ -1,6 +1,6 @@
 # 项目交接：状态与未完成事项
 
-> 文档核对日期：2026-11-12。源码基线：`main` 的 `a86bc5a`；范围：本仓库 `srvprotianti/`。
+> 文档核对日期：2026-12-18。源码基线：`main` 的 `0ace99c`；范围：本仓库 `srvprotianti/`。
 > 这里记录项目级状态，不代替模块规范，也不是线上环境探测结果。
 > 原交接的完整实现说明、诊断数字和历史验证已保存在
 > [整理前快照](archive/PROJECT_HANDOFF_2026-09-26.md)。
@@ -22,6 +22,10 @@
 历史发布记录：2026-10-28 已核对 `deck-artwork-classification-20261027` 与
 `usage-card-deck-distribution-20261027-r2` 的远端发布回执：两批均为 `FINISHED/UPDATED`，
 对应生产文件 SHA 一致、公告已确认；后者的桌面页面包为 1.0.5 / sequence 6。
+2026-12-17 完成 `1103-20261217` 大型更新上线（874 张单卡 Lua + `special.lua`，`T=1797449850`）、
+四语查卡后端与 `/rulings.html`（首批 83 条旧裁定，后随 PR #61 补 10 条四语条目）及
+`legacy-rule-compat-20261217`（PR #59 里侧除外可见性兼容插件）；QQ/Discord Bot 1103 查卡代码已随
+PR #60（`f869685`）合入 `main`（待生产部署生效）。
 这些回执只证明具名批次当时已发布，不代表当前 `main` 或新环境已经部署；本次文档核对未访问生产。
 
 部署草稿的状态以 2026-11-12 核对为准：PR [#6](https://github.com/301zrg/srvprotianti/pull/6) 与
