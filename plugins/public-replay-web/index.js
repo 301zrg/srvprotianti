@@ -21,6 +21,25 @@ module.exports.init = api => {
   const replayRoot = path.resolve(process.cwd(), api.settings.modules.tournament_mode.replay_path);
   const logs = () => api.dataManager.getRepository(DuelLog);
   const enrichments = [];
+  // Share one filename scan across pages and filters. Per-request metadata
+  // still comes from stat and the database, and failed scans can be retried.
+  let namesSnapshot;
+  let refresh;
+  function replayNames() {
+    if (!refresh) {
+      refresh = (async () => {
+        const {mtimeNs} = await fs.promises.stat(replayRoot, {bigint: true});
+        if (namesSnapshot && namesSnapshot.mtimeNs === mtimeNs && Date.now() < namesSnapshot.expiresAt) {
+          return namesSnapshot.names;
+        }
+        const filenames = await fs.promises.readdir(replayRoot);
+        const names = filenames.filter(filename => filename.toLowerCase().endsWith('.yrp')).sort().reverse();
+        namesSnapshot = {names, mtimeNs, expiresAt: Date.now() + 20_000};
+        return names;
+      })().finally(() => { refresh = null; });
+    }
+    return refresh;
+  }
   api.provide('publicReplayWeb', Object.freeze({
     async resolveLogs(ids) {
       const unique = [...new Set(ids.map(Number).filter(value => Number.isSafeInteger(value) && value > 0))].slice(0, 200);
@@ -59,9 +78,8 @@ module.exports.init = api => {
       // The replay directory is authoritative for downloads. DuelLog only
       // enriches files with duel number, winner and deck buffers; historical
       // files must remain visible even when their database link is incomplete.
-      const filenames = (await fs.promises.readdir(replayRoot))
-        .filter(filename => filename.toLowerCase().endsWith('.yrp') && (!search || filename.toLowerCase().includes(search)) && allowedNameSets.every(names => names.has(filename)))
-        .sort().reverse();
+      const filenames = (await replayNames())
+        .filter(filename => (!search || filename.toLowerCase().includes(search)) && allowedNameSets.every(names => names.has(filename)));
       const total = filenames.length;
       const pageFilenames = filenames.slice((page - 1) * pageSize, page * pageSize);
       let rows = [];

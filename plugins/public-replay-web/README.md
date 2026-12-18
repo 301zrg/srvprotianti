@@ -16,6 +16,7 @@
 | `GET /api/public/replays` | 接受 `page`、`pageSize`、文件名 `search`；返回 `replays/total/page/pageSize` |
 | `GET /api/public/replay/:filename` | 下载目录中的 `.yrp` 文件 |
 
+列表在同一进程共享有效期 20 秒的文件名快照，目录修改时间变化时提前刷新，并合并并发扫描。搜索、筛选和文件元数据仍按请求处理。
 列表按文件名倒序排列；每项有名称、大小、修改时间、局数、胜者和玩家。
 `DuelLog` 只补充元数据；没有关联记录的历史文件仍可列出和下载。
 玩家基础字段为 `id` 与 `deckbuffer`，增强插件可以补充字段。

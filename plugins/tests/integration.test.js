@@ -18,6 +18,20 @@ const {encodeDeck} = require('../../data-manager/DeckEncoder');
 
 const log = {info() {}, warn() {}};
 
+async function verifyDuelLogCommitFailure() {
+  const {DataManager} = require('../../data-manager/DataManager');
+  const dataManager = new DataManager({type: 'postgres'}, log);
+  dataManager.db = {
+    async transaction(write) {
+      await write({async save(entity) {
+        return Array.isArray(entity) ? entity : Object.assign(entity, {id: 42});
+      }});
+      throw new Error('synthetic commit failure');
+    }
+  };
+  assert.strictEqual(await dataManager.saveDuelLog('TT-rollback', 1, null, 'synthetic.yrp', 1, 1, []), null);
+}
+
 async function verifyWeightedRatingSettlement() {
   const ratingRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'srvpro-rating-integration-'));
   const {DataManager} = require('../../data-manager/DataManager');
@@ -713,6 +727,7 @@ async function verifyWeightedRatingSettlement() {
   assert.strictEqual(searchedMonthlyRanking.ladder[0].rank, 2);
 
   await dataManager.getConnection().close();
+  await verifyDuelLogCommitFailure();
   await verifyWeightedRatingSettlement();
   fs.rmSync(replayRoot, {recursive: true, force: true});
   console.log('plugin integration test passed');

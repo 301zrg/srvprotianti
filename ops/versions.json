@@ -43,30 +43,29 @@
     "scriptFilesObserved": 13530,
     "scriptSourceCommit": {
       "repository": "https://github.com/301zrg/specials",
-      "commit": "82666114d7db3c55856cac7aba6b0769aefe8fc3",
-      "tag": "706-20261112",
+      "commit": "49f69172632ab812dcf4ab68a0b752c11e9ea3ef",
+      "tag": "706-20261217",
       "subtree": "706",
-      "tree706": "415a9d02c422d2103b4ac968be0e0db8cd9c4bd1",
+      "tree706": "fdaa064d9a3889b7eb7be76074ba6b696bfb9f59",
       "note": "Old-ruling overrides only (ygopro/expansions/script). The base ygopro/script directory is not a single upstream commit; see scriptEnvironment."
     },
     "scriptEnvironment": {
-      "id": "706-20261112",
-      "effectiveFromUnix": 1794432616,
-      "effectiveFrom": "2026-11-12T05:30:16+08:00",
-      "releaseBatch": "script-release-f01-20261112-r2",
-      "releaseMode": "Zero-room release of expansions/script/special.lua and the combined utility.lua (negated-summon custom counters are judged when the negation happens, not at query time) behind the maintenance barrier, T fixed inside it; the first batch script-release-f01-20261112 rolled back at its health check and never took effect; previous environments 706-20261110-4 (boundary 1794303979), -3 (1794295259) and -2 (1794276814) were hot swaps without waiting for zero rooms, 706-20261110 (boundary 1794252902) was the full batch script-release-20261110",
+      "id": "706-20261217",
+      "effectiveFromUnix": 1797449850,
+      "effectiveFrom": "2026-12-17T03:37:30+08:00",
+      "releaseBatch": "1103-20261217",
+      "releaseMode": "release-receipt",
       "table": "https://github.com/301zrg/specials/blob/master/706-meta/versions.json",
-      "baseScripts": "ygopro/script: server snapshot, nearest upstream mycard/ygopro-scripts@5864b6f6e58d49738e0996b94e96655b51f420bf plus existing server differences; 22 cards were synced to that commit in this batch",
-      "utilitySha256": "7b9953eac5bf1027127e9f5a058dbb5ebd1475b4cb904ca85e5014734d807cdf",
-      "luaTreeSha256Before": "5368f598daf37aad6e56052dc122986b4f816e6abc52a94664e7d6ce60f952e9",
-      "luaTreeSha256": "fa2f656b229622fe4568edd28ad2e2a79eb5e150961041de66597511a8fe7cd4",
+      "baseScripts": "See publicLayout and engineAssetSource.layer",
+      "utilitySha256": "d5170344fd5481633e82f5999bc1cfbb60e98b783735d34b0e2c24d0060cbc6d",
+      "luaTreeSha256": "3bcb23ac58d96eec8f5fb299fa17fff9ad575d690c985a7cda94d83b63bb4f4b",
       "luaTreeDigest": "Effective tree specials/ > expansions/script/ > script/; per file CRLF->LF, sha256, lines name\\tsha sorted, sha256 of the lines",
       "cards": {
-        "engineCdbSha256": "a49f0652ad54a7f55c569284ca154f0ec435fc26ebdd728927052e57b9d816e5",
+        "engineCdbSha256": "3b086ea654e2412e0b8a204a095372b8c7c8358e7fb3e7c5ecb135bb9be56d8a",
         "cardReaderSha256": "6e3701ff8e5998938c8659f332a1a32ea573e761e73b8b97c86a10cde5457cb9",
         "count": 5267
       },
-      "observedAt": "2026-11-12"
+      "observedAt": "2026-12-17"
     },
     "linuxBinarySha256": null,
     "linuxBinaryStatus": "No Linux production artifact: compile pinned inputs on native Linux, record provenance and SHA, then perform native acceptance.",
@@ -135,20 +134,21 @@
     ],
     "oldRulings": {
       "repository": "https://github.com/301zrg/specials.git",
-      "commit": "82666114d7db3c55856cac7aba6b0769aefe8fc3",
+      "commit": "49f69172632ab812dcf4ab68a0b752c11e9ea3ef",
       "directory": "706",
-      "runtimeDirectory": "specials",
+      "runtimeDirectory": "expansions/script",
       "optional": true,
       "globalCompatibility": "Generate specials/utility.lua from the selected base utility and special.lua; invoke Auxiliary.PreloadUds once after definition",
       "productionEquivalentProven": false,
-      "note": "Candidate assembly on the pinned clean upstream base; production base scripts contain existing server differences. Validate the complete effective Lua tree before migration."
+      "note": "Assemble with the pinned historical layer and combined utility."
     },
     "publicLayout": {
-      "description": "Public production-layout engine (engine.py assemble-production): script/ = upstream scriptCommit, expansions/script/ = specials 706 at oldRulings.commit + engineAssetSource utility. Digests: per .lua file CRLF->LF, sha256, lines 'path\tsha' sorted, sha256 of the newline-terminated lines.",
-      "scriptTreeSha256": "b702c76c6970e742c450edbdec1501398c8ee0b52822d64fbac48af090efe443",
-      "scriptLuaFiles": 13538,
-      "overlayTreeSha256": "f4ae8b3c6fca2ab79ba32469c5737a79d4163c76f315010f4f969462a1e0e9d9",
-      "overlayLuaFiles": 399
+      "description": "Pinned upstream + base-layer.json, then 706 and combined utility. SHA256 of sorted LF-normalized name/tab/digest lines.",
+      "scriptTreeSha256": "2f6865a4a42515659a0f587ca20c8b1edd41e6314e1a98b609a7b13a9566d783",
+      "scriptLuaFiles": 13530,
+      "overlayTreeSha256": "7f41d9b3be66af99fa3c4951b7eb55988056d2341f58c23d78a231c781912f2c",
+      "overlayLuaFiles": 1073,
+      "upstreamTreeSha256": "b702c76c6970e742c450edbdec1501398c8ee0b52822d64fbac48af090efe443"
     }
   },
   "catalogSource": {
@@ -158,7 +158,7 @@
   },
   "cardSearchSource": {
     "repository": "https://github.com/301zrg/srvprotianti-resources.git",
-    "commit": "f552d26810c22bb7b5d0565623d36b136de24dee",
+    "commit": "221516c857dbf42a064bc0ed669c333198758928",
     "directory": "card-search",
     "status": "Pinned resource commit; LFS objects required"
   },
@@ -272,9 +272,9 @@
     {
       "scope": "engine",
       "path": "cards.cdb",
-      "bytes": 1695744,
-      "sha256": "a49f0652ad54a7f55c569284ca154f0ec435fc26ebdd728927052e57b9d816e5",
-      "operatorRole": "engine database loaded in production (5,267 cards); separate from the four website/statistics catalogs"
+      "bytes": 1531904,
+      "sha256": "3b086ea654e2412e0b8a204a095372b8c7c8358e7fb3e7c5ecb135bb9be56d8a",
+      "operatorRole": "Engine only, separate from catalog"
     },
     {
       "scope": "engine",
@@ -311,11 +311,11 @@
   "repositoryVersionPurpose": "Reviewed main baselines before this preparation PR; not deployment artifact identities. Capture final archive/member hashes separately; no target host exists yet.",
   "enginePoolSource": {
     "repository": "https://github.com/301zrg/srvprotianti-resources.git",
-    "commit": "fc15a8f64d0ead7d624338037931b74eb927b891",
-    "path": "engine/1103-706/cards.cdb",
-    "bytes": 1695744,
+    "commit": "221516c857dbf42a064bc0ed669c333198758928",
+    "path": "engine/1103-v7/cards.cdb",
+    "bytes": 1531904,
     "cardCount": 5267,
-    "sha256": "a49f0652ad54a7f55c569284ca154f0ec435fc26ebdd728927052e57b9d816e5"
+    "sha256": "3b086ea654e2412e0b8a204a095372b8c7c8358e7fb3e7c5ecb135bb9be56d8a"
   },
   "buildResourceFingerprints": [
     {
@@ -327,18 +327,22 @@
   ],
   "engineAssetSource": {
     "repository": "https://github.com/301zrg/srvprotianti-resources.git",
-    "commit": "fc15a8f64d0ead7d624338037931b74eb927b891",
-    "pool": "engine/1103-706/cards.cdb",
+    "commit": "221516c857dbf42a064bc0ed669c333198758928",
+    "pool": "engine/1103-v7/cards.cdb",
     "utility": {
-      "path": "engine/1103-706/utility.lua",
-      "sha256": "7b9953eac5bf1027127e9f5a058dbb5ebd1475b4cb904ca85e5014734d807cdf"
+      "path": "engine/1103-v7/utility.lua",
+      "sha256": "d5170344fd5481633e82f5999bc1cfbb60e98b783735d34b0e2c24d0060cbc6d"
     },
     "banlist": {
-      "path": "engine/1103-706/lflist.conf",
+      "path": "engine/1103-v7/lflist.conf",
       "sha256": "c75a96b1bbe2ceb36db9a48e6b32ec01915bc8cfc36a9df812f4b0efac994338",
       "bytes": 666033
     },
-    "note": "Published production rule assets (owner consent 2026-11-22): the combined utility goes to ygopro/expansions/script/, the full banlist (first section !2011.3.1) to ygopro/lflist.conf. Same lock set as resourceFingerprints; see ops/docs/reproduce-scope.md."
+    "note": "Pinned base plus historical layer. The effective tree includes the 706 overlay and combined utility.",
+    "layer": {
+      "path": "engine/1103-v7/base-layer.json",
+      "sha256": "eed1dd2635a63556856903711b674fbd2dd04308a4dc8643eaf418b57e36d8c4"
+    }
   },
   "windowsInstallers": [
     {
@@ -373,5 +377,6 @@
       "signer": "EnterpriseDB Corporation",
       "officialShaPublished": false
     }
-  ]
+  ],
+  "webResourceRevision": "1103-201103-v7"
 }
