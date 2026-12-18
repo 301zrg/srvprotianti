@@ -46,7 +46,7 @@ async function harness(security = {}, extra = {}) {
     emit: async () => {}, ...extra};
   const ladder = core.createService(api);
   const users = dataManager.getRepository(LadderUser);
-  return {root, ladder, users, logs, gate, dataManager, writeConfig};
+  return {root, ladder, users, logs, gate, dataManager, writeConfig, api};
 }
 
 const hashed = {passwordHash: {mode: 'hashed'}};
@@ -120,9 +120,17 @@ test('frozen pauses account creation and credential changes but keeps both forma
 test('legacy cannot come back once hashes exist', async () => {
   const h = await harness();
   await h.users.save(h.users.create({name: 'q', displayName: 'Q', pass: await hash.hashPassword('hpw', {params: FAST})}));
-  await h.ladder.checkStoredHashes();
-  assert.strictEqual((await h.ladder.readSecurity()).mode, 'frozen');
-  assert.strictEqual((await h.ladder.authenticateAccount('Fresh', 'pw')).reason, 'registration_paused');
+  const plugin = require('./index');
+  let service;
+  // A plugin config key must never opt the real host out of the startup check.
+  const api = {...h.api, config: {...h.api.config, offlineHookProbe: true},
+    settings: {modules: {mysql: {enabled: true}, reconnect: {enabled: true}}},
+    registerTranslations() {}, registerEntity() {}, hook() {},
+    provide(name, value) { if (name === 'ladderCore') service = value; }};
+  plugin.register(api);
+  await plugin.init(api);
+  assert.strictEqual((await service.readSecurity()).mode, 'frozen');
+  assert.strictEqual((await service.authenticateAccount('Fresh', 'pw')).reason, 'registration_paused');
   // In-process too: after hashed was seen, a later legacy edit means frozen.
   const g = await harness(hashed);
   await g.ladder.readSecurity();

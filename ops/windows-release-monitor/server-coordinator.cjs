@@ -265,7 +265,7 @@ async function probeLadderHooks(projectRoot, health) {
   if (fs.existsSync(local)) Object.assign(config, json(local));
   check(config.mode === health.mode && config.countAfkPenalty === health.countAfkPenalty, 'hook_policy_mismatch');
   const hooks = new Map(), services = new Map(), warnings = [];
-  const api = {rootDir: root, config, settings: {modules: {mysql: {enabled: true}, reconnect: {enabled: true}}},
+  const api = {rootDir: root, config, offlineHookProbe: true, settings: {modules: {mysql: {enabled: true}, reconnect: {enabled: true}}},
     registerTranslations() {}, registerEntity() {},
     hook(name, handler) { if (!hooks.has(name)) hooks.set(name, []); hooks.get(name).push(handler); },
     provide(name, service) { services.set(name, service); }, get(name) { return services.get(name) || {}; },

@@ -830,7 +830,8 @@ module.exports.init = async api => {
   // Last, after every hook is registered: refuse a return to legacy mode if
   // the table already holds hashes (design 6.2).
   try {
-    await service.checkStoredHashes();
+    // Only the coordinator's virtual API is offline. Still validate the live config there.
+    if (api.offlineHookProbe !== true) await service.checkStoredHashes();
     const {mode} = await service.readSecurity();
     api.log.info({event: 'ladder_password_mode', mode}, 'Ladder password mode.');
   } catch (error) {

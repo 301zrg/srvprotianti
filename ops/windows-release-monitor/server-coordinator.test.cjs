@@ -356,6 +356,10 @@ test('offline probe calls registered installed hooks with a safe virtual API', a
   assert.equal(result.countAfkPenalty, false);
   fs.writeFileSync(path.join(plugin, 'index.js'), 'exports.register = api => {}; exports.init = api => {};');
   await assert.rejects(server.probeLadderHooks(f.root, f.manifest.health), /hook_missing/);
+  for (const method of ['getRepository', 'pluginTransaction']) {
+    fs.writeFileSync(path.join(plugin, 'index.js'), `exports.register = () => {}; exports.init = api => api.dataManager.${method}();`);
+    await assert.rejects(server.probeLadderHooks(f.root, f.manifest.health), /probe_database_forbidden/);
+  }
 });
 
 test('a malformed reachable rollback snapshot cannot reuse an older idle barrier', async t => {
@@ -400,10 +404,13 @@ test('the real reviewed ladder plugin registers and executes the requested polic
   t.after(() => cleanup(root, __dirname, '.hook-test-'));
   const source = path.resolve(__dirname, '../../plugins/ladder-core'), plugin = path.join(root, 'plugins/ladder-core');
   fs.mkdirSync(plugin, {recursive: true});
-  for (const filename of ['index.js', 'entities.js', 'afk-policy.js', 'turn-time.js', 'rating-formula.js', 'i18n.json', 'config.default.json']) fs.copyFileSync(path.join(source, filename), path.join(plugin, filename));
+  for (const filename of ['index.js', 'entities.js', 'afk-policy.js', 'turn-time.js', 'rating-formula.js',
+    'password-hash.js', 'password-guard.js', 'credentials.js', 'i18n.json', 'config.default.json']) fs.copyFileSync(path.join(source, filename), path.join(plugin, filename));
   const result = await server.probeLadderHooks(root, {mode: 'TT', countAfkPenalty: false, expectedHooks: ['random_duel_zombie_penalty', 'random_duel_penalty_history']});
   assert.deepEqual(result.hooks, ['random_duel_zombie_penalty', 'random_duel_penalty_history']);
   assert.equal(result.countAfkPenalty, false);
+  fs.writeFileSync(path.join(plugin, 'config.json'), JSON.stringify({passwordHash: {mode: 'invalid'}}));
+  await assert.rejects(server.probeLadderHooks(root, {...result, expectedHooks: result.hooks}), /plugin_configuration_invalid/);
 });
 
 function cleanupFixture(t) {
