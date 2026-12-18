@@ -276,17 +276,19 @@ def verify(engine, versions, target):
     old = manifest.get("oldRulings")
     if old is not None:
         ops.require(old == profile["engine"]["oldRulings"], "Old-ruling policy differs from selected versions")
-        ops.require({"specials/special.lua", "specials/utility.lua"} <= paths.keys(), "Old-ruling helpers are missing")
+        runtime_dir = old.get("runtimeDirectory", "specials")
+        ops.require(runtime_dir in {"specials", "expansions/script"}, "Unsupported old-ruling runtime directory")
+        ops.require({f"{runtime_dir}/special.lua", f"{runtime_dir}/utility.lua"} <= paths.keys(), "Old-ruling helpers are missing")
         generated = merged_utility((engine / "script/utility.lua").read_bytes(),
-                                  (engine / "specials/special.lua").read_bytes())
-        ops.require((engine / "specials/utility.lua").read_bytes() == generated, "Old-ruling utility differs from its inputs")
+                                  (engine / runtime_dir / "special.lua").read_bytes())
+        ops.require((engine / runtime_dir / "utility.lua").read_bytes() == generated, "Old-ruling utility differs from its inputs")
     else:
         ops.require(profile["engine"].get("oldRulings", {}).get("optional") is not False,
                     "Selected versions require old-ruling scripts")
-        ops.require(not any(name.startswith("specials/") for name in paths), "Unexpected old-ruling files")
+        ops.require(not any(name.startswith(("specials/", "expansions/script/")) for name in paths), "Unexpected old-ruling files")
     expected_lua = {row["path"] for row in lua_inputs}
     if old is not None:
-        expected_lua.add("specials/utility.lua")
+        expected_lua.add(f"{old.get('runtimeDirectory', 'specials')}/utility.lua")
     ops.require({name for name in paths if name.lower().endswith(".lua")} == expected_lua,
                 "Engine Lua file list differs from source inputs")
     ops.require(check_banlist(engine / "lflist.conf", profile), "Unreviewed banlist SHA or byte count")
