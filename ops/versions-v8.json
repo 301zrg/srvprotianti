@@ -1,0 +1,382 @@
+{
+  "format": 1,
+  "environment": "1103 / 706",
+  "capturedAt": "2026-11-12",
+  "productionRoute": {
+    "os": "Windows Server 2022",
+    "processManager": "PM2",
+    "projectRoot": "C:/srvpro",
+    "engineExecutable": "ygopro/ygopro.exe",
+    "engineExecutableBytes": 3064832,
+    "engineExecutableSha256": "50bcf18e8cd58ddc0d6157c02924268c1fea3c0a56b77f0cf18b5c027ba2c0f6",
+    "postgresProgramVersion": "17.9",
+    "releaseTool": "ops/windows-release-monitor",
+    "note": "Current production. The Linux route below is the new-machine installation path and is not yet validated end to end."
+  },
+  "route": {
+    "os": "Ubuntu 24.04 LTS",
+    "architecture": "x86_64",
+    "runtimeMajor": "Node.js 24",
+    "runtimeLocallyTested": "24.15.0",
+    "productionPostgresReportedMajor": 17,
+    "productionPostgresVerified": true,
+    "productionPostgresVerification": "2026-11-13 read-only SQL: server_version 17.9; UTF8, libc, Chinese (Simplified)_China.936; 21 public tables including one legacy archive. Recheck when exporting a batch.",
+    "isolatedPostgresLocallyTested": "18.4 on Windows",
+    "linuxWholeSystemValidated": false,
+    "linuxValidationScope": "2026-11: isolated lab VMs only. Linux routes A/B passed with real clients on a private network, including unattended reboot; public entrance routes D (lab CA) and T (real Cloudflare named tunnel, test subdomain) drilled. Not yet done: production migration on a new server, public CA issuance, IPv6 inbound. false means the production move has not been validated."
+  },
+  "repositories": {
+    "srvprotianti": {
+      "head": "a86bc5a345dd13906a243d77d7af15bd77cf03fb"
+    },
+    "srvprotianti-desktop": {
+      "head": "6fdb4e0d91549d8cd2fc5609a5c9d1338246c164",
+      "version": "0.2.6"
+    },
+    "srvprotiantiweb": {
+      "head": "04f745e7c4c828a86afe634f176b93ecf8ad6799"
+    }
+  },
+  "engine": {
+    "head": "5e63f18fb6b9a6ddc651bc2e8847eec9689ccbff",
+    "coreHead": "e04144d62499c17d0cfa8313f9742434ef99c3a7",
+    "scriptFilesObserved": 13530,
+    "scriptSourceCommit": {
+      "repository": "https://github.com/301zrg/specials",
+      "commit": "50bd683e93e796d28869fad7381a34c9a50bf435",
+      "tag": null,
+      "subtree": "706",
+      "tree706": "e1e6eb7a3740307821b4b5108821c8ca9a15de22",
+      "note": "Old-ruling overrides only (ygopro/expansions/script). The base ygopro/script directory is not a single upstream commit; see scriptEnvironment."
+    },
+    "scriptEnvironment": {
+      "id": null,
+      "effectiveFromUnix": null,
+      "effectiveFrom": null,
+      "releaseBatch": null,
+      "releaseMode": "pending",
+      "table": "https://github.com/301zrg/specials/blob/master/706-meta/versions.json",
+      "baseScripts": "See publicLayout and engineAssetSource.layer",
+      "utilitySha256": "d5170344fd5481633e82f5999bc1cfbb60e98b783735d34b0e2c24d0060cbc6d",
+      "luaTreeSha256": "48a6ab675d761d1f47a1ee9080cca81968a5c61fd0b666810db194849f82cd1c",
+      "luaTreeDigest": "Effective tree specials/ > expansions/script/ > script/; per file CRLF->LF, sha256, lines name\\tsha sorted, sha256 of the lines",
+      "cards": {
+        "engineCdbSha256": "11b9df8a0830ac75211b17fb63b80d3039eeac66dc65b055f531bab863a0adc7",
+        "cardReaderSha256": "3c2b166cd7242cd467538f437db0c888ac292a82e5d30b8560858ab187a214f4",
+        "count": 5392
+      },
+      "observedAt": null
+    },
+    "linuxBinarySha256": null,
+    "linuxBinaryStatus": "No Linux production artifact: compile pinned inputs on native Linux, record provenance and SHA, then perform native acceptance.",
+    "cardLoadingStatus": "Production ygopro.exe loads only cards.cdb and expansions/*.cdb (no cards1 string, no database launch argument, empty expansions; checked 2026-10-30). The historical cards1.cdb is no longer part of the deployment set; a private SHA-identified copy is archived outside Git.",
+    "source": {
+      "repository": "https://github.com/mycard/ygopro.git",
+      "commit": "5e63f18fb6b9a6ddc651bc2e8847eec9689ccbff",
+      "coreCommit": "e04144d62499c17d0cfa8313f9742434ef99c3a7",
+      "scriptCommit": "5864b6f6e58d49738e0996b94e96655b51f420bf"
+    },
+    "buildDependencies": {
+      "lua": {
+        "url": "https://www.lua.org/ftp/lua-5.4.8.tar.gz",
+        "sha256": "4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae",
+        "archiveRoot": "lua-5.4.8",
+        "directory": "lua"
+      },
+      "event": {
+        "url": "https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz",
+        "sha256": "f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c",
+        "archiveRoot": "libevent-2.1.13-stable",
+        "directory": "event"
+      },
+      "sqlite": {
+        "url": "https://www.sqlite.org/2026/sqlite-amalgamation-3530300.zip",
+        "sha256": "646421e12aac110282ef8cc68f1a62d4bb15fc7b8f09da0b53e29ee690500431",
+        "archiveRoot": "sqlite-amalgamation-3530300",
+        "directory": "sqlite3"
+      },
+      "lzma": {
+        "url": "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz",
+        "sha256": "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0",
+        "archiveRoot": "xz-5.8.3",
+        "directory": "lzma"
+      },
+      "premake-linux": {
+        "url": "https://github.com/premake/premake-core/releases/download/v5.0.0-beta8/premake-5.0.0-beta8-linux.tar.gz",
+        "sha256": "63edd3e7461eebdd45b500a3c7e8ad4e7a67d68f230010f9a97cbb71b4ec59c8",
+        "executable": "premake5"
+      },
+      "premake-windows": {
+        "url": "https://github.com/premake/premake-core/releases/download/v5.0.0-beta8/premake-5.0.0-beta8-windows.zip",
+        "sha256": "e64ce2ed8778e0098f63674cca61fe33941b5f0c8d9a4afd651152bdea3758ab",
+        "executable": "premake5.exe"
+      }
+    },
+    "banlists": [
+      {
+        "scope": "production-snapshot-20261030",
+        "bytes": 666033,
+        "sha256": "c75a96b1bbe2ceb36db9a48e6b32ec01915bc8cfc36a9df812f4b0efac994338"
+      },
+      {
+        "scope": "current-local-full-list",
+        "sha256": "01e0efcfcf58523eceddde122c8aadb227fb36cf0fa98cb87cbf2159c0a50730",
+        "bytes": 436427,
+        "productionFileRecheckedThisTurn": false
+      },
+      {
+        "scope": "isolated-1103-only",
+        "sha256": "ea375c0874c8674aac515e6020aa7db85b372608eebeb15e6896fc108143a1cc",
+        "sourceRepository": "https://github.com/301zrg/srvprotiantiweb.git",
+        "sourceCommit": "1e0de539be2947504024502ff96085b95a7c064d",
+        "sourcePath": "resources-staging/1103/lflist.conf"
+      }
+    ],
+    "oldRulings": {
+      "repository": "https://github.com/301zrg/specials.git",
+      "commit": "50bd683e93e796d28869fad7381a34c9a50bf435",
+      "directory": "706",
+      "runtimeDirectory": "expansions/script",
+      "optional": true,
+      "globalCompatibility": "Generate specials/utility.lua from the selected base utility and special.lua; invoke Auxiliary.PreloadUds once after definition",
+      "productionEquivalentProven": false,
+      "note": "Assemble with the pinned historical layer and combined utility."
+    },
+    "publicLayout": {
+      "description": "Pinned upstream + base-layer.json, then 706 and combined utility. SHA256 of sorted LF-normalized name/tab/digest lines.",
+      "scriptTreeSha256": "7896220ff89ec19f85ed045ea550a0cde017e79cacf11b8ac23a55f6263d7554",
+      "scriptLuaFiles": 13530,
+      "overlayTreeSha256": "64beb4c8b94b9c35f37cfd8648a4031ea3f99b4e8f9310e0286a7d77e39a53a1",
+      "overlayLuaFiles": 1073,
+      "upstreamTreeSha256": "b702c76c6970e742c450edbdec1501398c8ee0b52822d64fbac48af090efe443"
+    }
+  },
+  "catalogSource": {
+    "repository": "https://github.com/301zrg/srvprotianti-resources.git",
+    "commit": "a6c3ec49f2856753b2d3c2bc13266dc98058e4fd",
+    "directory": "catalog"
+  },
+  "cardSearchSource": {
+    "repository": "https://github.com/301zrg/srvprotianti-resources.git",
+    "commit": "221516c857dbf42a064bc0ed669c333198758928",
+    "directory": "card-search",
+    "status": "Pinned resource commit; LFS objects required"
+  },
+  "cardSearch": {
+    "format": 2,
+    "note": "Pinned sources and prebuilt index. Baseline install never changes an existing active pointer. Release activation requires an explicit expected previous pointer. Independent of engine/catalog.",
+    "modern": {
+      "version": "modern-20261215-87122cba",
+      "files": [
+        {
+          "path": "modern/modern-20261215-87122cba/cards.en.cdb",
+          "bytes": 7909376,
+          "sha256": "a18bbcf349e17a72d8a5d1e993849dab4989058cb6ae9c3178bf57c6b410dd27"
+        },
+        {
+          "path": "modern/modern-20261215-87122cba/cards.ja.cdb",
+          "bytes": 11847680,
+          "sha256": "d27e12522b0e6b6e1c4efd3c41e852f53037936eb10aab8a0dd0a48f1f6528d8"
+        },
+        {
+          "path": "modern/modern-20261215-87122cba/cards.ko.cdb",
+          "bytes": 10540032,
+          "sha256": "18cc840176a3a4730195e81eb0c2d40f7991aa24238fb20c7252ba576ed5b823"
+        },
+        {
+          "path": "modern/modern-20261215-87122cba/cards.zh.cdb",
+          "bytes": 7908352,
+          "sha256": "59a77a5c197a97fca4903a310f91c17157b1c3bb0370428f3b806c7e91f1cd99"
+        },
+        {
+          "path": "modern/modern-20261215-87122cba/manifest.json",
+          "bytes": 2304,
+          "sha256": "697b5348af1b8e1d30cf8c692c8b548ce06f32a597bfcd04620329c213ffeae0"
+        }
+      ],
+      "manifestSha256": "697b5348af1b8e1d30cf8c692c8b548ce06f32a597bfcd04620329c213ffeae0"
+    },
+    "history": {
+      "version": "1103-201103-v8",
+      "files": [
+        {
+          "path": "history/1103-201103-v8/card-search.json",
+          "bytes": 374,
+          "sha256": "08a68601c89297f7c4c6905266980427c0ab206021b3c484286a10768e1ea85f"
+        },
+        {
+          "path": "history/1103-201103-v8/en-US/cards.cdb",
+          "bytes": 1703936,
+          "sha256": "1d7592ed53ceb024a87447f88862138a8f18db8ef66c3769f6cf4ce7db37e46d"
+        },
+        {
+          "path": "history/1103-201103-v8/en-US/strings.conf",
+          "bytes": 37861,
+          "sha256": "f3ff37e4fe22d42c2dcf6d6a8918b36bc1eb10cf8a4a1968941f15cba021f943"
+        },
+        {
+          "path": "history/1103-201103-v8/ja-JP/cards.cdb",
+          "bytes": 2424832,
+          "sha256": "b69cf96130069c943f877b4e5ac02aec6e48c3e438249adfe4af012b5fbd15fd"
+        },
+        {
+          "path": "history/1103-201103-v8/ja-JP/strings.conf",
+          "bytes": 49327,
+          "sha256": "6da5a083f97b567ba3022d46be59ae128ebf4275ccb405b6dd7631c8dbe9c668"
+        },
+        {
+          "path": "history/1103-201103-v8/ko-KR/cards.cdb",
+          "bytes": 2179072,
+          "sha256": "2b5b8d120e8837941e21f09540d6d9b7494ea30b40aec11734b6f6e3a9d5db00"
+        },
+        {
+          "path": "history/1103-201103-v8/ko-KR/strings.conf",
+          "bytes": 43554,
+          "sha256": "92bef52fd848f4937bda52e06937a89e7316297f43d4d9b710de291d6e3f1584"
+        },
+        {
+          "path": "history/1103-201103-v8/lflist.conf",
+          "bytes": 1511,
+          "sha256": "ea375c0874c8674aac515e6020aa7db85b372608eebeb15e6896fc108143a1cc"
+        },
+        {
+          "path": "history/1103-201103-v8/manifest.json",
+          "bytes": 3099,
+          "sha256": "158980d6bfcbcab35f90a70bcec3ef42fd41f8213c80d1843588e26f6e406e98"
+        },
+        {
+          "path": "history/1103-201103-v8/zh-CN/cards.cdb",
+          "bytes": 1695744,
+          "sha256": "11b9df8a0830ac75211b17fb63b80d3039eeac66dc65b055f531bab863a0adc7"
+        },
+        {
+          "path": "history/1103-201103-v8/zh-CN/strings.conf",
+          "bytes": 47506,
+          "sha256": "85596d3a71796227bed56b668728897610cc22a948c9884852ff0f94154100ae"
+        }
+      ],
+      "markerSha256": "6e289c07662229d4ad5aa07e465eaa3cb661ba07c0ffb4fe0d2f0cfb6580aac4"
+    },
+    "candidates": {
+      "history": []
+    },
+    "index": {
+      "modern": "modern-20261215-87122cba",
+      "history": "1103-201103-v8",
+      "path": "indexes/modern-20261215-87122cba__1103-201103-v8/search-index.sqlite",
+      "bytes": 37064704,
+      "sha256": "d07216dc716b8774dc12d8e7845d056175e3bbdfa712175830d1959e1ebb5123"
+    }
+  },
+  "resourceFingerprints": [
+    {
+      "scope": "engine",
+      "path": "cards.cdb",
+      "bytes": 1695744,
+      "sha256": "11b9df8a0830ac75211b17fb63b80d3039eeac66dc65b055f531bab863a0adc7",
+      "operatorRole": "Engine only, separate from catalog"
+    },
+    {
+      "scope": "engine",
+      "path": "lflist.conf",
+      "bytes": 666033,
+      "sha256": "c75a96b1bbe2ceb36db9a48e6b32ec01915bc8cfc36a9df812f4b0efac994338"
+    },
+    {
+      "scope": "catalog",
+      "path": "cards.zh.cdb",
+      "bytes": 8050688,
+      "sha256": "5f13245de4e665450858f66ef2f736a3d2f48cc7f0036961373a96a650cb6797"
+    },
+    {
+      "scope": "catalog",
+      "path": "cards.en.cdb",
+      "bytes": 8057856,
+      "sha256": "41f9f496d6df9c762b084f20f6d18560adb41c81c0ac4ac3aa1fa8714c137824"
+    },
+    {
+      "scope": "catalog",
+      "path": "cards.ja.cdb",
+      "bytes": 11808768,
+      "sha256": "ef751442241749dbd12196378767cf3e235fb86e04ca1b7077db115be7c98c06"
+    },
+    {
+      "scope": "catalog",
+      "path": "cards.ko.cdb",
+      "bytes": 10701824,
+      "sha256": "05506195b5411aa97de300b083efbfdc10489655b6235a5144b71c24cff92101"
+    }
+  ],
+  "releaseRule": "HEAD alone is not a deployable snapshot. Use release archive SHA and member manifest; explicitly review/include required untracked public code; keep private state in private joint backups.",
+  "repositoryVersionPurpose": "Reviewed main baselines before this preparation PR; not deployment artifact identities. Capture final archive/member hashes separately; no target host exists yet.",
+  "enginePoolSource": {
+    "repository": "https://github.com/301zrg/srvprotianti-resources.git",
+    "commit": "221516c857dbf42a064bc0ed669c333198758928",
+    "path": "engine/1103-v8/cards.cdb",
+    "bytes": 1695744,
+    "cardCount": 5392,
+    "sha256": "11b9df8a0830ac75211b17fb63b80d3039eeac66dc65b055f531bab863a0adc7"
+  },
+  "buildResourceFingerprints": [
+    {
+      "scope": "engine",
+      "path": "gframe/config.h",
+      "bytes": 1077,
+      "sha256": "c90b21a7750baf83a5f752edb1508be88fc8c8cb5e1bfcc44e3be8e509263508"
+    }
+  ],
+  "engineAssetSource": {
+    "repository": "https://github.com/301zrg/srvprotianti-resources.git",
+    "commit": "221516c857dbf42a064bc0ed669c333198758928",
+    "pool": "engine/1103-v8/cards.cdb",
+    "utility": {
+      "path": "engine/1103-v8/utility.lua",
+      "sha256": "d5170344fd5481633e82f5999bc1cfbb60e98b783735d34b0e2c24d0060cbc6d"
+    },
+    "banlist": {
+      "path": "engine/1103-v8/lflist.conf",
+      "sha256": "c75a96b1bbe2ceb36db9a48e6b32ec01915bc8cfc36a9df812f4b0efac994338",
+      "bytes": 666033
+    },
+    "note": "Pinned base plus historical layer. The effective tree includes the 706 overlay and combined utility.",
+    "layer": {
+      "path": "engine/1103-v8/base-layer.json",
+      "sha256": "0b31c7c5b09c9a0376327ff976dbc375e1a6122a4741b95337b554d228ee0f79"
+    }
+  },
+  "windowsInstallers": [
+    {
+      "file": "node-v24.15.0-x64.msi",
+      "url": "https://nodejs.org/dist/v24.15.0/node-v24.15.0-x64.msi",
+      "bytes": 32497664,
+      "sha256": "feffb8e5cb5ac47f793666636d496ef3e975be82c84c4da5d20e6aa8fa4eb806",
+      "signer": "OpenJS Foundation",
+      "officialShaPublished": true
+    },
+    {
+      "file": "python-3.14.10-amd64.exe",
+      "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe",
+      "bytes": 33498520,
+      "sha256": "92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965",
+      "signer": "Python Software Foundation",
+      "officialShaPublished": true
+    },
+    {
+      "file": "Git-2.56.1-64-bit.exe",
+      "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-64-bit.exe",
+      "bytes": 66870448,
+      "sha256": "c330c72e10b408cc39994bfefdb63542b0d93d21699325c3e0bd874af8a5a559",
+      "signer": "Johannes Schindelin",
+      "officialShaPublished": true
+    },
+    {
+      "file": "postgresql-17.12-1-windows-x64.exe",
+      "url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-1-windows-x64.exe",
+      "bytes": 416659176,
+      "sha256": "23bc416a9fee380f0d9ba1969647e374b43c4f37ce8ae5762f2ea59350f49fbc",
+      "signer": "EnterpriseDB Corporation",
+      "officialShaPublished": false
+    }
+  ],
+  "webResourceRevision": "1103-201103-v8"
+}

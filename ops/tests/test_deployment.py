@@ -61,6 +61,26 @@ class DeploymentTests(unittest.TestCase):
             rows.append({"id": name, "effectiveFromUnix": p["effectiveFromUnix"], "profileSha256": dep.ops.digest(folder / "profile.json")})
         dep.ops.write_json(root / "revisions/index.json", {"format": 1, "base": "706-v1", "environments": rows})
         self.assertEqual(dep.replay_check(root, "706-20261112")["ruleEnvironmentsVerified"], 2)
+        def bind_table(size):
+            p.update(format=2, cardsDataBytes=size, cardsDataSha256=dep.ops.digest(folder / "cards.data"))
+            dep.ops.write_json(folder / "profile.json", p)
+            rows[-1]["profileSha256"] = dep.ops.digest(folder / "profile.json")
+            dep.ops.write_json(root / "revisions/index.json", {"format": 1, "base": "706-v1", "environments": rows})
+
+        table = folder / "cards.data"
+        table.write_bytes(bytes(80))
+        bind_table(79)
+        with self.assertRaisesRegex(dep.ops.OpsError, "table size"):
+            dep.replay_check(root, name)
+        bind_table(160)
+        with self.assertRaisesRegex(dep.ops.OpsError, "size mismatch"):
+            dep.replay_check(root, name)
+        bind_table(80)
+        self.assertEqual(dep.replay_check(root, name)["ruleEnvironmentsVerified"], 2)
+        table.write_bytes(b"x" * 80)
+        with self.assertRaisesRegex(dep.ops.OpsError, "fingerprint"):
+            dep.replay_check(root, name)
+        table.write_bytes(bytes(80))
         (root / "revisions/706-20260907/delta.data").write_bytes(b"wrong")
         with self.assertRaisesRegex(dep.ops.OpsError, "fingerprint"):
             dep.replay_check(root, "706-20261112")
