@@ -207,19 +207,21 @@ def assemble(base, binary, pool, banlist, destination, versions, target, overlay
                 "Base Lua lacks constant.lua, utility.lua or procedure.lua")
     overlays = lua_files(overlay) if overlay else []
     overlay_inputs = []
+    runtime_dir = "specials"
     if overlay:
         overlay = checked_source(overlay)
         directory = profile["engine"]["oldRulings"].get("directory", "706")
         _, overlay_inputs = pinned_lua(overlay, profile["engine"]["oldRulings"]["commit"], overlays,
                                        "Old-ruling input", portable_relative(directory).as_posix() + "/")
-        ops.require(profile["engine"]["oldRulings"].get("runtimeDirectory", "specials") == "specials",
+        runtime_dir = profile["engine"]["oldRulings"].get("runtimeDirectory", "specials")
+        ops.require(runtime_dir in {"specials", "expansions/script"},
                     "Unsupported old-ruling runtime directory")
         ops.require("special.lua" in {name for name, _ in overlays} and "utility.lua" not in {name for name, _ in overlays},
                     "Overlay must supply special.lua; utility.lua is generated from the selected base")
         utility = merged_utility((base / "script" / "utility.lua").read_bytes(),
                                  (Path(overlay) / "special.lua").read_bytes())
     lua_inputs = [{**entry, "path": prefix + "/" + entry["path"]}
-                  for prefix, items in (("script", base_inputs), ("specials", overlay_inputs)) for entry in items]
+                  for prefix, items in (("script", base_inputs), (runtime_dir, overlay_inputs)) for entry in items]
     destination.mkdir(parents=True, exist_ok=False)
     runtime_binary = destination / ("ygopro.exe" if target == "windows" else "ygopro")
     shutil.copy2(binary, runtime_binary)
@@ -227,13 +229,13 @@ def assemble(base, binary, pool, banlist, destination, versions, target, overlay
         shutil.copy2(checked_source(dll), destination / dll.name)
     shutil.copy2(checked_source(pool), destination / "cards.cdb")
     shutil.copy2(banlist, destination / "lflist.conf")
-    for subdir, items in (("script", scripts), ("specials", overlays)):
+    for subdir, items in (("script", scripts), (runtime_dir, overlays)):
         for name, filename in items:
             target_file = destination / subdir / name
             target_file.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(filename, target_file)
     if overlay:
-        (destination / "specials" / "utility.lua").write_bytes(utility)
+        (destination / runtime_dir / "utility.lua").write_bytes(utility)
     manifest = {"format": 2, "platform": target, "capturedAt": ops.now(),
                 "baseLuaCommit": script_head, "baseLuaCommitVerified": True,
                 "declaredSourceProfile": profile["engine"]["source"], "pool": pool_check(destination / "cards.cdb", versions),
@@ -288,7 +290,7 @@ def verify(engine, versions, target):
         ops.require(not any(name.startswith(("specials/", "expansions/script/")) for name in paths), "Unexpected old-ruling files")
     expected_lua = {row["path"] for row in lua_inputs}
     if old is not None:
-        expected_lua.add(f"{old.get('runtimeDirectory', 'specials')}/utility.lua")
+        expected_lua.add(f"{runtime_dir}/utility.lua")
     ops.require({name for name in paths if name.lower().endswith(".lua")} == expected_lua,
                 "Engine Lua file list differs from source inputs")
     ops.require(check_banlist(engine / "lflist.conf", profile), "Unreviewed banlist SHA or byte count")
