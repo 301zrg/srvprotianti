@@ -43,10 +43,10 @@
     "scriptFilesObserved": 13530,
     "scriptSourceCommit": {
       "repository": "https://github.com/301zrg/specials",
-      "commit": "50bd683e93e796d28869fad7381a34c9a50bf435",
+      "commit": "ba8997ec15ea3144da36b93f0eb1e2c23f8c20af",
       "tag": null,
       "subtree": "706",
-      "tree706": "e1e6eb7a3740307821b4b5108821c8ca9a15de22",
+      "tree706": "f0245dd3156eecb32bac92813f584ed04af9aba2",
       "note": "Old-ruling overrides only (ygopro/expansions/script). The base ygopro/script directory is not a single upstream commit; see scriptEnvironment."
     },
     "scriptEnvironment": {
@@ -58,7 +58,7 @@
       "table": "https://github.com/301zrg/specials/blob/master/706-meta/versions.json",
       "baseScripts": "See publicLayout and engineAssetSource.layer",
       "utilitySha256": "d5170344fd5481633e82f5999bc1cfbb60e98b783735d34b0e2c24d0060cbc6d",
-      "luaTreeSha256": "48a6ab675d761d1f47a1ee9080cca81968a5c61fd0b666810db194849f82cd1c",
+      "luaTreeSha256": "6fa25f56cdd1167510a4b58d47a474b52a781b5eb11fcc59fb718ff21f931b4c",
       "luaTreeDigest": "Effective tree specials/ > expansions/script/ > script/; per file CRLF->LF, sha256, lines name\\tsha sorted, sha256 of the lines",
       "cards": {
         "engineCdbSha256": "11b9df8a0830ac75211b17fb63b80d3039eeac66dc65b055f531bab863a0adc7",
@@ -134,7 +134,7 @@
     ],
     "oldRulings": {
       "repository": "https://github.com/301zrg/specials.git",
-      "commit": "50bd683e93e796d28869fad7381a34c9a50bf435",
+      "commit": "ba8997ec15ea3144da36b93f0eb1e2c23f8c20af",
       "directory": "706",
       "runtimeDirectory": "expansions/script",
       "optional": true,
@@ -144,10 +144,10 @@
     },
     "publicLayout": {
       "description": "Pinned upstream + base-layer.json, then 706 and combined utility. SHA256 of sorted LF-normalized name/tab/digest lines.",
-      "scriptTreeSha256": "7896220ff89ec19f85ed045ea550a0cde017e79cacf11b8ac23a55f6263d7554",
+      "scriptTreeSha256": "cca6446966459e99477833c0a887245f64199f6879df2c7a3cbf023bbb956cfa",
       "scriptLuaFiles": 13530,
-      "overlayTreeSha256": "64beb4c8b94b9c35f37cfd8648a4031ea3f99b4e8f9310e0286a7d77e39a53a1",
-      "overlayLuaFiles": 1073,
+      "overlayTreeSha256": "58ff9be6c5f906364814c2b078c78e134f2322cca2716d7128054cf3ed66c623",
+      "overlayLuaFiles": 1074,
       "upstreamTreeSha256": "b702c76c6970e742c450edbdec1501398c8ee0b52822d64fbac48af090efe443"
     }
   },
@@ -311,7 +311,7 @@
   "repositoryVersionPurpose": "Reviewed main baselines before this preparation PR; not deployment artifact identities. Capture final archive/member hashes separately; no target host exists yet.",
   "enginePoolSource": {
     "repository": "https://github.com/301zrg/srvprotianti-resources.git",
-    "commit": "221516c857dbf42a064bc0ed669c333198758928",
+    "commit": "b9f13489ecb0c9dcbfe14d2a49e0df48c42bf829",
     "path": "engine/1103-v8/cards.cdb",
     "bytes": 1695744,
     "cardCount": 5392,
@@ -327,7 +327,7 @@
   ],
   "engineAssetSource": {
     "repository": "https://github.com/301zrg/srvprotianti-resources.git",
-    "commit": "221516c857dbf42a064bc0ed669c333198758928",
+    "commit": "b9f13489ecb0c9dcbfe14d2a49e0df48c42bf829",
     "pool": "engine/1103-v8/cards.cdb",
     "utility": {
       "path": "engine/1103-v8/utility.lua",
@@ -341,7 +341,7 @@
     "note": "Pinned base plus historical layer. The effective tree includes the 706 overlay and combined utility.",
     "layer": {
       "path": "engine/1103-v8/base-layer.json",
-      "sha256": "0b31c7c5b09c9a0376327ff976dbc375e1a6122a4741b95337b554d228ee0f79"
+      "sha256": "78c5f0ed70acbeb0a23fe3ae5cef30d0fd81b03889eae45d9c9c6596a33b4ffc"
     }
   },
   "windowsInstallers": [
