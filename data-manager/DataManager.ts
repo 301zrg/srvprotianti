@@ -74,11 +74,12 @@ export class DataManager {
 						throw new Error('Rollback requested.');
 					}
 				});
-			} else {
-				await fun(this.db.manager);
+				return true;
 			}
+			return await fun(this.db.manager);
 		} catch (e) {
 			this.log.warn(`Transaction failed: ${e.toString()}`);
+			return false;
 		}
 	}
 	async init() {
@@ -449,7 +450,7 @@ export class DataManager {
 		duelLog.duelCount = duelCount;
 		const players = playerInfos.map(p => DuelLogPlayer.fromDuelLogPlayerInfo(p));
 		let savedDuelLog: DuelLog | null = null;
-		await this.transaction(async (mdb) => {
+		const committed = await this.transaction(async (mdb) => {
 			try {
 				savedDuelLog = await mdb.save(duelLog);
 				for (let player of players) {
@@ -462,7 +463,7 @@ export class DataManager {
 				return false;
 			}
 		});
-		return savedDuelLog;
+		return committed ? savedDuelLog : null;
 	}
 	async getUser(key: string) {
 		const repo = this.db.getRepository(User);

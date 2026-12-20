@@ -158,7 +158,7 @@
   },
   "cardSearchSource": {
     "repository": "https://github.com/301zrg/srvprotianti-resources.git",
-    "commit": "f552d26810c22bb7b5d0565623d36b136de24dee",
+    "commit": "221516c857dbf42a064bc0ed669c333198758928",
     "directory": "card-search",
     "status": "Pinned resource commit; LFS objects required"
   },
@@ -197,75 +197,75 @@
       "manifestSha256": "697b5348af1b8e1d30cf8c692c8b548ce06f32a597bfcd04620329c213ffeae0"
     },
     "history": {
-      "version": "1103-201103-v7",
+      "version": "1103-201103-v8",
       "files": [
         {
-          "path": "history/1103-201103-v7/card-search.json",
+          "path": "history/1103-201103-v8/card-search.json",
           "bytes": 374,
-          "sha256": "6e289c07662229d4ad5aa07e465eaa3cb661ba07c0ffb4fe0d2f0cfb6580aac4"
+          "sha256": "08a68601c89297f7c4c6905266980427c0ab206021b3c484286a10768e1ea85f"
         },
         {
-          "path": "history/1103-201103-v7/en-US/cards.cdb",
-          "bytes": 1544192,
-          "sha256": "dbe04ae2111503b3586fd07223b4f56f1e47419a40773a7a7c5ca82fd3ce6f7c"
+          "path": "history/1103-201103-v8/en-US/cards.cdb",
+          "bytes": 1703936,
+          "sha256": "1d7592ed53ceb024a87447f88862138a8f18db8ef66c3769f6cf4ce7db37e46d"
         },
         {
-          "path": "history/1103-201103-v7/en-US/strings.conf",
-          "bytes": 37743,
-          "sha256": "726f9467495e8ed271035d712f2584b6e981539690cbf4237f50229d9b0bc823"
+          "path": "history/1103-201103-v8/en-US/strings.conf",
+          "bytes": 37861,
+          "sha256": "f3ff37e4fe22d42c2dcf6d6a8918b36bc1eb10cf8a4a1968941f15cba021f943"
         },
         {
-          "path": "history/1103-201103-v7/ja-JP/cards.cdb",
-          "bytes": 2224128,
-          "sha256": "5d3ee83941f2cbf2ff7cf3bc452be4210c5f0273af41a9a0f0a5bf2854bbf5d6"
+          "path": "history/1103-201103-v8/ja-JP/cards.cdb",
+          "bytes": 2424832,
+          "sha256": "b69cf96130069c943f877b4e5ac02aec6e48c3e438249adfe4af012b5fbd15fd"
         },
         {
-          "path": "history/1103-201103-v7/ja-JP/strings.conf",
-          "bytes": 49184,
-          "sha256": "54718ad6eb701f2bbe1ec07fb0a52c09c4378a050a877857af555a1a1c77ef67"
+          "path": "history/1103-201103-v8/ja-JP/strings.conf",
+          "bytes": 49327,
+          "sha256": "6da5a083f97b567ba3022d46be59ae128ebf4275ccb405b6dd7631c8dbe9c668"
         },
         {
-          "path": "history/1103-201103-v7/ko-KR/cards.cdb",
-          "bytes": 1994752,
-          "sha256": "a9b9d046a56c1e0f3fee1a17a4d59f26df378fab84f4e66d0268d0834d954a28"
+          "path": "history/1103-201103-v8/ko-KR/cards.cdb",
+          "bytes": 2179072,
+          "sha256": "2b5b8d120e8837941e21f09540d6d9b7494ea30b40aec11734b6f6e3a9d5db00"
         },
         {
-          "path": "history/1103-201103-v7/ko-KR/strings.conf",
-          "bytes": 43424,
-          "sha256": "2e7f725d7a6ba9db978a70cb738559a47de6a6f8e7bad11cc33fc9e1bfa2cf44"
+          "path": "history/1103-201103-v8/ko-KR/strings.conf",
+          "bytes": 43554,
+          "sha256": "92bef52fd848f4937bda52e06937a89e7316297f43d4d9b710de291d6e3f1584"
         },
         {
-          "path": "history/1103-201103-v7/lflist.conf",
+          "path": "history/1103-201103-v8/lflist.conf",
           "bytes": 1511,
           "sha256": "ea375c0874c8674aac515e6020aa7db85b372608eebeb15e6896fc108143a1cc"
         },
         {
-          "path": "history/1103-201103-v7/manifest.json",
-          "bytes": 3060,
-          "sha256": "08c87e33726099cbc7f4fe92fe3ae575198e3ef25b9d0810f67776e3e5cfb289"
+          "path": "history/1103-201103-v8/manifest.json",
+          "bytes": 3099,
+          "sha256": "158980d6bfcbcab35f90a70bcec3ef42fd41f8213c80d1843588e26f6e406e98"
         },
         {
-          "path": "history/1103-201103-v7/zh-CN/cards.cdb",
-          "bytes": 1531904,
-          "sha256": "3b086ea654e2412e0b8a204a095372b8c7c8358e7fb3e7c5ecb135bb9be56d8a"
+          "path": "history/1103-201103-v8/zh-CN/cards.cdb",
+          "bytes": 1695744,
+          "sha256": "11b9df8a0830ac75211b17fb63b80d3039eeac66dc65b055f531bab863a0adc7"
         },
         {
-          "path": "history/1103-201103-v7/zh-CN/strings.conf",
-          "bytes": 47314,
-          "sha256": "f387fb5904f9e2c6977470f1240bf2ef68bf1d453b9cffa4b4f7711767a08191"
+          "path": "history/1103-201103-v8/zh-CN/strings.conf",
+          "bytes": 47506,
+          "sha256": "85596d3a71796227bed56b668728897610cc22a948c9884852ff0f94154100ae"
         }
       ],
-      "markerSha256": "6e289c07662229d4ad5aa07e465eaa3cb661ba07c0ffb4fe0d2f0cfb6580aac4"
+      "markerSha256": "08a68601c89297f7c4c6905266980427c0ab206021b3c484286a10768e1ea85f"
     },
     "candidates": {
       "history": []
     },
     "index": {
       "modern": "modern-20261215-87122cba",
-      "history": "1103-201103-v7",
-      "path": "indexes/modern-20261215-87122cba__1103-201103-v7/search-index.sqlite",
-      "bytes": 37191680,
-      "sha256": "fbefbfde386fef357d369cfb97d09d9db24975b3cf43f1582c09c1cdb6760115"
+      "history": "1103-201103-v8",
+      "path": "indexes/modern-20261215-87122cba__1103-201103-v8/search-index.sqlite",
+      "bytes": 37064704,
+      "sha256": "d07216dc716b8774dc12d8e7845d056175e3bbdfa712175830d1959e1ebb5123"
     }
   },
   "resourceFingerprints": [

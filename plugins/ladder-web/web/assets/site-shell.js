@@ -61,6 +61,8 @@
   function saveAccount(value) {
     var account = {username: String(value.username || '').trim(), password: String(value.password || ''), rememberPassword: value.rememberPassword === true};
     if (/[\0\r\n\\$]/.test(account.username) || account.username.length > 19) throw new Error('Invalid account');
+    if (account.username && account.password &&
+        account.username.length + 1 + account.password.length > 19) throw new Error('Invalid account');
     memoryAccount = account;
     var persistent = {username: account.username, rememberPassword: account.rememberPassword};
     if (account.rememberPassword) persistent.password = account.password;
