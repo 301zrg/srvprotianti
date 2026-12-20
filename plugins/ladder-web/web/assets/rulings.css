@@ -207,6 +207,7 @@
 .rulings-sidebar {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   border: 1px solid #2e4257;
   border-radius: 10px;
   background: #1a2634;
@@ -229,8 +230,13 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  flex: 0 0 auto;
+  align-items: stretch;
   gap: 6px;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   padding: 11px 12px 11px 14px;
   border: 1px solid #2a3c4f;
   border-radius: 8px;
@@ -264,6 +270,7 @@
   background: var(--cat-color, #7ec4ff);
 }
 .rulings-item-title {
+  width: 100%;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
@@ -275,8 +282,10 @@
 }
 .rulings-item-meta {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 7px;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
   font-size: 11.5px;
   color: #93b0ca;
@@ -303,10 +312,16 @@
   background: var(--cat-color, #7ec4ff);
 }
 .rulings-item-cards {
+  flex: 1 1 0;
   min-width: 0;
-  white-space: nowrap;
+  padding-top: 2px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .rulings-empty-box {
@@ -587,7 +602,7 @@
 @media (max-width: 860px) {
   .rulings-header h1 { font-size: 20px; }
   .rulings-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .rulings-sidebar {
     max-height: none;
