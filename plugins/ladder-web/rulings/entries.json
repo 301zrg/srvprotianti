@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "contentRevision": "1103-rulings-20261217-03",
+  "contentRevision": "1103-rulings-20261220-01",
   "reference": "https://github.com/301zrg/specials/blob/HEAD/706-meta/CHANGELOG.md",
-  "referenceVersion": "706-20261217",
+  "referenceVersion": "706-20261220",
   "entries": [
     {
       "id": "mind-crush-confirmation",
@@ -281,9 +281,11 @@
       "category": "resolution",
       "cardIds": [
         43711255,
+        79106360,
+        48686504,
         83764718
       ],
-      "sourceVersion": "706-20261110",
+      "sourceVersion": "706-20261220",
       "sources": [
         {
           "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%A1%D4%B6%D8%BB%DF%CE%E1%A1%D5&age=1",
@@ -300,20 +302,20 @@
       ],
       "text": {
         "zh": [
-          "禁止令：宣言的怪兽，能不能被其他卡的效果特殊召唤？（例：死者苏生(83764718)复活被宣言的怪兽）",
-          "宣言的怪兽，能不能被其他卡的效果特殊召唤？（例：死者苏生(83764718)复活被宣言的怪兽）\n能出场，但出场后不能攻击、不能主动改表示形式、效果无效、不能当融合/同调/超量素材\n\n融合召唤及仪式召唤是例外；另见本专题的融合/仪式召唤条目。"
+          "禁止令：宣言的怪兽，能不能被其他卡的效果特殊召唤？（例：死者苏生(83764718)、原本在场的混沌壶(79106360)洗回卡组后再翻出自己）",
+          "宣言的怪兽，能不能被其他卡的效果特殊召唤？（例：死者苏生(83764718)复活被宣言的怪兽；或禁止令生效前已在场的混沌壶(79106360)反转将自身洗回卡组后再翻出混沌壶、孤火花(48686504)解放自身后被洗回卡组再特召自己）\n能出场（无论翻出/选出的是不是刚才洗回去的那张，回到卡组后均按同一套规则处理），但出场后不能攻击、不能主动改表示形式、效果无效、不能当融合/同调/超量素材\n\n融合召唤及仪式召唤是例外；另见本专题的融合/仪式召唤条目。"
         ],
         "ja": [
-          "禁止令：宣言されたモンスターを 他のカードの効果 で特殊召喚できるか？（例：《死者蘇生》(83764718)で宣言されたモンスターを蘇生）",
-          "宣言されたモンスターを 他のカードの効果 で特殊召喚できるか？（例：《死者蘇生》(83764718)で宣言されたモンスターを蘇生）\nできる。ただし出た後は攻撃できず、自分で表示形式を変更できず、効果は無効、融合・シンクロ・エクシーズ素材にもできない\n\n融合召喚・儀式召喚は例外。関連する融合・儀式召喚の項目を参照。"
+          "禁止令：宣言されたモンスターを 他のカードの効果 で特殊召喚できるか？（例：《死者蘇生》(83764718)、適用前から場にあった《カオスポッド》(79106360)が自身をデッキに戻し再びめくった場合）",
+          "宣言されたモンスターを 他のカードの効果 で特殊召喚できるか？（例：《死者蘇生》(83764718)で蘇生；適用前から場にあった《カオスポッド》(79106360)が自身をデッキに戻して再びめくった場合や、《ローンファイア・ブロッサム》(48686504)が自身をリリース後にデッキへ戻され自身の効果で特殊召喚する場合を含む）\nできる（デッキに戻った時点で元の個体か区別せず同様に特殊召喚可能）。ただし出た後は攻撃できず、自分で表示形式を変更できず、効果は無効、融合・シンクロ・エクシーズ素材にもできない\n\n融合召喚・儀式召喚は例外。関連する融合・儀式召喚の項目を参照。"
         ],
         "en": [
-          "Prohibition：Can the declared monster be Special Summoned by another card's effect? (e.g. Monster Reborn(83764718) on a declared monster)",
-          "Can the declared monster be Special Summoned by another card's effect? (e.g. Monster Reborn(83764718) on a declared monster)\nYes, but after it comes out it cannot attack, cannot change its battle position on its own, its effects are negated, and it cannot be used as Fusion/Synchro/Xyz Material\n\nFusion and Ritual Summons are exceptions; see the separate Fusion/Ritual Summon entry."
+          "Prohibition：Can the declared monster be Special Summoned by another card's effect? (e.g. Monster Reborn(83764718), or Morphing Jar #2(79106360) shuffling itself back and excavating itself)",
+          "Can the declared monster be Special Summoned by another card's effect? (e.g. Monster Reborn(83764718) on a declared monster; also includes an already-activated effect from a copy on the field before Prohibition, such as Morphing Jar #2(79106360) shuffling itself back and excavating a Morphing Jar #2, or Lonefire Blossom(48686504) Tributed then shuffled back before resolving)\nYes (once returned to the Deck, copies are not distinguished and any excavated/chosen copy can be Special Summoned), but after it comes out it cannot attack, cannot change its battle position on its own, its effects are negated, and it cannot be used as Fusion/Synchro/Xyz Material\n\nFusion and Ritual Summons are exceptions; see the separate Fusion/Ritual Summon entry."
         ],
         "ko": [
-          "금지령：선언된 몬스터를 다른 카드의 효과로 특수 소환할 수 있는가? (예: 죽은 자의 소생(83764718)(Monster Reborn)으로 선언된 몬스터를 소생)",
-          "선언된 몬스터를 다른 카드의 효과로 특수 소환할 수 있는가? (예: 죽은 자의 소생(83764718)(Monster Reborn)으로 선언된 몬스터를 소생)\n가능. 단, 나온 뒤에는 공격할 수 없고, 스스로 표시 형식을 변경할 수 없으며, 효과는 무효가 되고, 융합·싱크로·엑시즈 소재로도 쓸 수 없음\n\n융합 소환과 의식 소환은 예외이다. 별도의 융합·의식 소환 항목을 참조한다."
+          "금지령：선언된 몬스터를 다른 카드의 효과로 특수 소환할 수 있는가? (예: 죽은 자의 소생(83764718), 적용 전 필드에 있던 카오스 포드(79106360)가 자신을 덱으로 되돌린 뒤 다시 넘겨 나온 경우)",
+          "선언된 몬스터를 다른 카드의 효과로 특수 소환할 수 있는가? (예: 죽은 자의 소생(83764718)(Monster Reborn)으로 소생; 적용 전 필드에 있던 카오스 포드(79106360)(Morphing Jar #2)가 자신을 덱으로 되돌린 뒤 다시 넘겨 나오거나, 론 파이어 블로섬(48686504)(Lonefire Blossom)이 릴리스 후 덱으로 되돌아가 자신의 발동된 효과로 특수 소환되는 경우 포함)\n가능 (덱으로 돌아간 시점에 원래 개체인지 구분하지 않고 동일하게 특수 소환 가능). 단, 나온 뒤에는 공격할 수 없고, 스스로 표시 형식을 변경할 수 없으며, 효과는 무효가 되고, 융합·싱크로·엑시즈 소재로도 쓸 수 없음\n\n융합 소환과 의식 소환은 예외이다. 별도의 융합·의식 소환 항목을 참조한다."
         ]
       },
       "keywords": []
