@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "contentRevision": "1103-rulings-20261220-01",
+  "contentRevision": "1103-rulings-20261228-01",
   "reference": "https://github.com/301zrg/specials/blob/HEAD/706-meta/CHANGELOG.md",
-  "referenceVersion": "706-20261220",
+  "referenceVersion": "706-20261221",
   "entries": [
     {
       "id": "mind-crush-confirmation",
@@ -3845,7 +3845,14 @@
       "cardIds": [
         56840658,
         76218643,
-        59312550
+        59312550,
+        80402389,
+        76891401,
+        3370104,
+        37115575,
+        18271561,
+        99342953,
+        60406591
       ],
       "sourceVersion": "706-20261217",
       "sources": [
@@ -4006,6 +4013,1011 @@
         "ko": [
           "706 서버 재현 보류 항목 목록 (2026-12-17)",
           "엔진 제약과 유지 비용으로 인해 킬러 토마토+극성수 탕그뇨스트 체인 순서, 퀴즈(공개된 묘지 기록 회수 불가), 폴 포지션(무한 루프 행동 제한 보류), 겁쟁이의 2008년 발동 금지(파괴 내성 및 EP 종료는 유지) 4건은 재현 보류입니다. 에이린과 일렉다람쥐는 개선된 Lua 근사 구현을 사용합니다."
+        ]
+      }
+    },
+    {
+      "id": "damage-step-direct-negate",
+      "category": "battle",
+      "cardIds": [
+        24696097,
+        88307361,
+        53347303,
+        51447164,
+        6150044
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%83%BB%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%80%8B&age=15",
+          "date": "2014-03-26",
+          "age": 15
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E8%B6%85%E5%8F%A4%E6%B7%B1%E6%B5%B7%E7%8E%8B%E3%82%B7%E3%83%BC%E3%83%A9%E3%82%AB%E3%83%B3%E3%82%B9%E3%80%8B&age=31",
+          "date": "2011-08-20",
+          "age": 31
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%EF%BC%B4%EF%BC%A7%20%E3%83%96%E3%83%AC%E3%83%BC%E3%83%89%E3%83%BB%E3%82%AC%E3%83%B3%E3%83%8A%E3%83%BC%E3%80%8B&age=49",
+          "date": "2011-02-11",
+          "age": 49
+        },
+        {
+          "url": "https://github.com/301zrg/specials/pull/11",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "keywords": [
+        "流星龙",
+        "伤步",
+        "伤判",
+        "伤害步骤",
+        "伤害计算时",
+        "超古深海王",
+        "空棘鱼",
+        "青眼光龙",
+        "科技属 刃枪手",
+        "天位骑士",
+        "シューティング・スター・ドラゴン",
+        "超古深海王シーラカンス",
+        "青眼の光龍",
+        "TG ブレード・ガンナー",
+        "アルカナ ナイトジョーカー",
+        "ダメージステップ",
+        "Shooting Star Dragon",
+        "Superancient Deepsea King Coelacanth",
+        "Blue-Eyes Shining Dragon",
+        "T.G. Blade Blaster",
+        "Arcana Knight Joker",
+        "Damage Step",
+        "슈팅 스타 드래곤",
+        "초고심해왕 실러캔스",
+        "푸른 눈의 빛룡",
+        "TG 블레이드 건맨",
+        "아르카나 나이트 조커",
+        "데미지 스텝"
+      ],
+      "text": {
+        "zh": [
+          "伤害步骤与伤害计算时的直接连锁无效（流星龙、空棘鱼、青眼光龙、刃枪手、天位骑士）",
+          "2014-03-26 改判前，直接连锁并无效效果的诱发即时效果在伤害步骤仍有应答窗口：流星龙（无效破坏效果）、超古深海王 空棘鱼、青眼光龙与天位骑士均可在伤害步骤及伤害计算时发动；科技属 刃枪手可在伤害步骤对应对方发动且实际取自身为对象的魔陷卡（不含伤害计算时与己方卡）。龙战士无效通常陷阱的效果在伤害步骤不能发动。706-20261217 已恢复。"
+        ],
+        "ja": [
+          "ダメージステップ・ダメージ計算時の直接チェーン無効（シューティング・スター等 5 種）",
+          "2014-03-26 の裁定変更以前、効果を直接無効にする誘発即時効果はダメージステップでも発動可能でした。シューティング・スター・ドラゴン（破壊効果無効）、超古深海王シーラカンス、青眼の光龍、アルカナ ナイトジョーカーはダメージステップおよびダメージ計算時に発動でき、TG ブレード・ガンナーは相手が発動し自身を対象とする魔法・罠に対してダメージステップで発動できます（ダメージ計算時は不可）。ドラゴン・ウォリアーはダメージステップ発動不可です（706-20261217 復元済み）。"
+        ],
+        "en": [
+          "Direct Chain Negation in the Damage Step / Damage Calculation (Shooting Star Dragon, Coelacanth, etc.)",
+          "Before the 2014-03-26 ruling change, Quick Effects that directly chain to negate an effect still had Damage Step windows: Shooting Star Dragon (destruction-negation), Superancient Deepsea King Coelacanth, Blue-Eyes Shining Dragon, and Arcana Knight Joker can activate in the Damage Step and during damage calculation; T.G. Blade Blaster can respond during the Damage Step (not damage calculation) to an opponent's Spell/Trap Card that targets it. Ryu Senshi cannot negate Normal Traps in the Damage Step (restored in 706-20261217)."
+        ],
+        "ko": [
+          "데미지 스텝·데미지 계산 시 직접 체인 무효 (슈팅 스타 드래곤·실러캔스 등 5종)",
+          "2014-03-26 재정 변경 이전에는 효과를 직접 무효로 하는 유발 즉시 효과도 데미지 스텝에 발동할 수 있었습니다. 슈팅 스타 드래곤(파괴 효과 무효), 초고심해왕 실러캔스, 푸른 눈의 빛룡, 아르카나 나이트 조커는 데미지 스텝 및 데미지 계산 시에 발동 가능하며, TG 블레이드 건맨은 상대가 발동해 자신을 대상으로 하는 마법/함정에 대해 데미지 스텝에 발동할 수 있습니다(데미지 계산 시 불가). 드래곤 워리어는 데미지 스텝 발동 불가입니다(706-20261217 복원)."
+        ]
+      }
+    },
+    {
+      "id": "already-negated-chain-no-destroy",
+      "category": "resolution",
+      "cardIds": [
+        58120309,
+        24696097,
+        88307361,
+        93016201,
+        25789292,
+        82732705
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%88%E3%83%BB%E3%83%AD%E3%83%BC%E3%83%89%E3%80%8B&age=43",
+          "date": "2012-05-18",
+          "age": 43
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E7%8E%8B%E5%AE%AE%E3%81%AE%E5%BC%BE%E5%9C%A7%E3%80%8B&age=44",
+          "date": "2011-08-07",
+          "age": 44
+        }
+      ],
+      "keywords": [
+        "星光大道",
+        "流星龙",
+        "空棘鱼",
+        "王宫的弹压",
+        "已被无效",
+        "不破坏",
+        "禁忌的圣杯",
+        "技能抽取",
+        "スターライト・ロード",
+        "シューティング・スター・ドラゴン",
+        "王宮の弾圧",
+        "禁じられた聖杯",
+        "スキルドレイン",
+        "Starlight Road",
+        "Shooting Star Dragon",
+        "Royal Oppression",
+        "Forbidden Chalice",
+        "Skill Drain",
+        "already negated",
+        "스타라이트 로드",
+        "왕궁의 탄압",
+        "금지된 성배",
+        "스킬 드레인"
+      ],
+      "text": {
+        "zh": [
+          "旧口径下已被无效的连锁不重复无效并破坏（星光大道、流星龙、空棘鱼、王宫的弹压）",
+          "2022-11-12 改判前口径（追溯采用星光大道 2012-05-17 首次明确答复，流星龙与空棘鱼同写法类比）：以「无效效果并破坏」处理的星光大道、流星龙、超古深海王 空棘鱼及王宫的弹压，若处理时对象效果已被禁忌的圣杯、技能抽取等无效，则不再重复无效，也不破坏原卡（星光大道亦不特召星尘龙）。无效「发动」的卡（如天罚、神之警告、星尘龙）不受此限。此外 706-20261217 同步拆分了王宫的弹压空翻卡片发动与付费无效入口。"
+        ],
+        "ja": [
+          "既に無効化されたチェーンは再無効・破壊しない（スターライト・ロード、流星龍、シーラカンス、王宮の弾圧）",
+          "2022-11-12 改定以前の基準（スターライト・ロード 2012-05-17 回答を遡及採用、シューティング・スターおよびシーラカンスに類推）：「効果を無効にし破壊する」処理を行うスターライト・ロード、シューティング・スター・ドラゴン、超古深海王シーラカンス、王宮の弾圧は、処理時に対象の効果が禁じられた聖杯やスキルドレイン等で既に無効化されている場合、破壊せず後続処理（スターダスト・ドラゴン特殊召喚等）も行いません。発動無効（天罰・神の警告等）は対象外です（706-20261217 で対応、王宮の弾圧の空発動と800払い無効も分離済み）。"
+        ],
+        "en": [
+          "Already-Negated Chain Effects Are Not Destroyed (Starlight Road, Shooting Star, Coelacanth, Royal Oppression)",
+          "Under the pre-2022-11-12 standard (retroactively adopting Starlight Road's 2012-05-17 ruling and applying it by analogy to Shooting Star Dragon and Coelacanth): when Starlight Road, Shooting Star Dragon, Superancient Deepsea King Coelacanth, or Royal Oppression resolves to negate an effect and destroy, if that effect is already negated by Forbidden Chalice, Skill Drain, etc., it stops without destroying (and Starlight Road does not summon Stardust Dragon). Activation negaters (Divine Wrath, Solemn Warning, Stardust Dragon) are unaffected. Royal Oppression's card-only flip and 800-LP negation are also split in 706-20261217."
+        ],
+        "ko": [
+          "이미 무효화된 체인 효과는 중복 무효 및 파괴하지 않음 (스타라이트 로드·슈팅 스타·실러캔스·왕궁의 탄압)",
+          "2022-11-12 재정 변경 이전 기준(스타라이트 로드 2012-05-17 답변 소급 적용, 슈팅 스타 및 실러캔스 유추): '효과를 무효로 하고 파괴'하는 스타라이트 로드, 슈팅 스타 드래곤, 초고심해왕 실러캔스, 왕궁의 탄압은 처리 시 대상 효과가 금지된 성배나 스킬 드레인 등으로 이미 무효화되어 있으면 파괴하지 않으며(스타라이트 로드는 스타더스트 드래곤도 특수 소환 불가) 처리를 종료합니다. 발동 무효(천벌·신의 경고 등)는 제외됩니다(706-20261217 반영)."
+        ]
+      }
+    },
+    {
+      "id": "flip-then-set-same-chain",
+      "category": "activation",
+      "cardIds": [
+        41356845,
+        35480699,
+        93747864
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E7%A1%AB%E9%85%B8%E3%81%AE%E3%81%9F%E3%81%BE%E3%81%A3%E3%81%9F%E8%90%BD%E3%81%A8%E3%81%97%E7%A9%B4%E3%80%8B&age=30",
+          "date": "2010-12-30",
+          "age": 30
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E8%A3%81%E5%AE%9A%E5%A4%89%E6%9B%B4&age=36",
+          "date": "2019-11-12",
+          "age": 36
+        }
+      ],
+      "keywords": [
+        "蓄积硫酸的落穴",
+        "硫酸落穴",
+        "日全食之书",
+        "沙漠之光",
+        "反转后盖回",
+        "同连锁盖回",
+        "硫酸のたまった落とし穴",
+        "皆既日蝕の書",
+        "砂漠の光",
+        "リバース",
+        "Acid Trap Hole",
+        "Book of Eclipse",
+        "Desert Sunlight",
+        "Flip then set",
+        "황산의 함정 속으로",
+        "개기일식의 서",
+        "사막의 빛",
+        "리버스"
+      ],
+      "text": {
+        "zh": [
+          "同一连锁内反转后重新盖回仍发动反转效果（硫酸落穴、日全食之书+沙漠之光等）",
+          "2019-11 改判前，怪兽在同一连锁处理中反转后又被盖回里侧守备（例如蓄积硫酸的落穴翻开守备超过 2000 的反转怪兽后盖回，或 C1 日全食之书连锁 C2 沙漠之光），只要连锁结束时仍在怪兽区并与原效果有关联，其反转诱发效果仍照常另开连锁发动（仍遵守错过时点、无合法对象及王宫的号令等限制，已发动后再盖回不重复发动）。706-20261217 已在 special.lua 统一还原（覆盖 130 张有效反转诱发）。"
+        ],
+        "ja": [
+          "同一チェーン内でリバース後に裏側守備へ戻ってもリバース効果は発動する",
+          "2019年11月の改定以前は、同一チェーン処理中にリバースしたモンスターが再び裏側守備表示になっても（《硫酸のたまった落とし穴》で守備力2000超のリバースモンスターを裏側に戻した場合や、C1皆既日蝕の書・C2砂漠の光など）、モンスターゾーンに残り関連性を保っていればチェーン終了後にリバース誘発効果が発動します（タイミングを逃す条件や王宮の号令等は通常通り適用）。706-20261217 で統一復元済みです。"
+        ],
+        "en": [
+          "Flip Effects Still Activate When Flipped Face-Down Again in the Same Chain",
+          "Before the Nov 2019 ruling change, if a monster is flipped face-up and then set face-down again during the same Chain (e.g. Acid Trap Hole flipping a >2000 DEF Flip monster back down, or CL1 Book of Eclipse / CL2 Desert Sunlight), its pending Flip trigger still activates in a new Chain as long as it remains related in the Monster Zone (normal timing, targeting, and Royal Command limits still apply). Restored globally in 706-20261217 across 130 legal 1103 Flip triggers."
+        ],
+        "ko": [
+          "동일 체인 중 리버스 후 다시 뒷면 수비가 되어도 리버스 효과 발동 (황산의 함정 속으로 등)",
+          "2019년 11월 재정 변경 이전에는 동일 체인 처리 중 리버스한 몬스터가 다시 뒷면 수비 표시로 돌아가더라도(예: 황산의 함정 속으로로 수비력 2000 초과의 리버스 몬스터를 뒤집었다가 덮은 경우, C1 개기일식의 서 / C2 사막의 빛 등), 몬스터 존에 남아 연관성을 유지한다면 체인 종료 후 리버스 유발 효과가 정상 발동합니다(타이밍 놓침·왕궁의 호령 등 일반 제한은 동일). 706-20261217에서 일괄 복원했습니다."
+        ]
+      }
+    },
+    {
+      "id": "shrink-original-atk-halving",
+      "category": "resolution",
+      "cardIds": [
+        55713623,
+        23171610
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E5%8F%8E%E7%B8%AE%E3%80%8B&age=17",
+          "date": "2011-08-29",
+          "age": 17
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E5%85%83%E3%80%85%E3%81%AE%E6%94%BB%E6%92%83%E5%8A%9B%EF%BC%88%E5%AE%88%E5%82%99%E5%8A%9B%EF%BC%89&age=18",
+          "date": "2011-08-29",
+          "age": 18
+        }
+      ],
+      "keywords": [
+        "收缩",
+        "限制解除",
+        "原本攻击力",
+        "一半",
+        "向上取整",
+        "収縮",
+        "リミッター解除",
+        "元々の攻撃力",
+        "Shrink",
+        "Limiter Removal",
+        "original ATK",
+        "수축",
+        "리미터 해제",
+        "원래 공격력"
+      ],
+      "text": {
+        "zh": [
+          "收缩：动态取原本攻击力一半（向上取整）及与限制解除等设攻效果的交互",
+          "1103 旧裁定下，收缩动态取目标原本攻击力的一半并向上取整，覆盖先前的一次性设攻（但不一律清除召唤定值、复制或攻守交换），保留仍适用的增攻、独立守备变化及结束阶段破坏。例：电子龙先发动限制解除再发动收缩时攻击力变为 1050，先收缩再限制解除变为 2100，两种顺序下均在结束阶段破坏。706-20261217 已修正。"
+        ],
+        "ja": [
+          "収縮：元々の攻撃力の半分（切り上げ）とリミッター解除等との処理",
+          "1103 の旧裁定では、《収縮》は対象モンスターの元々の攻撃力の半分（端数切り上げ）を動的に適用し、先の一時的な攻撃力変更を上書きします（召喚時の固定値・コピー・攻守入替は一律消去せず、独立した守備変更やエンドフェイズ破壊も維持）。例：サイバー・ドラゴンにリミッター解除→収縮なら攻撃力1050、収縮→リミッター解除なら2100となり、いずれもエンドフェイズに破壊されます（706-20261217 修正済み）。"
+        ],
+        "en": [
+          "Shrink: Dynamic Halving of Original ATK (Rounded Up) and Limiter Removal Interaction",
+          "Under 1103 rulings, Shrink dynamically halves original ATK (rounding up), overriding prior one-shot ATK settings (without wiping innate summon values, copied stats, or ATK/DEF swaps) while keeping independent DEF changes and delayed destruction. Example: on Cyber Dragon, Limiter Removal then Shrink yields 1050 ATK; Shrink then Limiter Removal yields 2100 ATK; in both orders it is still destroyed in the End Phase (fixed in 706-20261217)."
+        ],
+        "ko": [
+          "수축: 원래 공격력 절반(올림) 동적 적용 및 리미터 해제 등과의 상호작용",
+          "1103 구 재정에서 《수축》은 원래 공격력의 절반(소수점 올림)을 동적으로 적용하며 이전의 일회성 공격력 고정을 덮어씁니다(소환 시 결정값·복사·공수 교체는 일괄 삭제하지 않으며 독립된 수비 변화와 엔드 페이즈 파괴도 유지). 예: 사이버 드래곤에 리미터 해제 후 수축이면 1050, 수축 후 리미터 해제이면 2100이 되며 두 경우 모두 엔드 페이즈에 파괴됩니다(706-20261217 수정)."
+        ]
+      }
+    },
+    {
+      "id": "ritual-original-level-cost-down",
+      "category": "resolution",
+      "cardIds": [
+        46159582,
+        28429121,
+        59820352,
+        69035382,
+        8198712,
+        46052429
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%83%AA%E3%83%81%E3%83%A5%E3%82%A2%E3%81%AE%E5%84%80%E6%B0%B4%E9%8F%A1%E3%80%8B&age=7",
+          "date": "2010-08-06",
+          "age": 7
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%82%A8%E3%83%B3%E3%83%89%E3%83%BB%E3%82%AA%E3%83%96%E3%83%BB%E3%82%B6%E3%83%BB%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89%E3%80%8B&age=18",
+          "date": "2009-08-27",
+          "age": 18
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E4%BC%9D%E8%AA%AC%E3%81%AE%E9%83%BD%20%E3%82%A2%E3%83%88%E3%83%A9%E3%83%B3%E3%83%86%E3%82%A3%E3%82%B9%E3%80%8B&age=8",
+          "date": "2010-09-13",
+          "age": 8
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E9%AB%98%E7%AD%89%E5%84%80%E5%BC%8F%E8%A1%93%E3%80%8B&age=47",
+          "date": "2012-02-10",
+          "age": 47
+        }
+      ],
+      "keywords": [
+        "仪式魔法",
+        "原本等级",
+        "亚特兰蒂斯",
+        "代价降低",
+        "遗式的仪水镜",
+        "遗式世传的禁断秘术",
+        "大地赞颂",
+        "与奈落的契约",
+        "世界末日",
+        "高等仪式术",
+        "リチュアの儀水鏡",
+        "リチュアに伝わりし禁断の秘術",
+        "大地讃頌",
+        "奈落との契約",
+        "エンド・オブ・ザ・ワールド",
+        "高等儀式術",
+        "元々のレベル",
+        "Gishki Aquamirror",
+        "Forbidden Arts of the Gishki",
+        "Earth Chant",
+        "Contract with the Abyss",
+        "End of the World",
+        "Advanced Ritual Art",
+        "original Level",
+        "리추어의 의수경",
+        "리추어에게 전승되는 금단의 비술",
+        "대지 찬송",
+        "나락과의 계약",
+        "엔드 오브 더 월드",
+        "고등의식술"
+      ],
+      "text": {
+        "zh": [
+          "仪式魔法解放所需等级：参照仪式怪兽原本等级（仪水镜、禁断秘术、大地赞颂、与奈落的契约、世界末日）",
+          "2012-02 改判前，手牌仪式怪兽因《传说之都 亚特兰蒂斯》《代价降低》等降低等级时，遗式的仪水镜、遗式世传的禁断秘术、大地赞颂、与奈落的契约、世界末日仍按仪式怪兽的原本等级计算所需解放等级总和（被解放的祭品怪兽本身则按结算时的实际等级计算）。高等仪式术缺乏 2011-09-01 前直接问答，按本服维护者裁决维持按变化后的等级计算。706-20261217 已实装。"
+        ],
+        "ja": [
+          "儀式魔法のリリース必要レベル：儀式モンスターの元々のレベルを参照（儀水鏡・禁断の秘術・大地讃頌・奈落との契約・エンド・オブ・ザ・ワールド）",
+          "2012年2月の改定以前は、手札の儀式モンスターが《伝説の都 アトランティス》や《コストダウン》等でレベル低下していても、リチュアの儀水鏡・リチュアに伝わりし禁断の秘術・大地讃頌・奈落との契約・エンド・オブ・ザ・ワールドは儀式モンスターの元々のレベル合計を参照します（リリースする素材側は変化後のレベル）。高等儀式術は締切前直接回答がないため管理人裁定により変化後のレベルを維持しています（706-20261217 実装）。"
+        ],
+        "en": [
+          "Ritual Spell Tribute Levels Use the Ritual Monster's Original Level (Aquamirror, Forbidden Arts, Earth Chant, Contract with the Abyss, End of the World)",
+          "Before the Feb 2012 ruling change, even if a Ritual Monster in hand has its Level lowered by A Legendary Ocean or Cost Down, Gishki Aquamirror, Forbidden Arts of the Gishki, Earth Chant, Contract with the Abyss, and End of the World require Tributes matching the Ritual Monster's original Level (while Tributed monsters themselves use their current Levels). Advanced Ritual Art keeps the modified Level by maintainer ruling due to lack of a pre-cutoff direct Q&A (implemented in 706-20261217)."
+        ],
+        "ko": [
+          "의식 마법 릴리스 필요 레벨: 의식 몬스터의 원래 레벨 참조 (의수경·금단의 비술·대지 찬송·나락과의 계약·엔드 오브 더 월드)",
+          "2012년 2월 재정 변경 이전에는 패의 의식 몬스터가 《전설의 도시 아틀란티스》나 《코스트 다운》 등으로 레벨이 낮아져 있어도 리추어의 의수경·리추어에게 전승되는 금단의 비술·대지 찬송·나락과의 계약·엔드 오브 더 월드는 의식 몬스터의 원래 레벨 합계를 기준으로 합니다(릴리스 소재는 현재 레벨 기준). 고등의식술은 기준일 이전 직접 답변이 없어 관리자 재정으로 변경된 레벨을 유지합니다(706-20261217 반영)."
+        ]
+      }
+    },
+    {
+      "id": "spirit-temporary-banish-return",
+      "category": "resolution",
+      "cardIds": [
+        44877690,
+        2134346,
+        36261276
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E4%BA%9C%E7%A9%BA%E9%96%93%E7%89%A9%E8%B3%AA%E8%BB%A2%E9%80%81%E8%A3%85%E7%BD%AE%E3%80%8B&age=1",
+          "date": "2010-09-16",
+          "age": 1
+        }
+      ],
+      "keywords": [
+        "灵魂怪兽",
+        "暂时除外",
+        "亚空间物质传送装置",
+        "阿修罗",
+        "冰结界的神精灵",
+        "结束阶段回手",
+        "スピリットモンスター",
+        "亜空間物質転送装置",
+        "阿修羅",
+        "氷結界の神精霊",
+        "Spirit monster",
+        "Interdimensional Matter Transporter",
+        "Asura Priest",
+        "Sacred Spirit of the Ice Barrier",
+        "temporary banish",
+        "스피릿 몬스터",
+        "아공간 물질 전송장치",
+        "아수라",
+        "빙결계의 신정령"
+      ],
+      "text": {
+        "zh": [
+          "灵魂怪兽与冰结界的神精灵：暂时除外返场后仍保留结束阶段效果",
+          "依据 2009-01-13 直接问答，当回合通常召唤或反转的灵魂怪兽（含使用独立条件的冰结界的神精灵）被《亚空间物质传送装置》等暂时除外并于当回合结束阶段返回场上后，仍保留该回合结束阶段回手（或冰结界的神精灵弹回对方怪兽）的效果；若是之前回合就在场或跨至下回合准备阶段才返场，则不再触发。706-20261217 已修复。"
+        ],
+        "ja": [
+          "スピリットモンスター・氷結界の神精霊：一時除外から帰還してもエンドフェイズ効果を維持",
+          "2009-01-13 の回答に基づき、そのターンに召喚・リバースしたスピリットモンスター（独自条件の氷結界の神精霊を含む）が《亜空間物質転送装置》等で一時除外され同ターンエンドフェイズに帰還した場合、手札に戻る（または氷結界の神精霊のバウンス）効果がそのまま発動します。前ターン以前から場にあった場合や次ターン帰還の場合は発動しません（706-20261217 修正済み）。"
+        ],
+        "en": [
+          "Spirit Monsters & Sacred Spirit of the Ice Barrier Retain End Phase Effect After Temporary Banishment",
+          "Per the 2009-01-13 ruling, a Spirit monster (including Sacred Spirit of the Ice Barrier) Normal Summoned or flipped face-up this turn still retains its End Phase return-to-hand (or bounce) trigger if temporarily banished by Interdimensional Matter Transporter and returned in the same End Phase. Monsters summoned on a prior turn or returned on a later turn do not trigger (fixed in 706-20261217)."
+        ],
+        "ko": [
+          "스피릿 몬스터 및 빙결계의 신정령: 일시 제외 후 귀환해도 엔드 페이즈 효과 유지",
+          "2009-01-13 답변에 따라 그 턴에 일반 소환·리버스한 스피릿 몬스터(독자 조건의 빙결계의 신정령 포함)가 《아공간 물질 전송장치》 등으로 일시 제외되었다가 같은 턴 엔드 페이즈에 귀환하면 패로 돌아가는(또는 신정령의 바운스) 효과가 그대로 발동합니다. 이전 턴부터 필드에 있었거나 다음 턴에 귀환한 경우에는 발동하지 않습니다(706-20261217 수정)."
+        ]
+      }
+    },
+    {
+      "id": "imperial-custom-targeting-destruction",
+      "category": "activation",
+      "cardIds": [
+        9995766,
+        53567095
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E5%AE%AE%E5%BB%B7%E3%81%AE%E3%81%97%E3%81%8D%E3%81%9F%E3%82%8A%E3%80%8B&age=17",
+          "date": "2011-05-30",
+          "age": 17
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E5%AE%AE%E5%BB%B7%E3%81%AE%E3%81%97%E3%81%8D%E3%81%9F%E3%82%8A%E3%80%8B&age=22",
+          "date": "2011-08-05",
+          "age": 22
+        }
+      ],
+      "keywords": [
+        "宫廷的规矩",
+        "神鸟攻击",
+        "取对象破坏",
+        "永续陷阱",
+        "宮廷のしきたり",
+        "ゴッドバードアタック",
+        "Imperial Custom",
+        "Icarus Attack",
+        "궁정의 관습",
+        "갓버드 어택"
+      ],
+      "text": {
+        "zh": [
+          "宫廷的规矩：适用中不能以受保护的表侧永续陷阱作为取对象破坏目标",
+          "依据 2011-05-27 明确答复，宫廷的规矩已适用时，取对象破坏效果（如旋风、破坏者、沙尘之大龙卷、神鸟攻击等）不能选择受其保护的其他表侧永续陷阱作为破坏对象（例如神鸟攻击不能同时选表侧宫廷的规矩与另一张表侧永续陷阱）；仍有宫廷自身及其他合法对象时可正常发动。若先选对象再连锁翻开宫廷，已选的受保护卡结算时留场。706-20261217 已修复。"
+        ],
+        "ja": [
+          "宮廷のしきたり：適用中は保護対象の表側永続罠を破壊対象に選択不可",
+          "2011-05-27 の回答に基づき、《宮廷のしきたり》が既に適用されている場合、サイクロンやゴッドバードアタック等の対象を取る破壊効果は保護された他の表側永続罠を対象に選べません（ゴッドバードアタックで宮廷のしきたりと他の表側永続罠を同時に選ぶことも不可）。対象選択後にチェーンして宮廷を開いた場合は処理時に破壊されず場に残ります（706-20261217 修正済み）。"
+        ],
+        "en": [
+          "Imperial Custom: Protected Face-Up Continuous Traps Cannot Be Targeted for Destruction",
+          "Per the 2011-05-27 ruling, while Imperial Custom is active, targeting destruction effects (e.g. Mystical Space Typhoon, Breaker, Dust Tornado, Icarus Attack) cannot target other face-up Continuous Traps it protects (Icarus Attack cannot target both Imperial Custom and another face-up Continuous Trap). If Imperial Custom is chained after targets are chosen, the protected card simply remains on the field (fixed in 706-20261217)."
+        ],
+        "ko": [
+          "궁정의 관습: 적용 중 보호받는 앞면 지속 함정을 파괴 대상으로 선택 불가",
+          "2011-05-27 답변에 따라 《궁정의 관습》이 이미 적용 중이면 싸이크론·갓버드 어택 등 대상을 지정하는 파괴 효과로 보호받는 다른 앞면 지속 함정을 대상으로 고를 수 없습니다(갓버드 어택으로 궁정의 관습과 다른 앞면 지속 함정을 동시 지정 불가). 대상 지정 후 체인하여 궁정의 관습을 연 경우 처리 시 파괴되지 않고 필드에 남습니다(706-20261217 수정)."
+        ]
+      }
+    },
+    {
+      "id": "serpentine-princess-deck-activation",
+      "category": "activation",
+      "cardIds": [
+        71829750,
+        78700060,
+        93016201
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%83%8A%E3%83%BC%E3%82%AC%E3%80%8B&age=42",
+          "date": "2011-08-29",
+          "age": 42
+        }
+      ],
+      "keywords": [
+        "纳迦",
+        "主卡组发动",
+        "无法无效",
+        "死灵骑士",
+        "王宫的弹压",
+        "ナーガ",
+        "死霊騎士デスカリバー・ナイト",
+        "王宮の弾圧",
+        "Serpentine Princess",
+        "Doomcaliber Knight",
+        "Royal Oppression",
+        "뱀공주",
+        "사령 기사 데스칼리버 나이트",
+        "왕궁의 탄압"
+      ],
+      "text": {
+        "zh": [
+          "纳迦：从主卡组发动时不可被天罚、神之警告、表侧王宫的弹压等应答",
+          "1103 旧裁定下，纳迦回到卡组后在主卡组发动诱发效果时，天罚、神之警告、核成守护者、星尘龙、朱光之宣告者、剑斗兽战车及表侧王宫的弹压等直接对应无效的卡片均不能连锁发动（盖放的王宫的弹压仅可空翻卡片发动）；死灵骑士等强制连锁效果仍须发动并无效之，且纳迦留在主卡组。连锁旋风等非无效卡仍可正常应答。706-20261217 已还原。"
+        ],
+        "ja": [
+          "ナーガ：デッキ発動時は天罰・神の警告・表側王宮の弾圧等で無効チェーン不可",
+          "1103 の旧裁定では、《ナーガ》がデッキに戻りメインデッキから発動した際、天罰・神の警告・コアキメイル・ガーディアン・朱光の宣告者・表側表示の王宮の弾圧等の直接無効にする効果はチェーン発動できません（セット状態の王宮の弾圧はカード発動のみ可能）。死霊騎士デスカリバー・ナイト等の強制チェーンは発動し無効化されますが、ナーガはデッキに残ります（706-20261217 復元済み）。"
+        ],
+        "en": [
+          "Serpentine Princess: Cannot Be Chained to by Direct Negation When Activating in the Deck",
+          "Under 1103 rulings, when Serpentine Princess activates its trigger in the Main Deck, direct negation responses such as Divine Wrath, Solemn Warning, Koa'ki Meiru Guardian, Herald of Orange Light, Gladiator Beast War Chariot, and face-up Royal Oppression cannot chain (a Set Royal Oppression may only flip face-up without paying). Mandatory negators like Doomcaliber Knight still chain and negate it while Serpentine Princess remains in the Deck (restored in 706-20261217)."
+        ],
+        "ko": [
+          "뱀공주: 메인 덱 발동 시 천벌·신의 경고·앞면 왕궁의 탄압 등으로 체인 불가",
+          "1103 구 재정에서 《뱀공주》가 덱으로 돌아가 메인 덱에서 효과를 발동할 때 천벌·신의 경고·코아키메일 가디언·주광의 선고자·앞면 표시 왕궁의 탄압 등 직접 무효로 하는 카드는 체인 발동할 수 없습니다(세트된 왕궁의 탄압은 카드 발동만 가능). 사령 기사 데스칼리버 나이트 같은 강제 체인은 발동하여 무효화하지만 뱀공주는 덱에 남습니다(706-20261217 복원)."
+        ]
+      }
+    },
+    {
+      "id": "tualatin-and-success-probability-0",
+      "category": "activation",
+      "cardIds": [
+        27769400,
+        6859683
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%83%86%E3%83%A5%E3%82%A2%E3%83%A9%E3%83%86%E3%82%A3%E3%83%B3%E3%80%8B&age=63",
+          "date": "2009-12-14",
+          "age": 63
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%83%86%E3%83%A5%E3%82%A2%E3%83%A9%E3%83%86%E3%82%A3%E3%83%B3%E3%80%8B&age=72",
+          "date": "2010-08-14",
+          "age": 72
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E6%88%90%E5%8A%9F%E7%A2%BA%E7%8E%87%EF%BC%90%EF%BC%85%E3%80%8B&age=30",
+          "date": "2008-03-22",
+          "age": 30
+        }
+      ],
+      "keywords": [
+        "图拉丁",
+        "成功确率0%",
+        "战斗阶段抽到",
+        "确认额外卡组",
+        "テュアラティン",
+        "成功確率０％",
+        "Tualatin",
+        "Success Probability 0%",
+        "튜어라틴",
+        "성공확률 0%"
+      ],
+      "text": {
+        "zh": [
+          "图拉丁（战阶前已在手牌且限 1 张）与成功确率0%（先确认对方额外）",
+          "图拉丁须在战斗阶段开始时已在防守方手牌中才可满足特召条件，战斗阶段中途抽到/回手的图拉丁不可发动（09/12/13），且同一事件手里有复数张也只能发动 1 张（10/08/13）。成功确率0% 处理时只要对方额外卡组非空，须先双方确认一次对方额外卡组，其中融合怪兽满 2 只时再随机送去墓地 2 只（08/03/21；不足 2 只不送墓）。706-20261217 已还原。"
+        ],
+        "ja": [
+          "テュアラティン（BP開始前から手札かつ1体のみ）と成功確率０％（先にEX確認）",
+          "《テュアラティン》はバトルフェイズ開始前から手札にあったカードのみ発動可能で、バトルフェイズ中にドロー・回収したものは発動不可（09/12/13）、複数枚あっても1体のみ特殊召喚できます（10/08/13）。《成功確率０％》は処理時に相手のEXデッキが空でなければまず確認し、融合モンスターが2体以上いればランダムに2体を墓地へ送ります（08/03/21、706-20261217 復元済み）。"
+        ],
+        "en": [
+          "Tualatin (Must Be in Hand Before Battle Phase, Max 1) & Success Probability 0% (Reveal Extra Deck First)",
+          "Tualatin must already be in the defending player's hand at the start of the Battle Phase—copies drawn or added during the Battle Phase cannot activate (2009-12-13)—and only 1 copy can be Special Summoned per event (2010-08-13). On resolution of Success Probability 0%, if the opponent's Extra Deck is non-empty, check it first and then send 2 random Fusion Monsters if at least 2 exist (2008-03-21; restored in 706-20261217)."
+        ],
+        "ko": [
+          "튜어라틴(배틀 페이즈 전부터 패에 존재·1장 제한) 및 성공확률 0%(선 엑스트라 덱 확인)",
+          "《튜어라틴》은 배틀 페이즈 개시 시점에 이미 수비 측 패에 있던 카드만 발동 가능하며 배틀 페이즈 중 드로우·회수한 카드는 발동 불가(09/12/13), 여러 장 있어도 1장만 특수 소환할 수 있습니다(10/08/13). 《성공확률 0%》는 처리 시 상대 엑스트라 덱이 비어 있지 않으면 먼저 확인한 뒤 융합 몬스터가 2장 이상일 때 무작위 2장을 묘지로 보냅니다(08/03/21, 706-20261217 복원)."
+        ]
+      }
+    },
+    {
+      "id": "wiki-a-battle-shield-fiber-20261217",
+      "category": "battle",
+      "cardIds": [
+        78706415,
+        65240384,
+        75487237,
+        34294855,
+        47737087,
+        40591390,
+        56641453
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%90%E3%83%BC%E3%83%9D%E3%83%83%E3%83%89%E3%80%8B&age=63",
+          "date": "2011-08-25",
+          "age": 63
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%83%93%E3%83%83%E3%82%B0%E3%83%BB%E3%82%B7%E3%83%BC%E3%83%AB%E3%83%89%E3%83%BB%E3%82%AC%E3%83%BC%E3%83%89%E3%83%8A%E3%83%BC%E3%80%8B&age=49",
+          "date": "2011-08-05",
+          "age": 49
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%82%AB%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%AA%E3%83%96%E3%83%BB%E3%83%B4%E3%82%A1%E3%83%B3%E3%83%91%E3%82%A4%E3%82%A2%E3%80%8B&age=87",
+          "date": "2011-05-10",
+          "age": 87
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%EF%BC%A5%E3%83%BB%EF%BC%A8%EF%BC%A5%EF%BC%B2%EF%BC%AF%20%E3%83%A9%E3%83%B3%E3%83%91%E3%83%BC%E3%83%88%E3%82%AC%E3%83%B3%E3%83%8A%E3%83%BC%E3%80%8B&age=63",
+          "date": "2011-08-05",
+          "age": 63
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%EF%BC%A4%E2%88%92%EF%BC%A8%EF%BC%A5%EF%BC%B2%EF%BC%AF%20%E3%83%89%E3%83%AC%E3%83%83%E3%83%89%E3%82%AC%E3%82%A4%E3%80%8B&age=74",
+          "date": "2016-07-04",
+          "age": 74
+        }
+      ],
+      "keywords": [
+        "纤维壶",
+        "巨盾守卫者",
+        "中型盾守卫者",
+        "诅咒之吸血鬼",
+        "元素英雄 铁壁炮手",
+        "命运英雄 恐惧人",
+        "茧状衣",
+        "ファイバーポッド",
+        "ビッグ・シールド・ガードナー",
+        "ミドル・シールド・ガードナー",
+        "カース・オブ・ヴァンパイア",
+        "E・HERO ランパートガンナー",
+        "D-HERO ドレッドガイ",
+        "コクーン・ヴェール",
+        "Fiber Jar",
+        "Big Shield Gardna",
+        "Mid Shield Gardna",
+        "Vampire's Curse",
+        "Elemental HERO Rampart Blaster",
+        "Destiny HERO - Dreadmaster",
+        "Cocoon Veil",
+        "파이버 포드",
+        "빅 실드 가드너",
+        "미들 실드 가드너",
+        "커스 오브 뱀파이어",
+        "엘리멘틀 히어로 램파트 건맨",
+        "데스티니 히어로 드레드 가이",
+        "코쿤 베일"
+      ],
+      "text": {
+        "zh": [
+          "战斗与伤害旧裁定单卡（纤维壶、巨盾/中型盾守卫者、诅咒之吸血鬼、铁壁炮手、恐惧人、茧状衣）",
+          "706-20261217 恢复 7 张战斗/伤害类 1103 旧裁定：纤维壶战破已确定时翻转效果仍把自身洗回卡组；巨盾守卫者/中型盾守卫者盖放时在取自身为唯一对象的魔法结算中翻开并无效（按结算时状态处理）；诅咒之吸血鬼战破送墓选发付 500 可被神之警告连锁，下一准备阶段处理复活；元素英雄 铁壁炮手守备直攻须有直攻权且借外部直攻也减半；命运英雄 恐惧人特召时控制者本回合战伤归零（追溯 2016-07-04，离场仍适用）；茧状衣双方本回合效伤归零。"
+        ],
+        "ja": [
+          "戦闘・ダメージ系単カード旧裁定（ファイバーポッド、ガードナー2種、吸血鬼、ランパートガンナー、ドレッドガイ、コクーン・ヴェール）",
+          "706-20261217 で7種の旧裁定を復元：ファイバーポッドは戦闘破壊確定時でも自身をデッキに戻す；ビッグ／ミドル・シールド・ガードナーは自身のみを対象とする魔法の処理時に表側にして無効；カース・オブ・ヴァンパイアは500払いに神の警告がチェーン可能で次SPに蘇生処理；ランパートガンナーは直接攻撃権が必要で外部付与でも半減；ドレッドガイは特殊召喚時コントローラーへの戦闘ダメージをターン中0（2016年回答遡及、離場後も維持）；コクーン・ヴェールは双方の効果ダメージを0。"
+        ],
+        "en": [
+          "Battle & Damage Individual Rulings (Fiber Jar, Big/Mid Shield Gardna, Vampire's Curse, Rampart Blaster, Dreadmaster, Cocoon Veil)",
+          "Restored in 706-20261217: Fiber Jar shuffles itself into the Deck even when marked for battle destruction; Big/Mid Shield Gardna flip face-up and negate a Spell targeting only the set card at resolution; Vampire's Curse pays 500 on battle destruction (chainable by Solemn Warning) and resolves revival next Standby Phase; Rampart Blaster requires direct-attack permission in Defense Position and halves damage even via external permission; Dreadmaster reduces all battle damage to its controller to 0 for the turn even if it leaves the field (2016 ruling applied retroactively); Cocoon Veil prevents effect damage to both players for the turn."
+        ],
+        "ko": [
+          "전투·데미지 단일 카드 구 재정 (파이버 포드, 가드너 2종, 커스 오브 뱀파이어, 램파트 건맨, 드레드 가이, 코쿤 베일)",
+          "706-20261217에서 7종 복원: 파이버 포드는 전투 파괴 확정 시에도 자신을 덱으로 되돌림; 빅/미들 실드 가드너는 자신만 대상인 마법 처리 시 앞면이 되어 무효; 커스 오브 뱀파이어는 500 지불에 신의 경고 체인 가능·다음 SP에 소생 처리; 램파트 건맨은 직접 공격권이 필요하며 외부 부여 시에도 데미지 반감; 드레드 가이는 특수 소환 시 컨트롤러의 전투 데미지를 턴 중 0(2016 답변 소급, 이탈 후도 유지); 코쿤 베일은 양측 효과 데미지 0."
+        ]
+      }
+    },
+    {
+      "id": "wiki-a-activation-summon-20261217",
+      "category": "activation",
+      "cardIds": [
+        96316857,
+        34487429,
+        24838456,
+        12953226,
+        21340051,
+        36931229,
+        40240595
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%83%AA%E3%82%B5%E3%82%A4%E3%82%AF%E3%83%AB%E3%80%8B&age=37",
+          "date": "2011-08-03",
+          "age": 37
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E8%99%B9%E3%81%AE%E5%8F%A4%E4%BB%A3%E9%83%BD%E5%B8%82%EF%BC%8D%E3%83%AC%E3%82%A4%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%BB%E3%83%AB%E3%82%A4%E3%83%B3%E3%80%8B&age=74",
+          "date": "2011-08-09",
+          "age": 74
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E8%99%9A%E7%84%A1%E3%82%92%E5%91%BC%E3%81%B6%E5%91%AA%E6%96%87%E3%80%8B&age=47",
+          "date": "2008-06-15",
+          "age": 47
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E5%A5%B3%E9%82%AA%E7%A5%9E%E3%83%8C%E3%83%B4%E3%82%A3%E3%82%A2%E3%80%8B&age=42",
+          "date": "2011-07-23",
+          "age": 42
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E9%80%B2%E5%8C%96%E3%81%AE%E7%B9%AD%E3%80%8B&age=22",
+          "date": "2011-06-08",
+          "age": 22
+        }
+      ],
+      "keywords": [
+        "再生",
+        "虹之古代都市",
+        "呼唤虚无的咒文",
+        "女邪神 努维娅",
+        "野猪士兵",
+        "城堡之门",
+        "进化之茧",
+        "リサイクル",
+        "虹の古代都市－レインボー・ルイン",
+        "虚無を呼ぶ呪文",
+        "女邪神ヌヴィア",
+        "ボアソルジャー",
+        "キャッスル・ゲート",
+        "進化の繭",
+        "Recycle",
+        "Ancient City - Rainbow Ruins",
+        "Vanity's Call",
+        "Nuvia the Wicked",
+        "Boar Soldier",
+        "Castle Gate",
+        "Cocoon of Evolution",
+        "리사이클",
+        "무지개의 고대도시－레인보우 루인",
+        "배너티 콜",
+        "여사신 누비아",
+        "멧돼지 병사",
+        "캐슬 게이트",
+        "진화의 고치"
+      ],
+      "text": {
+        "zh": [
+          "发动与召唤旧裁定单卡（再生、虹之古代都市、呼唤虚无的咒文、努维娅、野猪士兵、城堡之门、进化之茧）",
+          "706-20261217 恢复 7 张发动/召唤类 1103 旧裁定：再生同一准备阶段可重复付 300 回收魔陷；虹之古代都市结算时重查 3/4/5 张表侧宝玉兽门槛；呼唤虚无的咒文可无效已表侧魔陷效果，发动须至少有 1 环可无效；女邪神 努维娅与野猪士兵通召后自坏为规则处理不开连锁（野猪士兵反转召唤可留场）；城堡之门允许解放 0 攻或问号攻怪兽（均无伤害）；进化之茧不占通常召唤权（以不可应答/不可无效的手牌起动近似旧手续）。"
+        ],
+        "ja": [
+          "発動・召喚系単カード旧裁定（リサイクル、虹の古代都市、虚無を呼ぶ呪文、ヌヴィア、ボアソルジャー、キャッスル・ゲート、進化の繭）",
+          "706-20261217 で7種の旧裁定を復元：リサイクルは同一SPに複数回300払い可能；虹の古代都市は処理時に3/4/5枚条件を再確認；虚無を呼ぶ呪文は表側魔法・罠の効果も無効にし最低1リンク無効可能が必要；女邪神ヌヴィア／ボアソルジャーの召喚自壊はチェーンを組まないルール処理（ボアソルジャーは反転召喚で維持）；キャッスル・ゲートは攻撃力0・？もリリース可（ダメージ0）；進化の繭は通常召喚権を消費せずチェーン・無効不可の起動効果で近似。"
+        ],
+        "en": [
+          "Activation & Summon Individual Rulings (Recycle, Rainbow Ruins, Vanity's Call, Nuvia, Boar Soldier, Castle Gate, Cocoon of Evolution)",
+          "Restored in 706-20261217: Recycle can pay 300 LP repeatedly in the same Standby Phase; Ancient City - Rainbow Ruins rechecks the 3/4/5 Crystal Beast thresholds at resolution; Vanity's Call includes face-up Spell/Trap effects and requires at least one negatable Chain Link; Nuvia the Wicked and Boar Soldier self-destruct on Normal Summon by rule without starting a Chain (Boar Soldier stays on Flip Summon); Castle Gate can Tribute 0/? ATK monsters for 0 damage; Cocoon of Evolution preserves Normal Summon (approximated via an unchainable, unnegatable hand ignition)."
+        ],
+        "ko": [
+          "발동·소환 단일 카드 구 재정 (리사이클, 무지개의 고대도시, 배너티 콜, 누비아, 멧돼지 병사, 캐슬 게이트, 진화의 고치)",
+          "706-20261217에서 7종 복원: 리사이클은 동일 SP에 300 LP를 반복 지불 가능; 무지개의 고대도시는 처리 시 보옥수 3/4/5장 조건 재확인; 배너티 콜은 앞면 마법/함정 효과도 무효화하며 최소 1체인 무효 가능 필요; 여사신 누비아·멧돼지 병사의 일반 소환 자괴는 체인을 타지 않는 룰 처리(멧돼지 병사는 반전 소환 시 유지); 캐슬 게이트는 공격력 0·? 몬스터 릴리스 가능(데미지 0); 진화의 고치는 일반 소환권을 소비하지 않으며 체인·무효 불가 기동 효과로 근사 구현."
+        ]
+      }
+    },
+    {
+      "id": "lv-upgrade-temp-banish",
+      "category": "resolution",
+      "cardIds": [
+        46384672,
+        75830094,
+        11224103,
+        47507260,
+        74591968,
+        74388798,
+        85313220,
+        12817939
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%82%A2%E3%83%BC%E3%83%A0%E3%83%89%E3%83%BB%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%20%EF%BC%AC%EF%BC%B6%EF%BC%95%E3%80%8B&age=78",
+          "date": "2010-07-14",
+          "age": 78
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E6%BC%86%E9%BB%92%E3%81%AE%E9%AD%94%E7%8E%8B%20%EF%BC%AC%EF%BC%B6%EF%BC%94%E3%80%8B&age=34",
+          "date": "2011-08-29",
+          "age": 34
+        }
+      ],
+      "keywords": [
+        "LV升级",
+        "武装龙 LV5",
+        "荷鲁斯之黑炎龙",
+        "谜之剑士",
+        "沉默剑士 LV5",
+        "漆黑之魔王",
+        "暂时除外",
+        "アームド・ドラゴン LV5",
+        "ホルスの黒炎竜",
+        "ミスティック・ソードマン",
+        "サイレント・ソードマン LV5",
+        "漆黒の魔王",
+        "Armed Dragon LV5",
+        "Horus the Black Flame Dragon",
+        "Mystic Swordsman",
+        "Silent Swordsman LV5",
+        "Dark Lucius",
+        "temporary banish",
+        "암드 드래곤 LV5",
+        "호루스의 흑염룡",
+        "미스틱 스워드맨",
+        "사일런트 스워드맨 LV5",
+        "다크 루시어스"
+      ],
+      "text": {
+        "zh": [
+          "LV 怪兽战破后暂时除外再返场仍保留升级资格（武装龙 LV5、荷鲁斯等 8 卡）",
+          "依据武装龙 LV5 的 2010-07-14 直接问答及同类类推：武装龙 LV5、荷鲁斯之黑炎龙 LV4/6、谜之剑士 LV2/4（当回合结束阶段检查）以及沉默剑士 LV5、漆黑之魔王 LV4/6（下次自己准备阶段检查）在战斗破坏怪兽后若被暂时除外再返回场上，仍保留升级标记；变为里侧、彻底离场重新登场或成为素材时清除。706-20261217 已修正。"
+        ],
+        "ja": [
+          "LVモンスターは戦闘破壊後に一時除外から帰還してもレベルアップ条件を維持（8種）",
+          "アームド・ドラゴン LV5 の 2010-07-14 直接回答および同条件類推に基づき、アームド・ドラゴン LV5・ホルスの黒炎竜 LV4/6・ミスティック・ソードマン LV2/4（同ターンEP）およびサイレント・ソードマン LV5・漆黒の魔王 LV4/6（次回自分SP）は、戦闘破壊後に一時除外されて戻った場合もレベルアップ条件を保持します。裏側化や完全離場・素材化でリセットされます（706-20261217 修正済み）。"
+        ],
+        "en": [
+          "LV Monsters Retain Battle-Destruction Upgrade Eligibility Through Temporary Banishment (8 Cards)",
+          "Based on Armed Dragon LV5's 2010-07-14 direct ruling and applied by analogy to Horus LV4/6, Mystic Swordsman LV2/4 (End Phase) plus Silent Swordsman LV5 and Dark Lucius LV4/6 (next Standby Phase): temporary banishment preserves the battle-destruction upgrade flag until the appropriate phase, while flipping face-down, leaving/re-entering, or becoming material clears it (fixed in 706-20261217)."
+        ],
+        "ko": [
+          "LV 몬스터는 전투 파괴 후 일시 제외에서 귀환해도 레벨 업 조건 유지 (8종)",
+          "암드 드래곤 LV5의 2010-07-14 직접 답변 및 동종 유추에 따라, 암드 드래곤 LV5·호루스의 흑염룡 LV4/6·미스틱 스워드맨 LV2/4(해당 턴 EP) 및 사일런트 스워드맨 LV5·다크 루시어스 LV4/6(다음 자신 SP)은 전투 파괴 후 일시 제외되었다가 복귀해도 레벨 업 자격을 유지합니다. 뒷면화·완전 이탈·소재화 시 초기화됩니다(706-20261217 수정)."
+        ]
+      }
+    },
+    {
+      "id": "wiki-b-rest-misc-20261217",
+      "category": "resolution",
+      "cardIds": [
+        80161395,
+        76721030,
+        7165085,
+        86742443,
+        25654671,
+        77876207
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E7%A5%9E%E7%A7%98%E3%81%AE%E4%B8%AD%E8%8F%AF%E3%81%AA%E3%81%B9%E3%80%8B&age=67",
+          "date": "2012-08-22",
+          "age": 67
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%81%8A%E3%81%A8%E3%82%8A%E4%BA%BA%E5%BD%A2%E3%80%8B&age=48",
+          "date": "2011-08-29",
+          "age": 48
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E7%8E%8B%E5%AE%AE%E3%81%AE%E9%87%8D%E7%A8%8E%E3%80%8B&age=27",
+          "date": "2011-08-29",
+          "age": 27
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E8%B2%A1%E5%AE%9D%E3%81%B8%E3%81%AE%E9%9A%A0%E3%81%97%E9%80%9A%E8%B7%AF%E3%80%8B&age=38",
+          "date": "2011-08-29",
+          "age": 38
+        }
+      ],
+      "keywords": [
+        "神秘的中华锅",
+        "暴君的暴言",
+        "诱饵人偶",
+        "王宫的重税",
+        "自然蜘蛛牙",
+        "通向财宝的隐藏通路",
+        "心镇壶",
+        "神秘の中華なべ",
+        "暴君の暴言",
+        "おとり人形",
+        "王宮の重税",
+        "ナチュル・スパイダーファング",
+        "財宝への隠し通路",
+        "Mystik Wok",
+        "Tyrant's Tirade",
+        "Bait Doll",
+        "Royal Writ of Taxation",
+        "Naturia Spiderfang",
+        "Secret Pass to the Treasures",
+        "신비의 중화냄비",
+        "폭군의 폭언",
+        "저주 인형",
+        "왕궁의 중과세",
+        "나츄르 스파이더팽",
+        "보물로 가는 비밀통로"
+      ],
+      "text": {
+        "zh": [
+          "其他专题旧裁定（神秘的中华锅、暴君的暴言、诱饵人偶、王宫的重税、自然蜘蛛牙、通向财宝的隐藏通路）",
+          "706-20261217 补齐 6 张单卡旧裁定：神秘的中华锅可解放攻守双零怪兽并任选一项（追溯 2012）；暴君的暴言保留手牌限制、放行场上陷阱免疫怪兽（追溯 2012）；诱饵人偶强制发动成功解除心镇壶对该卡锁定（伪陷阱代破仍盖放则继续受锁），自然蜘蛛牙与王宫的重税类推不重复计数；王宫的重税按同名卡每次命中处理（B 地区转守仍计，发动无效不计、效果无效仍计，追溯 2013/2014）；通向财宝的隐藏通路在攻击力超过 1000 时永久失效、降回不恢复。"
+        ],
+        "ja": [
+          "その他単カード旧裁定（神秘の中華なべ、暴君の暴言、おとり人形、王宮の重税、スパイダーファング、財宝への隠し通路）",
+          "706-20261217 で6種を修正：神秘の中華なべは攻守0のモンスターもリリースして攻守いずれか選択可（2012年遡及）；暴君の暴言は場の罠耐性モンスターを許可し手札制限は維持；おとり人形の強制発動成功で心鎮壷のロック解除（偽物のわな代用でセット維持なら継続）；王宮の重税は同名カード毎に判定しB地区守備化もカウント、発動無効は不計・効果無効は計上（2013/2014遡及）；財宝への隠し通路は攻撃力1000超過で永続失効。"
+        ],
+        "en": [
+          "Misc Individual Rulings (Mystik Wok, Tyrant's Tirade, Bait Doll, Royal Writ of Taxation, Naturia Spiderfang, Secret Pass to the Treasures)",
+          "Updated in 706-20261217: Mystik Wok accepts 0 ATK / 0 DEF Tributes (retroactive 2012); Tyrant's Tirade allows Trap-immune on-field monsters while keeping hand restrictions; Bait Doll lifts Xing Zhen Hu's lock only on a Trap it successfully flips face-up (not if kept Set by Fake Trap), with forced-activation count guards on Naturia Spiderfang and Royal Writ of Taxation; Royal Writ of Taxation counts per copy including Level Limit - Area B defense shifts (negated activation does not count, negated effect does); Secret Pass to the Treasures ends permanently once ATK exceeds 1000."
+        ],
+        "ko": [
+          "기타 단일 카드 구 재정 (신비의 중화냄비, 폭군의 폭언, 저주 인형, 왕궁의 중과세, 나츄르 스파이더팽, 보물로 가는 비밀통로)",
+          "706-20261217에서 6종 보완: 신비의 중화냄비는 공수 0 몬스터 릴리스 및 택일 가능(2012 소급); 폭군의 폭언은 필드의 함정 내성 몬스터 허용·패 제한 유지; 저주 인형은 강제 발동 성공 시 심진호의 잠금 해제(가짜 함정 대파로 세트 유지 시 잠금 지속); 왕궁의 중과세는 동명 카드마다 판정하며 B구역 수비 전환도 포함·발동 무효 미계산·효과 무효 계산; 보물로 가는 비밀통로는 공격력 1000 초과 시 영구 실효."
+        ]
+      }
+    },
+    {
+      "id": "vajrayana-mokey-unlimiter-tempest-20261217",
+      "category": "activation",
+      "cardIds": [
+        21249921,
+        1965724,
+        82377606,
+        14391920
+      ],
+      "sourceVersion": "706-20261217",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%EF%BC%A1%E3%83%BB%EF%BC%AF%E3%83%BB%EF%BC%AA%20%E3%82%A2%E3%83%B3%E3%83%AA%E3%83%9F%E3%83%83%E3%82%BF%E3%83%BC%E3%80%8B&age=27",
+          "date": "2011-06-18",
+          "age": 27
+        },
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%83%98%E3%83%AB%E3%83%BB%E3%83%86%E3%83%B3%E3%83%9A%E3%82%B9%E3%83%88%E3%80%8B&age=69",
+          "date": "2011-08-29",
+          "age": 69
+        },
+        {
+          "url": "https://github.com/301zrg/specials/pull/17",
+          "date": "",
+          "kind": "reference"
+        }
+      ],
+      "keywords": [
+        "雷枪龙骑士",
+        "龙骑兵团骑士",
+        "愤怒的悠悠",
+        "正义盟军 无限虫",
+        "A·O·J 无限者",
+        "地狱暴风",
+        "ドラグニティナイト－ヴァジュランダ",
+        "怒れるもけもけ",
+        "A・O・J アンリミッター",
+        "ヘル・テンペスト",
+        "Dragunity Knight - Vajrayana",
+        "Mokey Mokey Smackdown",
+        "Ally of Justice Unlimiter",
+        "Inferno Tempest",
+        "드래그니티 나이트－바쥬란다",
+        "분노 모케모케",
+        "A·O·J 언리미터",
+        "헬 템피스트"
+      ],
+      "text": {
+        "zh": [
+          "雷枪龙骑士、愤怒的悠悠、A·O·J 无限者与地狱暴风 1103 旧裁定",
+          "706-20261217 恢复以下 4 张卡的 1103 旧裁定：龙骑兵团骑士-雷枪龙骑士可将装备在自身上的对方装备卡送墓作翻倍代价（10/06/17）；愤怒的悠悠在己方里侧天使族被效果破坏时也可适用（10/08/06）；正义盟军 无限虫（A·O·J 无限者）恢复旧卡文的原本攻击力倍化；地狱暴风在对方卡组是唯一可能存在怪兽的区域时仍可合法发动，不以预读隐藏卡组判断合法性（10/06/12）。"
+        ],
+        "ja": [
+          "ヴァジュランダ・怒れるもけもけ・A・O・J アンリミッター・ヘル・テンペストの旧裁定",
+          "706-20261217 で4種の旧裁定を復元：ドラグニティナイト－ヴァジュランダは自身に装備された相手の装備カードも墓地送りコストにできる（10/06/17）；怒れるもけもけは裏側表示の天使族が効果破壊された場合にも適用（10/08/06）；A・O・J アンリミッターは旧テキスト通り元々の攻撃力を倍化；ヘル・テンペストは相手デッキにのみモンスターが存在し得る状況でも非公開確認なしで発動可能（10/06/12）。"
+        ],
+        "en": [
+          "Dragunity Knight - Vajrayana, Mokey Mokey Smackdown, Ally of Justice Unlimiter & Inferno Tempest",
+          "Restored in 706-20261217: Dragunity Knight - Vajrayana can send an opponent's Equip Card equipped to it to the GY as cost (2010-06-17); Mokey Mokey Smackdown applies when a face-down Fairy is destroyed by card effect (2010-08-06); Ally of Justice Unlimiter restores doubling of original ATK per pre-errata text; Inferno Tempest can legally activate when only the opponent's hidden Deck may contain monsters without peeking (2010-06-12)."
+        ],
+        "ko": [
+          "바쥬란다·분노 모케모케·A·O·J 언리미터·헬 템피스트 1103 구 재정",
+          "706-20261217에서 4종 복원: 드래그니티 나이트－바쥬란다는 자신에게 장착된 상대 장착 카드도 묘지 행 코스트로 사용 가능(10/06/17); 분노 모케모케는 뒷면 천사족이 효과 파괴된 경우에도 적용(10/08/06); A·O·J 언리미터는 구 텍스트대로 원래 공격력 배가; 헬 템피스트는 상대 덱에만 몬스터가 있을 가능성이 있는 경우에도 비공개 덱을 미리 확인하지 않고 발동 가능(10/06/12)."
+        ]
+      }
+    },
+    {
+      "id": "ladd-vs-spiritualism-20261220",
+      "category": "activation",
+      "cardIds": [
+        47297616,
+        15866454
+      ],
+      "sourceVersion": "706-20261220",
+      "sources": [
+        {
+          "url": "https://yugioh-wiki.net/index.php?cmd=backup&page=%E3%80%8A%E3%83%9D%E3%83%AB%E3%82%BF%E3%83%BC%E3%82%AC%E3%82%A4%E3%82%B9%E3%83%88%E3%80%8B&age=53",
+          "date": "2011-08-30",
+          "age": 53
+        }
+      ],
+      "keywords": [
+        "光与暗之龙",
+        "喧闹的邪恶灵",
+        "降低攻守",
+        "无法无效",
+        "光と闇の竜",
+        "ポルターガイスト",
+        "Light and Darkness Dragon",
+        "Spiritualism",
+        "Poltergeist",
+        "라이트 앤드 다크니스 드래곤",
+        "폴터가이스트"
+      ],
+      "text": {
+        "zh": [
+          "光与暗之龙响应喧闹的邪恶灵时仍降低攻守 500",
+          "依据 2010-09-04 直接问答，喧闹的邪恶灵发动时，光与暗之龙的强制无效效果仍会连锁发动；结算时虽然无法无效喧闹的邪恶灵的发动，光与暗之龙仍须降低自身攻击力与守备力 500。706-20261220 与 706-20261221（v8）已配套上线。"
+        ],
+        "ja": [
+          "光と闇の竜は《ポルターガイスト》にチェーンしても攻守500ダウンする",
+          "2010-09-04 の直接回答に基づき、《ポルターガイスト》の発動にチェーンして《光と闇の竜》の強制効果が発動した場合、ポルターガイストの発動は無効にできませんが、光と闇の竜の攻撃力・守備力は500ダウンします（706-20261220 および 706-20261221 で適用済み）。"
+        ],
+        "en": [
+          "Light and Darkness Dragon Still Loses 500 ATK/DEF When Chaining to Spiritualism",
+          "Per the 2010-09-04 direct ruling, Light and Darkness Dragon still chains its mandatory effect to Spiritualism; even though Spiritualism's activation cannot be negated, Light and Darkness Dragon still loses 500 ATK and DEF (live since 706-20261220 / 706-20261221)."
+        ],
+        "ko": [
+          "라이트 앤드 다크니스 드래곤은 《폴터가이스트》에 체인해도 공수 500 감소",
+          "2010-09-04 직접 답변에 따라 《폴터가이스트》 발동에 《라이트 앤드 다크니스 드래곤》의 강제 효과가 체인된 경우, 폴터가이스트의 발동은 무효로 할 수 없지만 라이트 앤드 다크니스 드래곤의 공격력·수비력은 500 감소합니다(706-20261220 / 706-20261221 적용 완료)."
         ]
       }
     }
