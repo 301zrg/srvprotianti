@@ -317,8 +317,13 @@ def _release(source, output, release_id, components, include_public, cards):
         with tarfile.open(output, "w:gz") as archive:
             for path, name in inputs:
                 details = path.stat()
+                mode = stat.S_IMODE(details.st_mode) & 0o777
+                if not (mode & 0o111) and details.st_size >= 4:
+                    with path.open("rb") as probe:
+                        if probe.read(4) == b"\x7fELF":
+                            mode = 0o755
                 row = {"path": name, "size": details.st_size, "sha256": digest(path),
-                       "mode": stat.S_IMODE(details.st_mode) & 0o777}
+                       "mode": mode}
                 info = tarfile.TarInfo(name)
                 info.size, info.mode, info.mtime = row["size"], row["mode"], 0
                 with path.open("rb") as stream:

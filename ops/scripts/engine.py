@@ -207,19 +207,21 @@ def assemble(base, binary, pool, banlist, destination, versions, target, overlay
                 "Base Lua lacks constant.lua, utility.lua or procedure.lua")
     overlays = lua_files(overlay) if overlay else []
     overlay_inputs = []
+    runtime_dir = "specials"
     if overlay:
         overlay = checked_source(overlay)
         directory = profile["engine"]["oldRulings"].get("directory", "706")
         _, overlay_inputs = pinned_lua(overlay, profile["engine"]["oldRulings"]["commit"], overlays,
                                        "Old-ruling input", portable_relative(directory).as_posix() + "/")
-        ops.require(profile["engine"]["oldRulings"].get("runtimeDirectory", "specials") == "specials",
+        runtime_dir = profile["engine"]["oldRulings"].get("runtimeDirectory", "specials")
+        ops.require(runtime_dir in {"specials", "expansions/script"},
                     "Unsupported old-ruling runtime directory")
         ops.require("special.lua" in {name for name, _ in overlays} and "utility.lua" not in {name for name, _ in overlays},
                     "Overlay must supply special.lua; utility.lua is generated from the selected base")
         utility = merged_utility((base / "script" / "utility.lua").read_bytes(),
                                  (Path(overlay) / "special.lua").read_bytes())
     lua_inputs = [{**entry, "path": prefix + "/" + entry["path"]}
-                  for prefix, items in (("script", base_inputs), ("specials", overlay_inputs)) for entry in items]
+                  for prefix, items in (("script", base_inputs), (runtime_dir, overlay_inputs)) for entry in items]
     destination.mkdir(parents=True, exist_ok=False)
     runtime_binary = destination / ("ygopro.exe" if target == "windows" else "ygopro")
     shutil.copy2(binary, runtime_binary)
@@ -227,13 +229,13 @@ def assemble(base, binary, pool, banlist, destination, versions, target, overlay
         shutil.copy2(checked_source(dll), destination / dll.name)
     shutil.copy2(checked_source(pool), destination / "cards.cdb")
     shutil.copy2(banlist, destination / "lflist.conf")
-    for subdir, items in (("script", scripts), ("specials", overlays)):
+    for subdir, items in (("script", scripts), (runtime_dir, overlays)):
         for name, filename in items:
             target_file = destination / subdir / name
             target_file.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(filename, target_file)
     if overlay:
-        (destination / "specials" / "utility.lua").write_bytes(utility)
+        (destination / runtime_dir / "utility.lua").write_bytes(utility)
     manifest = {"format": 2, "platform": target, "capturedAt": ops.now(),
                 "baseLuaCommit": script_head, "baseLuaCommitVerified": True,
                 "declaredSourceProfile": profile["engine"]["source"], "pool": pool_check(destination / "cards.cdb", versions),
@@ -276,17 +278,19 @@ def verify(engine, versions, target):
     old = manifest.get("oldRulings")
     if old is not None:
         ops.require(old == profile["engine"]["oldRulings"], "Old-ruling policy differs from selected versions")
-        ops.require({"specials/special.lua", "specials/utility.lua"} <= paths.keys(), "Old-ruling helpers are missing")
+        runtime_dir = old.get("runtimeDirectory", "specials")
+        ops.require(runtime_dir in {"specials", "expansions/script"}, "Unsupported old-ruling runtime directory")
+        ops.require({f"{runtime_dir}/special.lua", f"{runtime_dir}/utility.lua"} <= paths.keys(), "Old-ruling helpers are missing")
         generated = merged_utility((engine / "script/utility.lua").read_bytes(),
-                                  (engine / "specials/special.lua").read_bytes())
-        ops.require((engine / "specials/utility.lua").read_bytes() == generated, "Old-ruling utility differs from its inputs")
+                                  (engine / runtime_dir / "special.lua").read_bytes())
+        ops.require((engine / runtime_dir / "utility.lua").read_bytes() == generated, "Old-ruling utility differs from its inputs")
     else:
         ops.require(profile["engine"].get("oldRulings", {}).get("optional") is not False,
                     "Selected versions require old-ruling scripts")
-        ops.require(not any(name.startswith("specials/") for name in paths), "Unexpected old-ruling files")
+        ops.require(not any(name.startswith(("specials/", "expansions/script/")) for name in paths), "Unexpected old-ruling files")
     expected_lua = {row["path"] for row in lua_inputs}
     if old is not None:
-        expected_lua.add("specials/utility.lua")
+        expected_lua.add(f"{runtime_dir}/utility.lua")
     ops.require({name for name in paths if name.lower().endswith(".lua")} == expected_lua,
                 "Engine Lua file list differs from source inputs")
     ops.require(check_banlist(engine / "lflist.conf", profile), "Unreviewed banlist SHA or byte count")
@@ -352,6 +356,9 @@ def assets_check(directory, versions):
     profile = ops.read_json(versions)
     source = asset_profile(profile)
     pool = pool_check(directory / "cards.cdb", versions)
+    if "layer" in source:
+        layer = checked_source(directory / "base-layer.json")
+        ops.require(ops.digest(layer) == source["layer"]["sha256"], "Base layer SHA mismatch")
     utility, banlist = checked_source(directory / "utility.lua"), checked_source(directory / "lflist.conf")
     ops.require(utility.is_file() and ops.digest(utility) == source["utility"]["sha256"], "utility.lua SHA mismatch")
     ops.require(banlist.is_file() and ops.digest(banlist) == source["banlist"]["sha256"] and
@@ -393,9 +400,25 @@ def assets_fetch(destination, versions):
         pool_file = checked_source(checkout.joinpath(*Path(pool_path).parts))
         ops.require(pool_file.is_file(), "Pinned engine pool is not a regular file")
         shutil.copy2(pool_file, destination / "cards.cdb")
+        if "layer" in source:
+            (destination / "base-layer.json").write_bytes(git_blob(checkout, commit, asset_path(source["layer"]["path"])))
         (destination / "utility.lua").write_bytes(git_blob(checkout, commit, asset_path(source["utility"]["path"])))
         (destination / "lflist.conf").write_bytes(git_blob(checkout, commit, asset_path(source["banlist"]["path"])))
     return {**assets_check(destination, versions), "commit": commit, "downloaded": True}
+
+
+def apply_base_layer(directory, layer, commit):
+    """Only edit flat Lua files in the newly assembled copy."""
+    ops.require(layer["base"] == commit, "Base layer source mismatch")
+    removed, replaced = layer["remove"], layer["replace"]
+    names = list(removed) + list(replaced)
+    ops.require(len(set(names)) == len(names) and
+                all(re.fullmatch(r"(?:c[0-9]+|constant|procedure|utility|special)\.lua", name) for name in names),
+                "Invalid base layer path")
+    for name in removed:
+        (directory / name).unlink()
+    for name, text in replaced.items():
+        (directory / name).write_bytes(text.encode("utf-8"))
 
 
 def assemble_production(base, overlay, assets, destination, versions, target, binary=None):
@@ -412,7 +435,8 @@ def assemble_production(base, overlay, assets, destination, versions, target, bi
     script_head, _ = pinned_lua(base / "script", profile["engine"]["source"]["scriptCommit"], scripts, "Base Lua", "")
     ops.require({"constant.lua", "utility.lua", "procedure.lua"} <= {name for name, _ in scripts},
                 "Base Lua lacks constant.lua, utility.lua or procedure.lua")
-    ops.require(lua_tree_sha256(scripts) == layout["scriptTreeSha256"], "Base Lua tree digest mismatch")
+    ops.require(lua_tree_sha256(scripts) == layout.get("upstreamTreeSha256", layout["scriptTreeSha256"]),
+                "Base Lua tree digest mismatch")
     overlays = lua_files(overlay)
     old = profile["engine"]["oldRulings"]
     _, _ = pinned_lua(overlay, old["commit"], overlays, "Old-ruling input", portable_relative(old.get("directory", "706")).as_posix() + "/")
@@ -440,6 +464,8 @@ def assemble_production(base, overlay, assets, destination, versions, target, bi
             target_file = destination / subdir / name
             target_file.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(filename, target_file)
+    if "layer" in profile["engineAssetSource"]:
+        apply_base_layer(destination / "script", ops.read_json(assets / "base-layer.json"), script_head)
     shutil.copy2(assets / "utility.lua", destination / "expansions" / "script" / "utility.lua")
     shutil.copy2(assets / "cards.cdb", destination / "cards.cdb")
     shutil.copy2(assets / "lflist.conf", destination / "lflist.conf")
@@ -507,6 +533,12 @@ def verify_production(engine, versions, target, installed=False):
     ops.require(lua_tree_sha256(scripts) == layout["scriptTreeSha256"], "Base Lua tree digest mismatch")
     ops.require(lua_tree_sha256(overlays) == layout["overlayTreeSha256"], "Old-ruling overlay digest mismatch")
     ops.require({"constant.lua", "utility.lua", "procedure.lua"} <= {name for name, _ in scripts}, "Engine lacks essential base scripts")
+    if "layer" in source:
+        effective = dict(scripts)
+        effective.update(overlays)
+        effective["utility.lua"] = engine / "expansions/script/utility.lua"
+        ops.require(lua_tree_sha256(effective.items()) == profile["engine"]["scriptEnvironment"]["luaTreeSha256"],
+                    "Effective Lua tree digest mismatch")
     ops.require(any(name == "special.lua" for name, _ in overlays), "Old-ruling special.lua is missing")
     utility = engine / "expansions" / "script" / "utility.lua"
     ops.require(utility.is_file() and ops.digest(utility) == source["utility"]["sha256"], "Combined utility.lua SHA mismatch")

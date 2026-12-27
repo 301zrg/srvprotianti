@@ -74,6 +74,20 @@ class EngineTests(unittest.TestCase):
         with patch.object(engine.ops, "run", side_effect=self.git_output):
             return engine.assemble(self.base, self.binary, self.pool, self.banlist, target, self.versions, "windows", overlay)
 
+    def test_overlay_uses_selected_runtime_directory(self):
+        self.profile["engine"]["oldRulings"]["runtimeDirectory"] = "expansions/script"
+        engine.ops.write_json(self.versions, self.profile)
+        destination = self.root / "expanded"
+        self.assertTrue(self.assemble(destination, self.overlay)["oldRulingsEnabled"])
+        self.assertFalse((destination / "specials").exists())
+        folder = destination / "expansions/script"
+        self.assertEqual({p.name for p in folder.iterdir()}, {"special.lua", "utility.lua", "c1.lua"})
+        self.assertIn("Auxiliary.old_rules", (folder / "utility.lua").read_text())
+        self.profile["engine"]["oldRulings"]["runtimeDirectory"] = "../outside"
+        engine.ops.write_json(self.versions, self.profile)
+        with self.assertRaisesRegex(engine.ops.OpsError, "Unsupported old-ruling runtime directory"):
+            self.assemble(self.root / "invalid", self.overlay)
+
     def test_overlay_preserves_base_and_generates_global_initialization(self):
         destination = self.root / "new-engine"
         result = self.assemble(destination, self.overlay)

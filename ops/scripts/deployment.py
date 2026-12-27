@@ -63,6 +63,10 @@ def public_url(value, schemes, origin=False, fixture=False):
     return url
 
 
+ENVIRONMENT_COUNTS = {f"1103-201103-v{v}": 5267 for v in range(2, 8)}
+ENVIRONMENT_COUNTS["1103-201103-v8"] = 5392
+
+
 def profile_check(profile, fixture=False):
     ops.require(profile["format"] == 1, "Unsupported deployment input format")
     public = profile["public"]
@@ -103,7 +107,7 @@ def profile_check(profile, fixture=False):
         expected_type = bool if name in {"no_check_deck", "no_shuffle_deck"} else int
         ops.require(type(rules["hostinfo"][name]) is expected_type, "Incorrect HostInfo type: " + name)
     ops.require(re.fullmatch(r"[0-9a-f]{64}", rules["banlistSha256"]), "Provide the audited full banlist SHA")
-    ops.require(profile["webResourceRevision"] == "1103-201103-v2" and
+    ops.require(profile["webResourceRevision"] in ENVIRONMENT_COUNTS and
                 re.fullmatch(r"706-\d{8}(?:-\d+)?", profile["replayRevision"]),
                 "Unreviewed resource revision")
     return profile
@@ -190,13 +194,23 @@ def replay_check(root, selected):
         folder = revisions / name
         verify_files(folder, [{"path": "profile.json", "sha256": row["profileSha256"]}])
         item = ops.read_json(folder / "profile.json")
-        ops.require(item["format"] == 1 and item["id"] == name and item["effectiveFromUnix"] == boundary and
+        ops.require(type(item["format"]) is int and item["format"] in (1, 2) and item["id"] == name and item["effectiveFromUnix"] == boundary and
                     item["base"]["revision"] == base["revision"] and
                     item["base"]["scriptsDataSha256"] == base["files"]["scripts.data"]["sha256"] and
-                    item["core"] == base["core"] and item["cardsDataSha256"] == base["files"]["cards.data"]["sha256"],
+                    item["core"] == base["core"],
                     "Replay environment does not match its base")
         verify_files(folder, [{"path": "delta.data", **item["delta"]}])
-        ops.require({p.name for p in folder.iterdir()} == {"profile.json", "delta.data"}, "Unlisted replay environment file")
+        expected = {"profile.json", "delta.data"}
+        if item["format"] == 2:
+            size = item.get("cardsDataBytes")
+            ops.require(type(size) is int and 0 < size <= 16 * 1024 * 1024 and size % 80 == 0,
+                        "Invalid replay card table size")
+            expected.add("cards.data")
+            verify_files(folder, [{"path": "cards.data", "bytes": size, "sha256": item["cardsDataSha256"]}])
+        else:
+            ops.require("cardsDataBytes" not in item and item["cardsDataSha256"] == base["files"]["cards.data"]["sha256"],
+                        "Legacy replay must use the base card table")
+        ops.require({p.name for p in folder.iterdir()} == expected, "Unlisted replay environment file")
     ops.require(selected in ids and rows[-1]["id"] == selected, "Selected replay revision is not the bundled latest environment")
     ops.require({p.name for p in revisions.iterdir()} == ids | {"index.json"}, "Unlisted replay environment")
     return {"ruleEnvironmentsVerified": len(ids), "latestRuleEnvironment": selected,
@@ -209,7 +223,8 @@ def environment_check(environment, revision, source=None):
     if source is not None:
         ops.require(ops.digest(environment / "manifest.json") == ops.digest(Path(source) / "manifest.json"),
                     "Environment differs from the selected source snapshot")
-    ops.require(manifest["revision"] == revision and manifest["cardCount"] == 5267 and
+    count = ENVIRONMENT_COUNTS.get(revision)
+    ops.require(count and manifest["revision"] == revision and manifest["cardCount"] == count and
                 manifest["banlistProtocolHash"] == "0x73ec4051" and
                 ops.digest(environment / "lflist.conf") == manifest["banlistSha256"], "Environment/banlist mismatch")
     pool = None
@@ -221,7 +236,8 @@ def environment_check(environment, revision, source=None):
         with closing(sqlite3.connect(database.as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
             ops.require(db.execute("PRAGMA quick_check").fetchall() == [("ok",)], "Invalid environment SQLite")
             ids = [row[0] for row in db.execute("SELECT id FROM datas ORDER BY id")]
-            ops.require(len(ids) == 5267 and len(set(ids)) == 5267 and (pool is None or ids == pool),
+            ops.require(len(ids) == count and len(set(ids)) == count and
+                        ids == [row[0] for row in db.execute("SELECT id FROM texts ORDER BY id")] and (pool is None or ids == pool),
                         "Environment card pools differ")
             pool = ids
     return {"fourLanguageSqliteVerified": True}
